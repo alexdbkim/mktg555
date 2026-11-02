@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="An ENTRE 555 reading reflection on Theodore Levitt, differentiation, and seeing XBOX Data as a whole product.">
+  <title>The Value Beyond the Function | ENTRE 555 Journal W2</title>
+  <style>
+    :root {
+      --purple: #4b2e83;
+      --purple-dark: #2c194e;
+      --gold: #b7a57a;
+      --gold-light: #eee7d8;
+      --ink: #24212b;
+      --muted: #625c6c;
+      --paper: #faf9f6;
+      --white: #fff;
+      --line: #ded9e5;
+      --lavender: #f1edf7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    a { color: var(--purple); text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--purple); outline-offset: 5px; }
+    h1, h2, h3, p { margin: 0; }
+    p { line-height: 1.7; }
+    h1, h2, h3 { text-wrap: balance; }
+
+    .skip-link {
+      position: absolute;
+      top: 0.75rem;
+      left: 1rem;
+      z-index: 2;
+      padding: 0.75rem 1rem;
+      background: var(--white);
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .masthead {
+      color: var(--white);
+      background: var(--purple);
+      border-top: 5px solid var(--gold);
+    }
+    .masthead-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.4rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .course-label, .eyebrow, .nav-label, .card-label {
+      font-size: 0.72rem;
+      font-weight: 750;
+      line-height: 1.5;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .course-label { color: var(--gold-light); }
+    h1 { margin-top: 0.35rem; font-size: 1.2rem; font-weight: 600; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr);
+      gap: 3rem;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 2rem;
+    }
+    .sidebar { min-width: 0; }
+    .sidebar-inner { position: sticky; top: 1.5rem; }
+    .nav-label { margin-bottom: 1rem; color: var(--muted); }
+    .section-menu { list-style: none; margin: 0; padding: 0; }
+    .section-menu li + li { margin-top: 0.3rem; }
+    .section-menu a {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.85rem 0.7rem;
+      border: 1px solid transparent;
+      border-radius: 0.45rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .section-menu a:hover { color: var(--purple); background: var(--lavender); }
+    .section-menu a[aria-current] {
+      color: var(--purple);
+      background: var(--lavender);
+      border-color: #d5cbe5;
+      font-weight: 700;
+    }
+    .section-number { font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+    .sidebar-note {
+      margin-top: 1.6rem;
+      padding: 1rem 0.7rem 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+    .content { min-width: 0; }
+    main:focus { outline: none; }
+    .slide {
+      padding: clamp(1.5rem, 3vw, 2.75rem);
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      background: var(--white);
+      box-shadow: 0 8px 28px rgba(44, 25, 78, 0.035);
+      overflow-wrap: break-word;
+    }
+    .slide + .slide { margin-top: 2rem; }
+    .eyebrow { margin-bottom: 1rem; color: var(--purple); }
+    h2 {
+      max-width: 21ch;
+      color: var(--purple-dark);
+      font-size: clamp(2rem, 3.7vw, 3rem);
+      font-weight: 750;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+    h2:focus { outline: none; }
+    h2:focus-visible { outline: 3px solid var(--purple); outline-offset: 7px; }
+    .lead { margin-top: 1.5rem; font-size: 1.07rem; }
+    .body-copy { margin-top: 1.1rem; }
+    .pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.6rem;
+    }
+    .card { padding: 1.3rem; border: 1px solid var(--line); border-radius: 0.5rem; }
+    .card.accent { border-color: #d5cbe5; background: var(--lavender); }
+    .card-label { margin-bottom: 0.7rem; color: var(--muted); }
+    .card h3 { color: var(--purple-dark); font-size: 1.12rem; line-height: 1.4; }
+    .card p:not(.card-label) { margin-top: 0.65rem; font-size: 0.94rem; }
+    .insight {
+      margin-top: 1.6rem;
+      padding: 1.15rem 1.3rem;
+      border-left: 4px solid var(--gold);
+      background: var(--paper);
+    }
+    .insight p + p { margin-top: 0.6rem; }
+    .insight strong { color: var(--purple-dark); }
+    .reading-note {
+      margin-top: 1.8rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+    .reading-note a { font-weight: 600; }
+    .product-levels {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin: 1.6rem 0 0;
+      padding: 0;
+    }
+    .product-levels li {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      column-gap: 0.75rem;
+      padding: 0.95rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 0.45rem;
+    }
+    .level-number { padding-top: 0.1rem; color: var(--purple); font-weight: 700; font-size: 0.8rem; }
+    .product-levels h3 { color: var(--purple-dark); font-size: 1rem; }
+    .product-levels p { margin-top: 0.3rem; font-size: 0.92rem; line-height: 1.55; }
+    .takeaway {
+      margin-top: 1.7rem;
+      padding: 1.7rem;
+      border-radius: 0.5rem;
+      background: var(--purple);
+      color: var(--white);
+    }
+    .takeaway .card-label { color: var(--gold-light); }
+    .takeaway .question { font-size: clamp(1.25rem, 2.3vw, 1.6rem); line-height: 1.5; }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .slide-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.7rem 1.15rem;
+      border: 1px solid var(--purple);
+      border-radius: 0.4rem;
+      color: var(--purple);
+      background: var(--white);
+      font-size: 0.9rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .slide-button.next { color: var(--white); background: var(--purple); }
+    .slide-button:hover:not(:disabled) { box-shadow: 0 0 0 2px #d5cbe5; }
+    .slide-button:disabled {
+      color: #746e7d;
+      border-color: var(--line);
+      background: #eeeaf1;
+      cursor: default;
+    }
+    .slide-status { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media screen {
+      .is-presenting .slide { margin-top: 0; }
+      .is-presenting .slide:not(.is-active) { display: none; }
+    }
+
+    @media (max-width: 800px) {
+      .masthead-inner { padding: 1.1rem 1.25rem; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem; }
+      .sidebar-inner { position: static; }
+      .nav-label { margin-bottom: 0.65rem; }
+      .section-menu { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .section-menu li + li { margin-top: 0; }
+      .section-menu a { gap: 0.4rem; padding: 0.65rem 0.7rem; border-color: var(--line); font-size: 0.78rem; }
+      .sidebar-note { display: none; }
+      h2 { font-size: clamp(1.85rem, 6vw, 2.8rem); }
+    }
+
+    @media (max-width: 480px) {
+      .masthead-inner { align-items: flex-start; gap: 0.75rem; padding: 1rem; }
+      h1 { font-size: 1rem; }
+      .course-label { font-size: 0.63rem; }
+      .layout { padding: 1rem; }
+      .slide { padding: 1.4rem; }
+      .pair { grid-template-columns: minmax(0, 1fr); }
+      .lead { font-size: 1rem; }
+      .controls { gap: 0.5rem; }
+      .slide-button { padding: 0.7rem 0.8rem; font-size: 0.8rem; }
+      .slide-status { font-size: 0.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+
+    @page { margin: 0.6in; }
+    @media print {
+      :root { background: white; font-size: 10pt; }
+      body { color: #171717; background: white; }
+      .skip-link, .sidebar, .controls { display: none !important; }
+      .masthead { color: var(--purple-dark); background: white; border-top: 0; border-bottom: 1px solid #999; }
+      .masthead-inner { display: block; padding: 0 0 0.8rem; }
+      .course-label { color: var(--purple); }
+      h1 { font-size: 12pt; }
+      .layout { display: block; max-width: none; padding: 0; }
+      .slide, .slide + .slide {
+        display: block;
+        margin: 0;
+        padding: 1.2rem 0 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        break-before: page;
+      }
+      .slide:first-child { break-before: auto; }
+      h2 { max-width: none; font-size: 25pt; }
+      h2:focus-visible { outline: none; }
+      h2, h3, .eyebrow { break-after: avoid; }
+      .lead { margin-top: 1rem; font-size: 11pt; }
+      .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+      .card, .insight, .product-levels li, .takeaway { break-inside: avoid; }
+      .card.accent, .insight, .takeaway { color: var(--ink); background: white; }
+      .takeaway { border: 1px solid #999; padding: 1.2rem; }
+      .takeaway .card-label { color: var(--purple); }
+      .takeaway .question { font-size: 15pt; }
+      .reading-note { margin-top: 1.2rem; }
+      p { orphans: 3; widows: 3; }
+      a { color: var(--purple-dark); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#journal">Skip to journal</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div>
+        <p class="course-label">ENTRE 555 &nbsp;/&nbsp; Alertness Journal &nbsp;/&nbsp; Week 02 &nbsp;/&nbsp; Alex Kim</p>
+        <h1>The value beyond the function.</h1>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <nav aria-label="Journal sections">
+          <p class="nav-label">The reflection</p>
+          <ol class="section-menu">
+            <li><a href="#starting-point"><span class="section-number" aria-hidden="true">01</span> My starting point</a></li>
+            <li><a href="#beyond-selling"><span class="section-number" aria-hidden="true">02</span> Beyond selling</a></li>
+            <li><a href="#differentiation"><span class="section-number" aria-hidden="true">03</span> Differentiation</a></li>
+            <li><a href="#intangible-value"><span class="section-number" aria-hidden="true">04</span> Intangible value</a></li>
+            <li><a href="#whole-product"><span class="section-number" aria-hidden="true">05</span> Whole product</a></li>
+            <li><a href="#takeaway"><span class="section-number" aria-hidden="true">06</span> My takeaway</a></li>
+          </ol>
+        </nav>
+        <p class="sidebar-note">A personal reflection on Theodore Levitt&rsquo;s <em>The Marketing Imagination.</em></p>
+      </div>
+    </aside>
+
+    <div class="content">
+      <main id="journal" tabindex="-1">
+        <section class="slide" id="starting-point" aria-labelledby="starting-point-title">
+          <p class="eyebrow">01 &nbsp;/&nbsp; My starting point</p>
+          <h2 id="starting-point-title" tabindex="-1">Seeing XBOX Data as a whole product.</h2>
+          <p class="lead">I was recently nominated to head an engineering group called <strong>XBOX Data</strong>. There have been many questions about the scope of work the group owns, but relatively little discussion of the intangible value we could add beyond being a functional unit.</p>
+          <p class="body-copy">Reading Levitt made me think about what differentiates me from others at a similar level, and what differentiates my group from other groups. What surprised me was how broadly this way of thinking could apply.</p>
+          <div class="pair">
+            <div class="card">
+              <p class="card-label">The discussion so far</p>
+              <h3>What work does the group own?</h3>
+              <p>A question about the boundaries of our function.</p>
+            </div>
+            <div class="card accent">
+              <p class="card-label">The question the readings opened</p>
+              <h3>What is the value of the whole offering?</h3>
+              <p>A question that reaches beyond functional scope.</p>
+            </div>
+          </div>
+          <p class="reading-note">Context: my own leadership reflection, considered through the three required readings.</p>
+        </section>
+
+        <section class="slide" id="beyond-selling" aria-labelledby="beyond-selling-title">
+          <p class="eyebrow">02 &nbsp;/&nbsp; Question 1: Marketing beyond selling</p>
+          <h2 id="beyond-selling-title" tabindex="-1">Marketing begins before persuasion.</h2>
+          <p class="lead">I took away a distinction between making an existing offer sound attractive and understanding what makes that offer valuable to the people receiving it. Marketing goes beyond the act of selling.</p>
+          <div class="pair">
+            <div class="card">
+              <p class="card-label">A selling lens</p>
+              <h3>How do I persuade someone to accept what is already offered?</h3>
+            </div>
+            <div class="card accent">
+              <p class="card-label">A marketing lens</p>
+              <h3>What should the whole offering do for the person receiving it?</h3>
+            </div>
+          </div>
+          <p class="body-copy">Thinking about my own differentiation and my group&rsquo;s differentiation moves the question beyond how we describe our responsibilities. It asks what makes the underlying contribution compelling and attractive.</p>
+          <div class="insight">
+            <p><strong>My reflection:</strong> this is a change in how I think about the group, not a marketing initiative I have already carried out.</p>
+          </div>
+          <p class="reading-note">Reading connection: Levitt&rsquo;s broader customer-value perspective in <a href="https://www.simonandschuster.com/books/Marketing-Imagination/Theodore-Levitt/9780029190906"><em>The Marketing Imagination</em></a>.</p>
+        </section>
+
+        <section class="slide" id="differentiation" aria-labelledby="differentiation-title">
+          <p class="eyebrow">03 &nbsp;/&nbsp; Question 2: Differentiating anything</p>
+          <h2 id="differentiation-title" tabindex="-1">The core function is not the whole difference.</h2>
+          <p class="lead">Levitt argues that even apparently similar offerings can be differentiated. The underlying good or service matters, but it does not exhaust what the buyer receives or values.</p>
+          <p class="body-copy">This was eye-opening because I had been thinking about differentiation at the level of people and groups. The reading gave me a way to consider it as a broader strategic question: not only <em>what is different?</em>, but <em>why would that difference matter to someone?</em></p>
+          <div class="insight">
+            <p><strong>Difference alone is not the point.</strong> Its value depends on the recipient. Differentiation is not automatically superiority, more features, or a higher price.</p>
+          </div>
+          <p class="body-copy">For XBOX Data, the insight is that a definition of our work need not be a complete definition of our value. I am not claiming that we have already identified or demonstrated that difference.</p>
+          <p class="reading-note">Reading connection: <a href="https://store.hbr.org/product/marketing-success-through-differentiation-of-anything/80107">&ldquo;Differentiation&mdash;of Anything&rdquo;</a>.</p>
+        </section>
+
+        <section class="slide" id="intangible-value" aria-labelledby="intangible-value-title">
+          <p class="eyebrow">04 &nbsp;/&nbsp; Question 3: Tangible and intangible value</p>
+          <h2 id="intangible-value-title" tabindex="-1">Not all value is a visible feature.</h2>
+          <p class="lead">The second reading helped me see why tangible and intangible value should not be treated as completely separate categories. A physical offering can carry intangible benefits; an intangible offering can need visible evidence.</p>
+          <div class="pair">
+            <div class="card">
+              <p class="card-label">Making the intangible tangible</p>
+              <h3>Make a promise easier to evaluate.</h3>
+              <p>Give the recipient something observable that helps them assess a benefit they cannot directly inspect. A signal is not automatically proof of delivery.</p>
+            </div>
+            <div class="card accent">
+              <p class="card-label">Intangible value around a tangible offering</p>
+              <h3>Recognize what the object alone cannot explain.</h3>
+              <p>Benefits such as confidence, meaning, or reassurance are not simply physical properties of the item.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <p><strong>Where my observation stops:</strong> I have noticed the limited discussion of XBOX Data&rsquo;s intangible value. I have not yet identified a practice that makes that value tangible, so this remains an open question rather than a demonstrated example.</p>
+          </div>
+          <p class="reading-note">Reading connection: <a href="https://store.hbr.org/product/marketing-intangible-products-and-product-intangibles/81306">&ldquo;Marketing Intangible Products and Product Intangibles&rdquo;</a>.</p>
+        </section>
+
+        <section class="slide" id="whole-product" aria-labelledby="whole-product-title">
+          <p class="eyebrow">05 &nbsp;/&nbsp; Question 4: The whole product</p>
+          <h2 id="whole-product-title" tabindex="-1">Four levels. A broader view of value.</h2>
+          <p class="lead">Levitt&rsquo;s total product concept gives me a vocabulary for looking beyond the basic offering, from the generic product to its further possibilities.</p>
+          <ol class="product-levels" aria-label="The four product levels, from generic to potential">
+            <li>
+              <span class="level-number" aria-hidden="true">01</span>
+              <div><h3>Generic product</h3><p>The basic good or service being offered: the starting point, not the full account of what a buyer receives.</p></div>
+            </li>
+            <li>
+              <span class="level-number" aria-hidden="true">02</span>
+              <div><h3>Expected product</h3><p>The generic offering plus the conditions and benefits the relevant buyer requires for it to be acceptable.</p></div>
+            </li>
+            <li>
+              <span class="level-number" aria-hidden="true">03</span>
+              <div><h3>Augmented product</h3><p>Benefits offered beyond that buyer&rsquo;s normal expectations. What counts as an extra depends on the buyer and can change over time.</p></div>
+            </li>
+            <li>
+              <span class="level-number" aria-hidden="true">04</span>
+              <div><h3>Potential product</h3><p>Further ways the offering could be developed or transformed. These are possibilities, not benefits already being delivered.</p></div>
+            </li>
+          </ol>
+          <p class="body-copy">I can now consider the group&rsquo;s functional scope as a starting point, rather than the whole product. I have not yet defined what belongs in each layer for XBOX Data.</p>
+          <p class="reading-note">Reading connection: the product levels belong primarily to <a href="https://store.hbr.org/product/marketing-success-through-differentiation-of-anything/80107">&ldquo;Differentiation&mdash;of Anything&rdquo;</a>, not only to the title chapter.</p>
+        </section>
+
+        <section class="slide" id="takeaway" aria-labelledby="takeaway-title">
+          <p class="eyebrow">06 &nbsp;/&nbsp; What the readings changed for me</p>
+          <h2 id="takeaway-title" tabindex="-1">Defining the work is only the starting point.</h2>
+          <p class="lead">The biggest change for me is not a new way to upsell. It is a new way to think about what is being offered in the first place.</p>
+          <p class="body-copy">Differentiation opened the question of value beyond the core function. The tangible and intangible distinction expanded what that value could mean. The whole product concept helped me bring those ideas together and consider the entire group as an offering.</p>
+          <p class="body-copy">I understand marketing imagination as broader than making a product sound better or charging more for it. It invites me to reconsider what makes the offering valuable. Applying that lens to an internal engineering group is my own extension of the readings.</p>
+          <div class="takeaway">
+            <p class="card-label">The question I am taking forward</p>
+            <p class="question">What intangible value could XBOX Data add beyond being a functional unit?</p>
+          </div>
+          <p class="reading-note">Reading connection: a personal synthesis of the three required readings in <a href="https://www.simonandschuster.com/books/Marketing-Imagination/Theodore-Levitt/9780029190906"><em>The Marketing Imagination</em></a>.</p>
+        </section>
+      </main>
+
+      <div class="controls" id="slide-controls" role="group" aria-label="Slide controls" hidden>
+        <button class="slide-button" id="previous-slide" type="button"><span aria-hidden="true">&larr;</span> Previous</button>
+        <p class="slide-status" role="status" aria-live="polite" aria-atomic="true"><span class="sr-only">Slide </span><span id="slide-count">1 of 6</span></p>
+        <button class="slide-button next" id="next-slide" type="button">Next <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const sectionLinks = Array.from(document.querySelectorAll(".section-menu a"));
+      const journal = document.getElementById("journal");
+      const previous = document.getElementById("previous-slide");
+      const next = document.getElementById("next-slide");
+      const count = document.getElementById("slide-count");
+      let currentIndex = 0;
+
+      function indexFromFragment() {
+        const fragment = window.location.hash.slice(1);
+        const index = slides.findIndex((slide) => slide.id === fragment);
+        return index === -1 ? 0 : index;
+      }
+
+      function showSlide(index, moveFocus = false) {
+        currentIndex = index;
+        slides.forEach((slide, slideIndex) => {
+          slide.classList.toggle("is-active", slideIndex === index);
+        });
+        sectionLinks.forEach((link, linkIndex) => {
+          if (linkIndex === index) {
+            link.setAttribute("aria-current", "step");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+        previous.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        count.textContent = `${index + 1} of ${slides.length}`;
+
+        if (moveFocus) {
+          slides[index].querySelector("h2").focus({ preventScroll: true });
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function navigateTo(index) {
+        if (index < 0 || index >= slides.length) return;
+        if (window.location.hash === `#${slides[index].id}`) {
+          showSlide(index, true);
+        } else {
+          window.location.hash = slides[index].id;
+        }
+      }
+
+      sectionLinks.forEach((link, index) => {
+        link.addEventListener("click", (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          navigateTo(index);
+        });
+      });
+      previous.addEventListener("click", () => navigateTo(currentIndex - 1));
+      next.addEventListener("click", () => navigateTo(currentIndex + 1));
+      document.querySelector(".skip-link").addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        journal.focus();
+        journal.scrollIntoView();
+      });
+
+      window.addEventListener("hashchange", () => {
+        showSlide(indexFromFragment(), true);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        if (event.target instanceof Element &&
+            event.target.closest("a, button, input, textarea, select, [contenteditable], [role='button']")) return;
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          navigateTo(currentIndex + (event.key === "ArrowRight" ? 1 : -1));
+        }
+      });
+
+      showSlide(indexFromFragment());
+      document.body.classList.add("is-presenting");
+      document.getElementById("slide-controls").hidden = false;
+    })();
+  </script>
+</body>
+</html>
