@@ -1,0 +1,39 @@
+# Agent source pack: ONT crossing the chasm
+
+Research notes to upload to the strategy agent as training files. Compiled 2026-11-04 by four research subagents and reviewed in the main session. **Not yet human-verified:** read each file before uploading, and spot-check the claims you will lean on.
+
+## Training-material register
+
+Final-package item 3 requires every file given to the agent, with one line on why it is there. Each research file contains its own full source table (79 sources in total), with a one-line "why the agent needs it" for every source.
+
+| File | Sources | Why the agent needs it |
+|---|---|---|
+| [01_ont_company_strategy.md](01_ont_company_strategy.md) | CO-1 to CO-12 | ONT's own stated segments, revenue mix, growth trends, and financial constraints, so the agent tests its beachhead against what ONT says it is prioritizing and can afford. |
+| [02_ont_whole_product.md](02_ont_whole_product.md) | WP-1 to WP-22 | What ONT, its partners, or nobody provides for each candidate segment (Levitt's whole product and Moore's whole-product gaps), with list prices. |
+| [03_alternatives.md](03_alternatives.md) | ALT-1 to ALT-20 | The market and product alternatives each segment would compare ONT against (Illumina, PacBio, mail-in services, Sanger, EM-seq, Roche SBX). |
+| [04_segment_evidence.md](04_segment_evidence.md) | SEG-1 to SEG-25 | Customer voice and adoption barriers per segment, plus suggested jobs-to-be-done interview questions. |
+
+Other planned training files, not yet created: the five-lens audit and problem statement (checkpoint), the `beachhead_map.html` template, and the anonymized interview transcript.
+
+## How the evidence is labelled
+
+Every finding carries one of: **Fact**, **Vendor claim** (a company describing itself, including its case studies), **Independent view**, **Customer voice** (an anecdote from one person or thread), or **Inference** (reasoning with no source). Source tables also say whether the page was read in full or only seen as a search snippet; snippet-only claims are lower confidence. The agent's instructions should tell it to respect these labels.
+
+## Where the four files converge (hypotheses, not conclusions)
+
+1. **Small labs doing routine plasmid checks have already switched, but to services, not to owning ONT.** Plasmidsaurus, Eurofins, and GENEWIZ run ONT for about $15 per plasmid with roughly one-day turnaround. ONT books this demand in a segment it is not prioritizing. Treat these services as ONT's channel, not as a beachhead or a rival.
+2. **Sequencing core facilities look like the strongest research-use head pin.** ONT's own H1 2026 investor deck names genome centres, biobanks, and core labs as its research target. Some cores have dropped Sanger for in-house nanopore plasmid services, and each core reaches many labs. **Against it:** research-segment growth fell to 5.4% because of grant-funding pressure; Illumina is adding methylation and long-range products to the NovaSeq X machines cores already own; and the core whole product depends heavily on partners (automation, LIMS).
+3. **Biopharma plasmid and AAV QC is the bigger prize, but probably a later pin.** ONT's BioPharma revenue grew about 30% in FY2025, and ONT has free analysis workflows for both jobs. But pragmatists cannot find peer references because partners keep their work confidential, GMP-ready documentation is unverified, and PacBio leads the accuracy argument (although its finances are weak).
+4. **Methylation looks like a differentiator, not a beachhead.** Native modification calling is real and independently supported, but EM-seq is a cheaper, credible incumbent, and ONT itself presents methylation as a feature across segments.
+5. **Every segment needs analysis and reporting that do not require a bioinformatician.**
+
+This points away from the placeholder call in `beachhead_map.html` (biopharma first). The agent should make that call from the evidence; the map's placeholder data was invented only to demonstrate the layout.
+
+## Verify before relying on these
+
+- **Accuracy claims:** ONT's Q20+/Q30 figures come from a 2022 document. ONT announced new chemistry shipping May-July 2026 (WP-3); confirm what actually shipped.
+- **MinION price conflict:** a snippet shows a US$1,999 starter pack; the price page read in full lists US$5,150 (WP-1).
+- **Q-Line / GMP documentation:** the 2026 brochure blocked automated access, so the 21 CFR Part 11 and GMP claims are unverified (WP-13, WP-14).
+- **Dead links:** WP-18 (ONT certification page) and WP-21 (Plasmidsaurus results guide) returned 404 on 2026-11-04; their claims rest on search snippets.
+- **SEG-13** (2026 review on nanopore for lot release) was only seen through a mirror; the official DOI link is substituted, but the title and content still need checking.
+- **Biggest shared gap:** no evidence anywhere on **who approves sequencing purchases, and how**, in any segment. That is the interview's job.

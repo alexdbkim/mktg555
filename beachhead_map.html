@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONT Beachhead Map</title>
+<style>
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #efede6;
+  --text: #1d1f22;
+  --muted: #5f646b;
+  --border: #dcd9cf;
+  --accent: #1f6f78;
+  --accent-soft: #d6ebec;
+  --won: #8a8f98;
+  --chasm: #2b2f36;
+  --fact: #2f7d3b;
+  --fact-soft: #dff0e1;
+  --assume: #a45d00;
+  --assume-soft: #fbe9cf;
+  --missing: #b3362b;
+  --partner: #a45d00;
+  --has: #2f7d3b;
+  --warn-bg: #fff4d6;
+  --warn-text: #6b4a00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a;
+    --surface: #1e2125;
+    --surface-2: #272b30;
+    --text: #e8e6e1;
+    --muted: #a3a8af;
+    --border: #353a41;
+    --accent: #5fb7c0;
+    --accent-soft: #1d3a3d;
+    --won: #6b7079;
+    --chasm: #0b0c0e;
+    --fact: #7cc788;
+    --fact-soft: #1f3324;
+    --assume: #f0a64a;
+    --assume-soft: #3a2a14;
+    --missing: #f07a6e;
+    --partner: #f0a64a;
+    --has: #7cc788;
+    --warn-bg: #3a2f12;
+    --warn-text: #f3d68a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --surface: #1e2125; --surface-2: #272b30; --text: #e8e6e1; --muted: #a3a8af;
+  --border: #353a41; --accent: #5fb7c0; --accent-soft: #1d3a3d; --won: #6b7079; --chasm: #0b0c0e;
+  --fact: #7cc788; --fact-soft: #1f3324; --assume: #f0a64a; --assume-soft: #3a2a14;
+  --missing: #f07a6e; --partner: #f0a64a; --has: #7cc788; --warn-bg: #3a2f12; --warn-text: #f3d68a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+}
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px 16px 64px; }
+.draft {
+  background: var(--warn-bg); color: var(--warn-text); border-radius: 8px;
+  padding: 10px 14px; font-size: 13px; margin-bottom: 20px;
+}
+header h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+header .sub { color: var(--muted); margin: 0 0 18px; }
+.call {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 16px 18px; margin-bottom: 20px;
+}
+.call .label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.call p { margin: 6px 0 0; font-size: 17px; }
+.holds { margin-top: 10px; font-size: 13px; font-weight: 600; }
+.holds.ok { color: var(--fact); }
+.holds.flip { color: var(--missing); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+.card h2 { font-size: 15px; margin: 0 0 10px; }
+.card h3 { font-size: 13px; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+svg { width: 100%; height: auto; display: block; }
+.pin { cursor: pointer; }
+.pin:focus { outline: none; }
+.pin:focus-visible circle.body { stroke: var(--text); stroke-width: 3; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.sliders label { display: grid; grid-template-columns: 1fr 40px; gap: 4px 10px; align-items: center; font-size: 13px; margin-bottom: 10px; }
+.sliders input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+.sliders .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.rank { list-style: none; padding: 0; margin: 0; }
+.rank li { display: grid; grid-template-columns: 22px 1fr 44px; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; cursor: pointer; }
+.rank .bar { height: 8px; border-radius: 4px; background: var(--surface-2); position: relative; overflow: hidden; grid-column: 2 / 3; }
+.rank .bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 4px; }
+.rank .name { grid-column: 2 / 3; }
+.rank .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank .score { text-align: right; font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.tag.fact { background: var(--fact-soft); color: var(--fact); }
+.tag.assumption { background: var(--assume-soft); color: var(--assume); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+td.s { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.roles { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; margin: 0; }
+.roles dt { color: var(--muted); }
+.roles dd { margin: 0; }
+.gap { display: flex; gap: 8px; align-items: baseline; font-size: 13px; margin-bottom: 6px; }
+.gap b { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; min-width: 62px; }
+.gap b.has { color: var(--has); } .gap b.partner { color: var(--partner); } .gap b.missing { color: var(--missing); }
+.lower { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+@media (max-width: 860px) { .lower { grid-template-columns: 1fr; } }
+.lower ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.lower li { margin-bottom: 6px; }
+.muted { color: var(--muted); }
+.detail-empty { color: var(--muted); font-size: 14px; }
+a { color: var(--accent); }
+.table-scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="draft"><strong>Draft mockup.</strong> Every segment, score, and note below is a placeholder hypothesis for layout only. Nothing here is evidence yet; the agent will replace this data after research and the interview.</div>
+
+  <header>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+  </header>
+
+  <section class="call">
+    <div class="label">The call</div>
+    <p id="call"></p>
+    <div class="holds" id="holds"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>The chasm and the bowling alley</h2>
+      <svg id="alley" viewBox="0 0 640 360" role="img" aria-label="Map of the early market, the chasm, and candidate beachhead segments arranged as bowling pins"></svg>
+      <div class="legend">
+        <span style="--c: var(--won)">Early market (already won)</span>
+        <span style="--c: var(--accent)">Head pin (top score at current weights)</span>
+        <span style="--c: var(--surface-2)">Following pins</span>
+      </div>
+      <p class="muted" style="font-size:13px;margin:10px 0 0">Pins re-rack as you change the weights. Click a pin to see its case.</p>
+    </section>
+
+    <section class="card" id="detail" aria-live="polite">
+      <p class="detail-empty">Select a pin to see its case.</p>
+    </section>
+  </div>
+
+  <div class="grid" style="margin-top:20px">
+    <section class="card">
+      <h2>Stress-test the recommendation</h2>
+      <p class="muted" style="font-size:13px;margin:0 0 12px">How much should each criterion count? If a reasonable change of weights flips the head pin, the recommendation is fragile.</p>
+      <div class="sliders" id="sliders"></div>
+      <button id="reset" type="button" style="font:inherit;font-size:13px;padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer">Reset to our weights</button>
+    </section>
+    <section class="card">
+      <h2>Ranking at these weights</h2>
+      <ol class="rank" id="rank"></ol>
+    </section>
+  </div>
+
+  <div class="lower">
+    <section class="card">
+      <h2>First move</h2>
+      <p id="firstMove" style="font-size:14px;margin:0 0 10px"></p>
+      <h3>What would change our minds</h3>
+      <ul id="killCriteria"></ul>
+    </section>
+    <section class="card">
+      <h2>What we told the agent to ignore</h2>
+      <ul id="ignored"></ul>
+    </section>
+    <section class="card">
+      <h2>Evidence ledger</h2>
+      <ul id="sources"></ul>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   STRATEGY DATA — the only part the agent should change.
+   Scores are 1 (weak) to 5 (strong). Every score carries a tag:
+   "fact" requires a source id from `sources`; otherwise use "assumption".
+   ========================================================================== */
+const STRATEGY = {
+  title: "Oxford Nanopore: where to cross the chasm",
+  subtitle: "Which pragmatist segment should ONT win first in research sequencing, and what whole product does it need?",
+  recommendation: {
+    segmentId: "biopharma",
+    call: "Start with biopharma teams verifying plasmids and viral vectors, because a wrong construct is expensive and long reads answer the whole question in one run; not core facilities first, because they follow their users' demand rather than lead it."
+  },
+  criteria: [
+    { id: "pain",     label: "Compelling reason to buy",          weight: 5 },
+    { id: "alt",      label: "Weakness of the current alternative", weight: 4 },
+    { id: "whole",    label: "Whole-product readiness",           weight: 4 },
+    { id: "reach",    label: "Reachability and references",       weight: 3 },
+    { id: "wom",      label: "Word of mouth inside the segment",  weight: 2 },
+    { id: "leverage", label: "Leverage into the next pins",       weight: 3 }
+  ],
+  earlyMarket: [
+    { name: "Long-read genomics researchers", note: "Traded accuracy for read length early on." },
+    { name: "Field and outbreak sequencing",  note: "Portability was the reason to buy." }
+  ],
+  segments: [
+    {
+      id: "biopharma",
+      name: "Biopharma construct verification",
+      job: "Confirm a plasmid or viral vector is exactly right before it goes into an expensive downstream step.",
+      roles: { user: "Molecular biology scientist", buyer: "Lab or platform head", approver: "Procurement / QA" },
+      alternative: "Sanger primer walking or an outside whole-plasmid service",
+      scores: {
+        pain:     { s: 4, tag: "assumption", note: "A bad construct can waste weeks of downstream work." },
+        alt:      { s: 3, tag: "assumption", note: "Outsourcing works, but adds turnaround and data-control concerns." },
+        whole:    { s: 3, tag: "assumption", note: "Kits exist; validated QC reporting is unclear." },
+        reach:    { s: 3, tag: "assumption", note: "Reachable through vendor events and peer networks." },
+        wom:      { s: 3, tag: "assumption", note: "Teams talk within companies more than across them." },
+        leverage: { s: 4, tag: "assumption", note: "Could open cell and gene therapy QC." }
+      },
+      gaps: [
+        { item: "Sequencer and library kits", status: "has" },
+        { item: "Push-button construct QC report", status: "partner" },
+        { item: "Documentation a QA group will accept", status: "missing" }
+      ],
+      unlocks: ["Cell and gene therapy QC", "Sequencing core facilities"]
+    },
+    {
+      id: "core",
+      name: "Sequencing core facilities",
+      job: "Offer researchers a reliable menu of sequencing services at predictable cost and turnaround.",
+      roles: { user: "Core staff scientist", buyer: "Core director", approver: "Institutional finance" },
+      alternative: "Existing Illumina fleet plus send-outs",
+      scores: {
+        pain:     { s: 3, tag: "assumption", note: "Pain only appears when users ask for long reads." },
+        alt:      { s: 2, tag: "assumption", note: "Current short-read fleet already meets most requests." },
+        whole:    { s: 3, tag: "assumption", note: "Needs LIMS, billing, and staff training to fit the menu." },
+        reach:    { s: 4, tag: "assumption", note: "Concentrated, known buyers with active user groups." },
+        wom:      { s: 4, tag: "assumption", note: "Core directors share notes through professional networks." },
+        leverage: { s: 5, tag: "assumption", note: "One core exposes many labs to the platform." }
+      },
+      gaps: [
+        { item: "High-throughput instruments", status: "has" },
+        { item: "LIMS and billing integration", status: "partner" },
+        { item: "Peer references from comparable cores", status: "missing" }
+      ],
+      unlocks: ["Methylation and epigenetics labs", "Small academic labs"]
+    },
+    {
+      id: "methyl",
+      name: "Methylation and epigenetics labs",
+      job: "Measure DNA modifications without a separate conversion workflow.",
+      roles: { user: "Postdoc or graduate researcher", buyer: "PI", approver: "Grant budget" },
+      alternative: "Bisulfite sequencing on short-read platforms",
+      scores: {
+        pain:     { s: 4, tag: "assumption", note: "Bisulfite conversion damages DNA and adds steps." },
+        alt:      { s: 4, tag: "assumption", note: "The incumbent method cannot read modifications natively." },
+        whole:    { s: 2, tag: "assumption", note: "Modification calling exists; analysis standards are still settling." },
+        reach:    { s: 3, tag: "assumption", note: "Spread across many independent labs." },
+        wom:      { s: 4, tag: "assumption", note: "Tight research community that shares methods." },
+        leverage: { s: 3, tag: "assumption", note: "Could lead to translational epigenetics." }
+      },
+      gaps: [
+        { item: "Native modification detection", status: "has" },
+        { item: "Agreed analysis and reporting standards", status: "missing" },
+        { item: "Published comparisons a reviewer will trust", status: "partner" }
+      ],
+      unlocks: ["Sequencing core facilities"]
+    },
+    {
+      id: "small",
+      name: "Small labs with routine plasmid checks",
+      job: "Get a trustworthy plasmid sequence back quickly and cheaply.",
+      roles: { user: "Graduate student", buyer: "PI", approver: "Department purchasing" },
+      alternative: "Mail-in whole-plasmid sequencing services",
+      scores: {
+        pain:     { s: 2, tag: "assumption", note: "Services already answer this well." },
+        alt:      { s: 1, tag: "assumption", note: "Outsourcing is cheap and needs no new workflow." },
+        whole:    { s: 2, tag: "assumption", note: "Would need to own prep, analysis, and upkeep." },
+        reach:    { s: 4, tag: "assumption", note: "Very numerous and easy to find." },
+        wom:      { s: 3, tag: "assumption", note: "Word of mouth within departments." },
+        leverage: { s: 2, tag: "assumption", note: "Wins here may only grow the service providers." }
+      },
+      gaps: [
+        { item: "Low-cost instrument", status: "has" },
+        { item: "Someone in the lab to own the workflow", status: "missing" },
+        { item: "Clear reason to stop outsourcing", status: "missing" }
+      ],
+      unlocks: []
+    }
+  ],
+  firstMove: "Interview three to five construct-verification teams about their last failed or delayed construct check, then test whether a QA-ready report would change who approves the switch.",
+  killCriteria: [
+    "Teams say their current outside service is fast and trusted enough that ownership adds nothing.",
+    "QA groups will not accept nanopore-based verification without requirements ONT cannot meet soon.",
+    "The interview shows core facilities, not end users, actually decide which platform gets used."
+  ],
+  ignored: [
+    "Vendor performance claims that no independent source confirms.",
+    "Clinical and diagnostic markets: regulatory strategy is out of scope.",
+    "Segments described only by title, size, or demographics.",
+    "Announcing the chasm crossed because of funding, press, or unit sales."
+  ],
+  sources: [
+    { id: "S1", label: "Oxford Nanopore, MinION product page", url: "https://nanoporetech.com/products/sequence/minion", date: "accessed 2026-11-02" },
+    { id: "S2", label: "Brown et al., plasmid verification with MinION, BMC Bioinformatics", url: "https://pubmed.ncbi.nlm.nih.gov/36964503/", date: "2023-03-24" },
+    { id: "S3", label: "Plasmidsaurus, sequencing as a service", url: "https://plasmidsaurus.com/", date: "accessed 2026-11-02" },
+    { id: "S4", label: "Illumina, NovaSeq X series", url: "https://www.illumina.com/systems/sequencing-platforms/novaseq-x-plus.html", date: "accessed 2026-11-02" },
+    { id: "I1", label: "Customer interview (anonymized)", url: "", date: "not yet conducted" }
+  ]
+};
+
+/* ==========================================================================
+   Rendering — no need to edit below.
+   ========================================================================== */
+const $ = (id) => document.getElementById(id);
+const weights = {};
+let selectedId = null;
+
+function resetWeights() { STRATEGY.criteria.forEach(c => weights[c.id] = c.weight); }
+
+function scoreOf(seg) {
+  let total = 0, wsum = 0;
+  STRATEGY.criteria.forEach(c => { total += weights[c.id] * seg.scores[c.id].s; wsum += weights[c.id]; });
+  return wsum ? total / wsum : 0;
+}
+
+function ranked() {
+  return STRATEGY.segments.map(s => ({ seg: s, score: scoreOf(s) }))
+    .sort((a, b) => b.score - a.score);
+}
+
+function esc(t) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+
+function wrapText(text, max) {
+  const words = text.split(" "); const lines = []; let line = "";
+  words.forEach(w => { if ((line + " " + w).trim().length > max) { lines.push(line.trim()); line = w; } else line += " " + w; });
+  if (line.trim()) lines.push(line.trim());
+  return lines;
+}
+
+function drawAlley() {
+  const svg = $("alley");
+  const r = ranked();
+  const css = getComputedStyle(document.documentElement);
+  const col = (v) => css.getPropertyValue(v).trim();
+  let h = "";
+  // zones
+  h += `<rect x="0" y="0" width="190" height="360" rx="10" fill="${col("--surface-2")}"/>`;
+  h += `<text x="95" y="26" text-anchor="middle" font-size="12" fill="${col("--muted")}" font-weight="600">EARLY MARKET</text>`;
+  h += `<rect x="205" y="0" width="58" height="360" fill="${col("--chasm")}" opacity="0.9"/>`;
+  h += `<text x="234" y="180" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="700" letter-spacing="3" transform="rotate(-90 234 180)">THE CHASM</text>`;
+  h += `<text x="450" y="26" text-anchor="middle" font-size="12" fill="${col("--muted")}" font-weight="600">MAINSTREAM (PRAGMATISTS)</text>`;
+  // early market pins
+  STRATEGY.earlyMarket.forEach((e, i) => {
+    const y = 110 + i * 120;
+    h += `<circle cx="95" cy="${y}" r="26" fill="${col("--won")}" opacity="0.55"/>`;
+    wrapText(e.name, 22).forEach((ln, j) => {
+      h += `<text x="95" y="${y + 44 + j * 14}" text-anchor="middle" font-size="11" fill="${col("--muted")}">${esc(ln)}</text>`;
+    });
+  });
+  // bowling slots: head pin closest to the chasm
+  const slots = [[330, 180], [440, 110], [440, 250], [550, 180], [550, 60], [550, 300]];
+  // arrows
+  const arrow = (a, b) => {
+    const [x1, y1] = slots[a], [x2, y2] = slots[b];
+    const dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy), k = 36 / d;
+    return `<line x1="${x1 + dx * k}" y1="${y1 + dy * k}" x2="${x2 - dx * k}" y2="${y2 - dy * k}" stroke="${col("--border")}" stroke-width="2" marker-end="url(#ah)"/>`;
+  };
+  h += `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${col("--border")}"/></marker></defs>`;
+  h += `<path d="M190 180 C 200 180, 270 180, 292 180" stroke="${col("--accent")}" stroke-width="2.5" fill="none" stroke-dasharray="5 4" marker-end="url(#ah)"/>`;
+  const edges = [[0, 1], [0, 2], [1, 3], [2, 3]];
+  edges.forEach(([a, b]) => { if (b < r.length) h += arrow(a, b); });
+  r.forEach((item, i) => {
+    if (i >= slots.length) return;
+    const [x, y] = slots[i];
+    const head = i === 0;
+    const sel = item.seg.id === selectedId;
+    const fill = head ? col("--accent") : col("--surface-2");
+    const tc = head ? "#ffffff" : col("--text");
+    h += `<g class="pin" tabindex="0" role="button" aria-label="${esc(item.seg.name)}, score ${item.score.toFixed(2)}" data-id="${item.seg.id}">`;
+    h += `<circle class="body" cx="${x}" cy="${y}" r="32" fill="${fill}" stroke="${sel ? col("--text") : col("--border")}" stroke-width="${sel ? 3 : 1.5}"/>`;
+    h += `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="${tc}">${item.score.toFixed(1)}</text>`;
+    wrapText(item.seg.name, 20).forEach((ln, j) => {
+      h += `<text x="${x}" y="${y + 48 + j * 13}" text-anchor="middle" font-size="11" fill="${col("--text")}">${esc(ln)}</text>`;
+    });
+    h += `</g>`;
+  });
+  svg.innerHTML = h;
+  svg.querySelectorAll(".pin").forEach(p => {
+    p.addEventListener("click", () => select(p.dataset.id));
+    p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(p.dataset.id); } });
+  });
+}
+
+function drawRank() {
+  const r = ranked(); const max = 5;
+  $("rank").innerHTML = r.map((it, i) => `
+    <li data-id="${it.seg.id}">
+      <span class="num">${i + 1}</span>
+      <span class="name">${esc(it.seg.name)}</span>
+      <span class="score">${it.score.toFixed(2)}</span>
+      <span></span><span class="bar"><i style="width:${(it.score / max) * 100}%"></i></span>
+    </li>`).join("");
+  $("rank").querySelectorAll("li").forEach(li => li.addEventListener("click", () => select(li.dataset.id)));
+  const top = r[0].seg;
+  const rec = STRATEGY.segments.find(s => s.id === STRATEGY.recommendation.segmentId);
+  const el = $("holds");
+  if (top.id === rec.id) { el.className = "holds ok"; el.textContent = `Holds at these weights: ${rec.name} is still the head pin.`; }
+  else { el.className = "holds flip"; el.textContent = `Flips at these weights: ${top.name} overtakes ${rec.name}. What would you have to believe for that to be right?`; }
+}
+
+function select(id) {
+  selectedId = id;
+  const seg = STRATEGY.segments.find(s => s.id === id);
+  const statusLabel = { has: "ONT has", partner: "Partner", missing: "Missing" };
+  const rows = STRATEGY.criteria.map(c => {
+    const sc = seg.scores[c.id];
+    return `<tr><td>${esc(c.label)}</td><td class="s">${sc.s} / 5</td><td>${esc(sc.note)}${sc.src ? ` <span class="muted">[${esc(sc.src)}]</span>` : ""}</td><td><span class="tag ${sc.tag}">${sc.tag}</span></td></tr>`;
+  }).join("");
+  $("detail").innerHTML = `
+    <h2>${esc(seg.name)}</h2>
+    <p style="margin:0 0 12px;font-size:14px">${esc(seg.job)}</p>
+    <dl class="roles">
+      <dt>Uses it</dt><dd>${esc(seg.roles.user)}</dd>
+      <dt>Buys it</dt><dd>${esc(seg.roles.buyer)}</dd>
+      <dt>Approves it</dt><dd>${esc(seg.roles.approver)}</dd>
+      <dt>Does today</dt><dd>${esc(seg.alternative)}</dd>
+    </dl>
+    <h3>Scores and evidence</h3>
+    <div class="table-scroll"><table><thead><tr><th>Criterion</th><th>Score</th><th>Why</th><th>Basis</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <h3>Whole-product gaps</h3>
+    ${seg.gaps.map(g => `<div class="gap"><b class="${g.status}">${statusLabel[g.status]}</b><span>${esc(g.item)}</span></div>`).join("")}
+    <h3>Would help unlock</h3>
+    <p style="margin:0;font-size:13px">${seg.unlocks.length ? seg.unlocks.map(esc).join(" · ") : '<span class="muted">Nothing obvious; a dead-end pin.</span>'}</p>`;
+  drawAlley();
+}
+
+function drawSliders() {
+  $("sliders").innerHTML = STRATEGY.criteria.map(c => `
+    <label>${esc(c.label)}<span class="val" id="v-${c.id}">${weights[c.id]}</span>
+      <input type="range" min="0" max="5" step="1" value="${weights[c.id]}" data-id="${c.id}" aria-label="Weight for ${esc(c.label)}">
+    </label>`).join("");
+  $("sliders").querySelectorAll("input").forEach(inp => inp.addEventListener("input", () => {
+    weights[inp.dataset.id] = +inp.value; $("v-" + inp.dataset.id).textContent = inp.value;
+    drawRank(); drawAlley();
+  }));
+}
+
+function drawStatic() {
+  $("title").textContent = STRATEGY.title;
+  $("subtitle").textContent = STRATEGY.subtitle;
+  $("call").textContent = STRATEGY.recommendation.call;
+  $("firstMove").textContent = STRATEGY.firstMove;
+  $("killCriteria").innerHTML = STRATEGY.killCriteria.map(k => `<li>${esc(k)}</li>`).join("");
+  $("ignored").innerHTML = STRATEGY.ignored.map(k => `<li>${esc(k)}</li>`).join("");
+  $("sources").innerHTML = STRATEGY.sources.map(s =>
+    `<li><strong>${esc(s.id)}</strong> ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label)} <span class="muted">(${esc(s.date)})</span></li>`).join("");
+}
+
+$("reset").addEventListener("click", () => { resetWeights(); drawSliders(); drawRank(); drawAlley(); });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAlley);
+
+resetWeights();
+drawStatic();
+drawSliders();
+drawRank();
+select(STRATEGY.recommendation.segmentId);
+</script>
+</body>
+</html>
