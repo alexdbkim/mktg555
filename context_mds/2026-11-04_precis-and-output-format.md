@@ -64,6 +64,17 @@ Four files (79 sources) were produced on 2026-11-04 by research subagents and re
 
 The map's placeholder call (biopharma first) is just layout data and now conflicts with the research; the agent should make the real call.
 
+A fifth file, `05_crossing_the_chasm_framework.md` (13 sources, including two of Moore's own slide decks), turns Moore into a decision method: the nine-point beachhead checklist, showstopper screening, next-pin types (word-of-mouth vs whole-product leverage), buyer roles for life-science tools, critiques, and 10 pushback rules ready for the agent's instructions. It found the map's scoring only partly matched Moore.
+
+**Map revised on 2026-11-04 to follow Moore's checklist:**
+- **Eight scored criteria:** target customer, compelling reason to buy, whole product, competition (these four are flagged as showstoppers, per book summaries), plus partners and allies, distribution, pricing, and next target customer.
+- **Positioning** is now an output, not a score: each segment shows a filled Moore positioning statement ("For ... who ..., unlike ...").
+- **Showstopper rule:** any showstopper score at or below `showstopperFloor` (1) eliminates the segment. Eliminated pins drop into a "knocked out" gutter, and a toggle lets viewers compare against a plain weighted average.
+- **Roles** are Moore's end user, technical buyer, and economic buyer. Next pins name their leverage type (word of mouth vs whole product).
+- **Placeholder data** now loosely reflects the research: core facilities are the head pin (3.35), biopharma second (3.23), methylation third, and small labs are knocked out on compelling reason to buy and competition. Still placeholder: all scores are tagged "assumption" and unverified.
+
+The team asked not to start drafting checkpoint files yet.
+
 ## Suggested next steps (not yet started)
 
 1. Pick the platform with the partner: a shared Claude Project is recommended (web search on, image generation off).

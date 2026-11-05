@@ -4,7 +4,7 @@ Research notes to upload to the strategy agent as training files. Compiled 2026-
 
 ## Training-material register
 
-Final-package item 3 requires every file given to the agent, with one line on why it is there. Each research file contains its own full source table (79 sources in total), with a one-line "why the agent needs it" for every source.
+Final-package item 3 requires every file given to the agent, with one line on why it is there. Each research file contains its own full source table (92 sources in total), with a one-line "why the agent needs it" for every source.
 
 | File | Sources | Why the agent needs it |
 |---|---|---|
@@ -12,6 +12,7 @@ Final-package item 3 requires every file given to the agent, with one line on wh
 | [02_ont_whole_product.md](02_ont_whole_product.md) | WP-1 to WP-22 | What ONT, its partners, or nobody provides for each candidate segment (Levitt's whole product and Moore's whole-product gaps), with list prices. |
 | [03_alternatives.md](03_alternatives.md) | ALT-1 to ALT-20 | The market and product alternatives each segment would compare ONT against (Illumina, PacBio, mail-in services, Sanger, EM-seq, Roche SBX). |
 | [04_segment_evidence.md](04_segment_evidence.md) | SEG-1 to SEG-25 | Customer voice and adoption barriers per segment, plus suggested jobs-to-be-done interview questions. |
+| [05_crossing_the_chasm_framework.md](05_crossing_the_chasm_framework.md) | CTC-1 to CTC-13 | Moore's framework as a decision method: his nine-point beachhead checklist (from two of his own slide decks), showstopper screening, whole product and next-pin logic, buyer roles mapped to life-science tools, critiques, and ready-made pushback rules for the instructions. |
 
 Other planned training files, not yet created: the five-lens audit and problem statement (checkpoint), the `beachhead_map.html` template, and the anonymized interview transcript.
 
@@ -29,7 +30,13 @@ Every finding carries one of: **Fact**, **Vendor claim** (a company describing i
 
 This points away from the placeholder call in `beachhead_map.html` (biopharma first). The agent should make that call from the evidence; the map's placeholder data was invented only to demonstrate the layout.
 
+## Framework check on the beachhead map
+
+File 05 finds that `beachhead_map.html` only partly matches Moore. Compelling reason to buy, whole-product readiness, and next-pin leverage are faithful. "Weakness of the current alternative" covers only half of Moore's competition item. "Reachability and references" merges target customer with distribution, and "word of mouth" is not one of his criteria. Partners and allies, and pricing, are missing. Most importantly, a weighted average lets a fatal weakness be averaged away, whereas Moore screens first on four showstoppers (target customer, compelling reason to buy, whole product, competition; per book summaries). Revise the map's criteria before the agent fills it.
+
 ## Verify before relying on these
+
+- **Moore details from summaries only:** the showstopper split, the "whole product deliverable in about 90 days" test, the "win about half of new orders" size rule, and the scenario steps come from book summaries, not the book itself (file 05). Check them against the course reading.
 
 - **Accuracy claims:** ONT's Q20+/Q30 figures come from a 2022 document. ONT announced new chemistry shipping May-July 2026 (WP-3); confirm what actually shipped.
 - **MinION price conflict:** a snippet shows a US$1,999 starter pack; the price page read in full lists US$5,150 (WP-1).
