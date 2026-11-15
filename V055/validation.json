@@ -1,0 +1,23 @@
+{
+  "result": "passed",
+  "versions": "V051-V060",
+  "manualBeforeFix": [
+    "Computer Use in Edge",
+    "App live Browser panel"
+  ],
+  "pluginLimitation": "Browser Use plugin unavailable: node missing on PATH",
+  "checks": [
+    "five pages in all ten versions",
+    "375px layout",
+    "HTML chart activation",
+    "skip preserves page",
+    "pinned help switching and dismissal",
+    "modal tooltip layer",
+    "nested source return and Escape",
+    "comparison URL and reload",
+    "sticky navigation",
+    "source paging focus",
+    "reset disclosure state",
+    "legacy candidate deep link"
+  ]
+}

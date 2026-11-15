@@ -1,0 +1,49 @@
+{
+  "result": "passed",
+  "snapshots": 25,
+  "latestVersion": "V050",
+  "defaultViewMeasurements": [
+    {
+      "page": "beachhead",
+      "height": 1271,
+      "words": 295
+    },
+    {
+      "page": "compare",
+      "height": 1259,
+      "words": 276
+    },
+    {
+      "page": "product",
+      "height": 1432,
+      "words": 296
+    },
+    {
+      "page": "evidence",
+      "height": 1047,
+      "words": 279
+    },
+    {
+      "page": "action",
+      "height": 1028,
+      "words": 267
+    }
+  ],
+  "coverage": [
+    "All five pages per snapshot",
+    "320/375/768px layouts",
+    "Hover/focus/touch help",
+    "Scoring boundaries",
+    "Selection sync",
+    "Dialog focus",
+    "Trial planning",
+    "Layers/buyer path",
+    "Stable next-pin edges and refreshed scores",
+    "Source filters and pagination",
+    "History/deep links",
+    "Reduced motion",
+    "Offline",
+    "Malformed initial data",
+    "Print"
+  ]
+}

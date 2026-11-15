@@ -60,3 +60,58 @@ At least one real conversation must be conducted as a jobs-to-be-done inquiry, r
 **Current direction:** Oxford Nanopore Technologies' research-use sequencing, asking which pragmatist segment to win first and what whole product it needs. The [November 4 decision record](context_mds/2026-11-04_precis-and-output-format.md) records instructor approval of the precis. Ansa/Bambu recommendations in the November 1 planning documents are historical, not the current selection.
 
 The repository holds research, a checkpoint draft, and an [interactive beachhead-map template](beachhead_map.html), not a completed agent. The map's scores and strategy are placeholders; the checkpoint does not claim an interview or agent test has occurred. Existing journal drafts are preserved. Missing PDF-to-Markdown conversions have been added alongside their originals; differently named existing copies are mapped in the [weekly source index](Documents/WeeklyTopic.md#source-index-and-conversion-map). Week 1 materials and the agent field guide were not present in the supplied documents.
+
+### Incremental HTML revisions
+
+**Current recommended version: [V060 - the final targeted bug-fix pass](V060/beachhead_map.html).** Earlier snapshots are preserved for comparison, not recommended over the latest version.
+
+[RevisionPlan-1114.md](RevisionPlan-1114.md) is the task/idea menu. **The original `beachhead_map.html` is preserved.** Each folder below is a cumulative, independently openable revision: open its `beachhead_map.html` directly in a browser, or copy the entire folder elsewhere. Local images, fonts, scripts, styles, research notes and asset attribution are included; no server or application install is required. `revision.json` records the single added aspect and cumulative history.
+
+| Version | One added plan aspect |
+|---|---|
+| [V002](V002/beachhead_map.html) | V01: ONT-inspired design, official product imagery and local Noto Sans typography |
+| [V003](V003/beachhead_map.html) | F01: Research-use scope and provisional, checkpoint-aligned claims |
+| [V004](V004/beachhead_map.html) | F04: Versioned, validated content contract and strategy JSON download |
+| [V005](V005/beachhead_map.html) | F02: Claim-level evidence status and explicit uncertainty |
+| [V006](V006/beachhead_map.html) | F03: Zero weights, ties, unknown scores, gates and scenario/baseline separation |
+| [V007](V007/beachhead_map.html) | F05: Keyboard-operable selection, visible help and focus |
+| [V008](V008/beachhead_map.html) | F06: Embedded offline source register, JavaScript-disabled notice and print layout |
+| [V009](V009/beachhead_map.html) | I01: 30-second problem and decision overview |
+| [V010](V010/beachhead_map.html) | I02: Side-by-side segment comparison |
+| [V011](V011/beachhead_map.html) | I09: Proposed first validation action, responsibility and stop conditions |
+| [V012](V012/beachhead_map.html) | V02: Progressive disclosure of segment and workbench detail |
+| [V013](V013/beachhead_map.html) | V03: Navigation around the three open-house questions |
+| [V014](V014/beachhead_map.html) | I07: Searchable, filterable evidence explorer and source dialog |
+| [V015](V015/beachhead_map.html) | I04: Whole-product ownership and Levitt product levels |
+| [V016](V016/beachhead_map.html) | I03: Proposed buyer journey and research questions |
+| [V017](V017/beachhead_map.html) | I05: Transparent weight presets and ranking-change explanations |
+| [V018](V018/beachhead_map.html) | I06: Explicit proposed expansion relationships, separate from ranking |
+| [V019](V019/beachhead_map.html) | I10: Five decision-relevant frameworks and plain-English glossary |
+| [V020](V020/beachhead_map.html) | I08: Local import and comparison of actual pre-/post-interview runs |
+| [V021](V021/beachhead_map.html) | D03: Local import of the five actual exchanges and team critique |
+| [V022](V022/beachhead_map.html) | D04: Visitor-question copying and user-confirmed real-agent handoff |
+| [V023](V023/beachhead_map.html) | D01: Blank-input ownership/outsourcing cost scenario |
+| [V024](V024/beachhead_map.html) | D02: Validated scenario export/import with a strategy fingerprint |
+| [V025](V025/beachhead_map.html) | V04: Restrained selection/ranking feedback and reduced-motion support |
+
+**Evidence is still pending.** Interview comparisons, process exchanges and real-agent access are not fabricated. Their interfaces remain explicitly awaiting user-supplied material. The economics tool has no assumed prices: enter equivalent-output costs, volumes, dates and sources before calculating. Imported files remain local to the current browser tab; use the download controls to preserve a review or preference scenario. These revisions are not completed assignment deliverables or independently verified market recommendations.
+
+The ONT website and product pages were inspected for the blue/white palette, product photography and typography, not copied as marketing copy. Each folder's `assets/attribution.json` lists exact official image/font URLs and download hashes; `assets/OFL.txt` contains the Noto Sans license. The pages clearly identify the work as an independent academic project, not ONT endorsement. New schema-v2 output instructions are documented within the revisions; the original checkpoint instructions are not silently changed.
+
+### Focused redesign: V026-V050
+
+[Open V050](V050/beachhead_map.html) | [25-refinement index and reproduced-bug review](V050/review.html) | [Validation summary](V050/validation.json).
+
+Twenty-five additional cumulative snapshots replace the overloaded workbench with **five focused pages**: Beachhead, Compare, Whole product, Evidence, and First move. Each folder remains independently openable offline. The original and V002-V025 are unchanged.
+
+The chasm is now an explicitly conceptual adoption curve with clickable stages, candidate scouting, barrier explanations and a separate, stable next-pin map. Other interactions include score/positioning dialogs, a proposed trial-plan builder, Levitt layers, buyer/action steppers, source search/pagination and reversible challenges to the saved recommendation. Hover, focus and tap expose explanations; one candidate selection is shared across the guide.
+
+The cost calculator, interview/trail import forms, manual agent-link editor, product catalogue, duplicate source registers and long course glossary were removed from the main experience. The required real agent, interview, five exchanges and final package remain assignment obligations, not fabricated page content.
+
+The review records reproduced missing hover text, selection drift and a malformed-import crash in the old workbench. Validation covers all five pages of all 25 new snapshots, 320/375/768px layouts, hover/focus/touch, shared selection, scoring edge cases, history/deep links, source pagination, malformed initial data, reduced motion, isolated offline opening and a clean printed brief. V050's default views contain roughly 270-300 visible words each, rather than V025's approximately 1,800-word initial view.
+
+### Final targeted fixes: V051-V060
+
+[Open V060](V060/beachhead_map.html) | [Fix-by-fix review](V060/review.html) | [Validation results](V060/validation.json).
+
+This pass used Computer Use in the existing Edge window and the app's live Browser panel. It corrected the skip-link routing, pinned-help switching, hover dismissal, modal help visibility, nested explanation return path, clipped navigation, SVG-control compatibility, comparison-link context, paging focus and incomplete exploration reset. The ten snapshots add no new strategy sections. The Browser Use plugin itself could not activate because `node` was unavailable on PATH; its tools were not used. All ten snapshots and focused V060 regressions passed; prior files are unchanged.

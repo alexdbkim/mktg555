@@ -1,0 +1,15 @@
+.draft code{overflow-wrap:anywhere}
+
+#content-contract details p{line-height:1.8}
+
+.gap b{min-width:90px;font-size:10px}
+.notice p{margin-bottom:0}
+
+#reset-scenario{margin-left:10px}
+
+:focus-visible{outline:3px solid #007fa8;outline-offset:4px}
+.skip-link{position:absolute;top:-100px;left:16px;background:#fff;z-index:100;padding:12px 20px}
+.skip-link:focus{top:10px}
+.criterion-help{grid-column:1 / -1;color:var(--muted);font-size:11px;font-weight:400}
+.rank-button{min-height:44px}
+summary,input,button,select{scroll-margin-top:20px}
