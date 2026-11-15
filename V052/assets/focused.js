@@ -1,0 +1,578 @@
+"use strict";
+const enabled = name => REFINEMENTS.includes(name);
+const fixed = name => FIXES.includes(name);
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+const PAGES = ["beachhead", "compare", "product", "evidence", "action"];
+const PAGE_NAMES = ["Beachhead", "Comparison", "Whole product", "Evidence", "First move"];
+const STAGES = [
+  { id: "innovators", label: "Innovators", title: "Explore what is possible", note: "A technically radical mechanism can justify experimentation. It is not, by itself, proof of disruption or demand from routine-service buyers." },
+  { id: "visionaries", label: "Early adopters", title: "Pursue a new advantage", note: "A visionary can accept integration work for a novel result. Pragmatists need a dependable whole product and relevant operating references." },
+  { id: "pragmatists", label: "Early majority", title: "Make the complete outcome dependable", note: "The candidate beachhead needs a recurring job, an economic buyer, acceptable workflow economics and comparable references. ONT's stage depends on the application." },
+  { id: "conservatives", label: "Late majority", title: "Reduce change and operating risk", note: "Established routines, support and reliable economics matter. Do not infer this stage from funding, publications or device shipments." },
+  { id: "skeptics", label: "Laggards", title: "Prefer the established approach", note: "Keeping the current workflow can be rational. An outsourced nanopore result can solve the job without in-house ownership." }
+];
+const PARTS = [
+  { id: "intake", name: "Sample intake & prep", owner: "Customer / service operator", note: "Validate sample requirements, SOPs, staff time and repeat work.", refs: ["R3", "R6"] },
+  { id: "sequence", name: "Sequence the sample", owner: "ONT offering; fit to verify", note: "Choose hardware and consumables for the actual recurring job, volume and usable result—not the largest device.", refs: ["R4"] },
+  { id: "compute", name: "Compute & basecalling", owner: "ONT software + customer compute", note: "Confirm chemistry/model versions, compute resources, installation and who keeps the workflow running.", refs: ["R5", "R6"] },
+  { id: "analysis", name: "Application analysis", owner: "Customer / unresolved provider", note: "Check assembly, annotation or modification analysis against the specific research question and acceptance criteria.", refs: ["R5", "R6", "R7"] },
+  { id: "report", name: "Report & integrate", owner: "Customer / partner not yet identified", note: "Define an interpretable accepted result, LIMS/billing fit and responsibility for a failed analysis. No integration partner is fabricated.", refs: ["R3", "R6"] },
+  { id: "support", name: "Training & routine support", owner: "ONT + customer; scope unverified", note: "Establish who owns failures, support, turnaround and comparable operating references.", refs: ["R1", "R3"] }
+];
+const LAYERS = [
+  ["Generic", "Native molecules become sequence data. The instrument and flow cell are only the starting point."],
+  ["Expected", "A usable answer, reliable sample handling, reporting, predictable turnaround and support. This buyer's expectations must be established."],
+  ["Augmented", "Native or long-range context adds value only when it improves this research job beyond what the buyer normally expects."],
+  ["Potential", "A packaged core service with billing, reporting, training and peer references. Proposed, not an existing integrated offering."]
+];
+const state = {
+  page: "beachhead", selected: STRATEGY?.recommendation?.segmentId,
+  compareB: Array.isArray(STRATEGY?.segments) ? STRATEGY.segments.find(s => s && typeof s.id==="string" && s.id !== STRATEGY.recommendation?.segmentId)?.id : undefined,
+  stage: "pragmatists", map: "curve", barrier: null, layer: 1, buyer: 0, action: 0, challenge: null,
+  weights: {}, gates: true, allCriteria: false,
+  sourceQuery: "", sourceType: "", sourceSegment: "", sourcePage: 0,
+  plans: {}, selectedPart: "intake"
+};
+const segment = id => STRATEGY.segments.find(s => s.id === id);
+const presentation = id => STRATEGY.presentation?.[id] || { short: segment(id).name, job: segment(id).job };
+const shortName = id => presentation(id).short;
+const source = id => STRATEGY.sources.find(s => s.id === id);
+const sourceNumber = id => /^R\d+$/.test(id) ? id.slice(1) : id;
+const validScore = n => typeof n === "number" && Number.isFinite(n) && n >= 1 && n <= 5;
+const status = text => { $("live-status").textContent = text; };
+const tip = text => `data-tip="${escapeHTML(text)}"${enabled("hover-help") ? "" : ` title="${escapeHTML(text)}"`}`;
+function safeURL(url) {
+  if (typeof url !== "string") return "";
+  if (/^https:\/\//i.test(url)) {
+    try { const parsed = new URL(url); return parsed.username || parsed.password ? "" : parsed.href; }
+    catch { return ""; }
+  }
+  return /^agent_sources\/[\w.-]+\.md$/.test(url) ? url : "";
+}
+function citation(id) {
+  const record = source(id);
+  return record ? `<button type="button" class="citation" data-source="${escapeHTML(id)}" ${tip(record.label)} aria-label="Source ${escapeHTML(sourceNumber(id))}: ${escapeHTML(record.label)}">[${escapeHTML(sourceNumber(id))}]</button>` : '<span class="caption">Source unavailable</span>';
+}
+const citations = ids => (ids || []).map(citation).join(" ");
+function validateData(data) {
+  const errors = [], object = value => value && typeof value === "object" && !Array.isArray(value);
+  if (!object(data) || !Array.isArray(data.segments) || !Array.isArray(data.criteria) || !Array.isArray(data.sources)) return ["Strategy requires segments, criteria and sources arrays."];
+  if (enabled("data-integrity") && (data.meta?.schemaVersion!==2 || !["illustrative","agent-draft","refined"].includes(data.meta?.status))) errors.push("A valid schema-v2 strategy status is required.");
+  if (data.segments.length < 2 || !data.criteria.length) errors.push("At least two comparison candidates and one criterion are required.");
+  const checkIds = (items, label) => {
+    const ids = new Set();
+    items.forEach(item => {
+      if (!object(item) || typeof item.id !== "string" || !/^[\w-]+$/.test(item.id) || ["__proto__","constructor","prototype"].includes(item.id) || ids.has(item.id)) errors.push(`${label}: invalid, reserved or duplicate ID.`);
+      else ids.add(item.id);
+    });
+    return ids;
+  };
+  const segmentIds = checkIds(data.segments, "Segment"), criterionIds = checkIds(data.criteria, "Criterion"), sourceIds = checkIds(data.sources, "Source");
+  if (errors.length) return errors;
+  if (!segmentIds.has(data.recommendation?.segmentId) || typeof data.recommendation?.call !== "string") errors.push("A valid saved recommendation and call are required.");
+  if (!Number.isFinite(data.showstopperFloor) || data.showstopperFloor < 1 || data.showstopperFloor > 5) errors.push("Project gate floor must be within 1-5.");
+  data.criteria.forEach(c => {
+    if (!Number.isInteger(c.weight) || c.weight < 0 || c.weight > 5 || typeof c.showstopper !== "boolean" || typeof c.label !== "string" || typeof c.help !== "string" || !c.help.trim()) errors.push(`Invalid criterion ${c.id}; a visible explanation is required.`);
+  });
+  data.segments.forEach(s => {
+    for (const name of ["name", "job", "alternative"]) if (typeof s[name] !== "string" || !s[name].trim()) errors.push(`${s.id}: ${name} required.`);
+    for (const role of ["user", "technical", "economic"]) if (typeof s.roles?.[role] !== "string") errors.push(`${s.id}: ${role} role required, with uncertainty stated.`);
+    criterionIds.forEach(id => {
+      const score = s.scores?.[id];
+      if (!object(score) || (score.s !== null && !validScore(score.s)) || score.tag !== "assumption" || typeof score.note !== "string") errors.push(`${s.id}/${id}: use a judgment score 1-5 or explicit null with a note.`);
+      if (score?.src && !sourceIds.has(score.src)) errors.push(`${s.id}/${id}: missing score source.`);
+    });
+    if (!Array.isArray(s.gaps) || s.gaps.some(g => !object(g) || typeof g.item !== "string" || !["has", "partner", "missing"].includes(g.status))) errors.push(`${s.id}: valid whole-product gaps required.`);
+    if (!Array.isArray(s.evidenceRefs) || s.evidenceRefs.some(id => !sourceIds.has(id))) errors.push(`${s.id}: evidence references must exist.`);
+    if (enabled("data-integrity")) {
+      for (const key of ["target", "need", "category", "benefit", "alternative", "difference"]) if (typeof s.position?.[key] !== "string") errors.push(`${s.id}: complete positioning required.`);
+    }
+  });
+  data.sources.forEach(s => {
+    if (typeof s.label !== "string" || typeof s.url !== "string" || (s.url && !safeURL(s.url))) errors.push(`${s.id}: valid source label and safe URL required.`);
+    if (enabled("data-integrity")) for (const key of ["date", "type", "verification", "limitation"]) if (typeof s[key] !== "string") errors.push(`${s.id}: ${key} required.`);
+  });
+  if (!Array.isArray(data.ignored) || data.ignored.some(v => typeof v !== "string") || typeof data.firstMove !== "string") errors.push("Exclusions and first action required.");
+  if (data.adjacencies && (!Array.isArray(data.adjacencies) || data.adjacencies.some(e => !object(e) || !segmentIds.has(e.from) || !segmentIds.has(e.to) || typeof e.label !== "string" || !Array.isArray(e.basis) || e.basis.some(id => !sourceIds.has(id))))) errors.push("Adjacencies require existing segment and source IDs.");
+  return errors;
+}
+function scoreOf(s) {
+  const active = STRATEGY.criteria.filter(c => state.weights[c.id] > 0);
+  if (!active.length || STRATEGY.criteria.some(c => (c.showstopper || state.weights[c.id]>0) && !validScore(s.scores[c.id]?.s))) return null;
+  return active.reduce((sum, c) => sum + s.scores[c.id].s * state.weights[c.id], 0) / active.reduce((sum, c) => sum + state.weights[c.id], 0);
+}
+function assess(s) {
+  const failed = STRATEGY.criteria.filter(c => c.showstopper && validScore(s.scores[c.id]?.s) && s.scores[c.id].s <= STRATEGY.showstopperFloor);
+  const unknown = STRATEGY.criteria.filter(c => (c.showstopper || state.weights[c.id] > 0) && !validScore(s.scores[c.id]?.s));
+  return { s, score: scoreOf(s), failed, unknown, excluded: state.gates && failed.length > 0 };
+}
+function ranking() {
+  return STRATEGY.segments.map(assess).sort((a, b) =>
+    ((a.excluded ? 2 : a.unknown.length ? 1 : 0) - (b.excluded ? 2 : b.unknown.length ? 1 : 0)) ||
+    ((b.score ?? -1) - (a.score ?? -1)) || a.s.id.localeCompare(b.s.id));
+}
+function rankingMessage() {
+  const rows = ranking().filter(row => !row.excluded && !row.unknown.length && row.score !== null);
+  let message;
+  if (Object.values(state.weights).every(w => w === 0)) message = "No ranking: all weights are zero.";
+  else if (!rows.length) message = "No assessable candidate survives. Unknown evidence is not neutral.";
+  else {
+    const leaders = rows.filter(r => Math.abs(r.score - rows[0].score) < 1e-9);
+    message = leaders.length > 1 ? `Scenario tie: ${leaders.map(r => shortName(r.s.id)).join(" and ")}. No sole winner.` :
+      `Scenario leader: ${shortName(rows[0].s.id)}. ${rows[0].s.id === STRATEGY.recommendation.segmentId ? "Matches" : "Differs from"} the saved hypothesis.`;
+  }
+  return message + (state.gates ? "" : " Gates OFF: diagnostic only.") + " Scores are judgments, not evidence confidence.";
+}
+function preserveFocus(render) {
+  const id = document.activeElement?.id;
+  hideTooltip();
+  render();
+  if (id && $(id)) {
+    let target=$(id);
+    if (fixed("pager-focus") && target.disabled && ["source-next","source-prev"].includes(id)) target=$(id==="source-next"?"source-prev":"source-next");
+    if (target && !target.disabled) target.focus({ preventScroll: true });
+  }
+}
+let tooltipAnchor = null, pinnedHelp = false, dismissedAnchor = null, focusHelp = false;
+function hideTooltip() {
+  if (tooltipAnchor) tooltipAnchor.removeAttribute("aria-describedby");
+  $("tooltip").hidden = true; tooltipAnchor = null; pinnedHelp = false; focusHelp=false;
+}
+function positionTooltip() {
+  if (!tooltipAnchor || !tooltipAnchor.isConnected) { hideTooltip(); return; }
+  const rect = tooltipAnchor.getBoundingClientRect(), box = $("tooltip");
+  box.style.maxWidth = `${Math.min(320, innerWidth - 24)}px`;
+  const size = box.getBoundingClientRect();
+  box.style.left = `${Math.max(12, Math.min(innerWidth - size.width - 12, rect.left))}px`;
+  const below = rect.bottom + 9, above = rect.top - size.height - 9;
+  box.style.top = `${Math.max(10, fixed("help-dismissal") && above>=10 ? above : below + size.height < innerHeight - 10 ? below : above)}px`;
+}
+function showTooltip(anchor, pin = false, fromFocus = false) {
+  if (!enabled("hover-help") || !anchor?.dataset.tip || dismissedAnchor === anchor) return;
+  if (pinnedHelp && tooltipAnchor !== anchor && !(fixed("help-switch") && pin)) return;
+  if (tooltipAnchor !== anchor) hideTooltip();
+  tooltipAnchor = anchor; pinnedHelp = pin || pinnedHelp; focusHelp=fromFocus;
+  if (fixed("modal-help")) {
+    const parent=$("detail-dialog").open?$("detail-dialog"):document.body;
+    if ($("tooltip").parentNode!==parent) parent.append($("tooltip"));
+  }
+  $("tooltip").textContent = anchor.dataset.tip; $("tooltip").hidden = false;
+  anchor.setAttribute("aria-describedby", "tooltip"); positionTooltip();
+}
+let dialogOpener = null;
+let dialogFrames=[];
+function openDialog(title, content, opener) {
+  if (fixed("dialog-back") && $("detail-dialog").open) dialogFrames.push({html:$("dialog-body").innerHTML,sourceId:opener?.dataset.source});
+  hideTooltip(); if (!$("detail-dialog").open) dialogOpener = opener;
+  $("dialog-body").innerHTML = `<p class="eyebrow">Inspect the reasoning</p><h2 id="dialog-title">${escapeHTML(title)}</h2>${content}`;
+  if (!$("detail-dialog").open) $("detail-dialog").showModal();
+  if (fixed("dialog-back")) $("dialog-back").hidden=!dialogFrames.length;
+}
+function backDialog() {
+  if (!dialogFrames.length) return;
+  hideTooltip();
+  const frame=dialogFrames.pop();$("dialog-body").innerHTML=frame.html;
+  $("dialog-back").hidden=!dialogFrames.length;
+  const target=frame.sourceId?$("dialog-body").querySelector(`[data-source="${frame.sourceId}"]`):null;
+  (target||$("dialog-close")).focus();
+}
+function showSource(id, opener) {
+  const record = source(id);
+  if (!record) { status("Source unavailable. No citation has been invented."); return; }
+  const url = safeURL(record.url);
+  openDialog(`[${sourceNumber(id)}] ${record.label}`,
+    `<span class="source-type">${escapeHTML(record.type || "Research context")}</span><p><strong>Verification:</strong> ${escapeHTML(record.verification || "Not independently checked.")}</p><p><strong>Limit:</strong> ${escapeHTML(record.limitation || "Not proof of market-wide demand.")}</p>${enabled("source-provenance") ? `<p><strong>Supports:</strong> ${escapeHTML(record.supports || "Context, not validation of a numerical judgment.")}</p><p><strong>Date:</strong> ${escapeHTML(record.date)}</p>` : ""}<p>${url ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener">Open the original source</a>` : "Real interview source not yet supplied."}</p><p class="caption">Numbers follow the checkpoint reference list. A vendor offering can document availability without independently proving buyer value.</p>`, opener);
+}
+function fillSelect(id, value, includeAll = false) {
+  $(id).innerHTML = (includeAll ? '<option value="">All candidates</option>' : "") + STRATEGY.segments.map(s => `<option value="${escapeHTML(s.id)}">${escapeHTML(shortName(s.id))}</option>`).join("");
+  $(id).value = value;
+}
+function routeFromHash() {
+  const [page, query = ""] = location.hash.slice(1).split("?");
+  if (!page) return { page: "beachhead", selected: state.selected };
+  if (page==="main" && fixed("skip-link")) return {page:state.page,selected:state.selected,compareB:state.compareB};
+  if (!PAGES.includes(page)) { status("Unknown page address. Showing the beachhead page."); return { page: "beachhead", selected: state.selected }; }
+  const params=new URLSearchParams(query),id=params.get("segment"),against=params.get("against");
+  const selected=id&&segment(id)?id:state.selected;
+  const compareB=fixed("comparison-link")&&against&&segment(against)?against:state.compareB!==selected?state.compareB:STRATEGY.segments.find(s=>s.id!==selected).id;
+  return { page, selected, compareB };
+}
+function hashFor(page) {
+  return `#${page}${enabled("shared-context")?"?segment="+encodeURIComponent(state.selected)+(fixed("comparison-link")?"&against="+encodeURIComponent(state.compareB):""):""}`;
+}
+function restoreSelection(route) {
+  if(route.selected!==state.selected)selectSegment(route.selected,false);
+  if(fixed("comparison-link")&&route.compareB&&route.compareB!==state.compareB){state.compareB=route.compareB;$("compare-b").value=state.compareB;renderCompare();}
+}
+function navigate(page, push = true, focus = true) {
+  if (!PAGES.includes(page)) return;
+  hideTooltip(); if ($("detail-dialog").open) $("detail-dialog").close();
+  state.page = page;
+  document.querySelectorAll(".page").forEach(el => { el.hidden = el.id !== `page-${page}`; });
+  if (page==="beachhead") {drawChart();renderCandidates();renderDecision();renderBarriers();}
+  document.querySelectorAll("[data-page]").forEach(link => {
+    if (link.dataset.page === page) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+  });
+  const index = PAGES.indexOf(page);
+  $("page-position").textContent = `${index + 1} / ${PAGES.length} · ${PAGE_NAMES[index]}`;
+  $("page-previous").disabled = index === 0; $("page-next").disabled = index === PAGES.length - 1;
+  $("page-next").textContent = index === PAGES.length - 1 ? "End of guide" : `Next: ${PAGE_NAMES[index + 1]}`;
+  if (push) history.pushState(null, "", hashFor(page));
+  if (fixed("sticky-nav")) $("main").style.scrollMarginTop=(document.querySelector(".page-nav").getBoundingClientRect().height+12)+"px";
+  if (focus) { $(`heading-${page}`).focus({ preventScroll: true }); $("main").scrollIntoView({ block: "start", behavior: "auto" }); }
+  status(`${PAGE_NAMES[index]}, page ${index + 1} of ${PAGES.length}.`); updateContext();
+}
+function updateContext() {
+  if (fixed("comparison-link")) document.querySelectorAll(".page-nav [data-page]").forEach(link=>{link.href=hashFor(link.dataset.page);});
+  if (!enabled("shared-context")) return;
+  $("context-ribbon").hidden = false; $("context-ribbon").className = "context-ribbon";
+  $("context-ribbon").innerHTML = `<span>Exploring <strong>${escapeHTML(shortName(state.selected))}</strong></span><span>Saved hypothesis: <strong>${escapeHTML(shortName(STRATEGY.recommendation.segmentId))}</strong> · No evidence changed</span>`;
+}
+function selectSegment(id, updateURL = true) {
+  if (!segment(id)) { status("Candidate unavailable."); return; }
+  const previous=state.selected;
+  state.selected = id; $("compare-a").value = id; $("product-segment").value = id;
+  if (state.compareB===id) {
+    state.compareB=previous!==id?previous:STRATEGY.segments.find(s=>s.id!==id).id;
+    $("compare-b").value=state.compareB;
+  }
+  preserveFocus(() => { renderDecision(); renderCandidates(); drawChart(); renderCompare(); renderProduct(); renderBuyer(); });
+  updateContext();
+  if (updateURL && enabled("shared-context")) history.replaceState(null, "", hashFor(state.page));
+  status(`${shortName(id)} selected across the guide; compared with ${shortName(state.compareB)}. Saved hypothesis unchanged.`);
+}
+function icon(id) {
+  const drawing = { core: '<path d="M3 19V6l9-4 9 4v13M7 9h2m6 0h2M7 13h2m6 0h2M10 19v-3h4v3"/>', biopharma: '<path d="M9 3v6L4 19h16L15 9V3M8 3h8M7 14h10"/>', methyl: '<path d="M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9M8 6h8M8 18h8"/>', small: '<path d="M4 8h16v12H4zM8 8V4h8v4M9 14h6"/>' };
+  return `<span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">${drawing[id] || drawing.core}</svg></span>`;
+}
+function renderDecision() {
+  const s = segment(state.selected), p = presentation(s.id), baseline = s.id === STRATEGY.recommendation.segmentId;
+  $("decision-card").innerHTML = `<p class="eyebrow">${baseline ? "Working beachhead hypothesis" : "Alternative under exploration"}</p><h2>${escapeHTML(p.short)}</h2><p>${escapeHTML(p.job)}</p><p class="key-question"><strong>What must be true?</strong><br>${escapeHTML(p.question || s.scores.target.note)}</p><img src="assets/minion.webp" alt="ONT MinION product photograph; device availability is not evidence of demand" width="155" height="92"><button type="button" class="button" data-go="compare">Compare this choice</button><p class="caption">${citations(s.evidenceRefs)} <span>${baseline ? "A hypothesis, not a proven winner." : "Saved recommendation has not changed."}</span></p>`;
+}
+function renderCandidates() {
+  $("candidate-cards").innerHTML = STRATEGY.segments.map(s => {
+    const value = scoreOf(s), assessment = assess(s);
+    return `<button type="button" id="candidate-${escapeHTML(s.id)}" class="candidate" data-segment="${escapeHTML(s.id)}" aria-pressed="${s.id === state.selected}" ${tip(`${s.name}. ${s.job} ${assessment.excluded ? "Screened out only under the illustrative project scores." : "Buyer roles and scores are unverified judgments."}`)}>${enabled("scout-cards") ? icon(s.id) : ""}<span class="candidate-name">${escapeHTML(shortName(s.id))}</span>${enabled("scout-cards") ? `<span class="candidate-score" aria-label="${value === null ? "No illustrative score" : "Illustrative score " + value.toFixed(2)}">${value === null ? "?" : value.toFixed(2)}</span>` : ""}<span class="candidate-job">${escapeHTML(presentation(s.id).job)}</span>${assessment.excluded ? '<span class="candidate-badge">Ownership counterexample</span>' : ""}</button>`;
+  }).join("");
+}
+function svgText(text, x, y, max = 24, color = "#315b6d", size = 12) {
+  const words = text.split(" "), lines = []; let line = "";
+  words.forEach(word => { if ((line + " " + word).trim().length > max && line) { lines.push(line); line = word; } else line = (line + " " + word).trim(); });
+  if (line) lines.push(line);
+  return lines.map((value, i) => `<text x="${x}" y="${y + i * (size + 5)}" text-anchor="middle" font-size="${size}" fill="${color}">${escapeHTML(value)}</text>`).join("");
+}
+function drawChart() {
+  const svg = $("chasm-chart");
+  if (enabled("next-pin-map") && state.map === "pins") { drawPins(); return; }
+  svg.setAttribute("viewBox","0 0 900 320");
+  $("map-tabs").innerHTML = enabled("next-pin-map") ? `<div class="segmented"><button data-map="curve" type="button" aria-pressed="true">Adoption</button><button data-map="pins" type="button" aria-pressed="false">Next pins</button></div>` : "";
+  if (!enabled("adoption-curve")) {
+    svg.innerHTML = `<rect x="30" y="30" width="260" height="230" rx="12" fill="#edf6f9"/><rect x="305" y="30" width="90" height="230" rx="5" fill="#014366"/>${svgText("Early applications",160,65,25)}${svgText("The chasm",350,140,10,"#fff",15)}${svgText("Routine research jobs",640,65,25)}${STRATEGY.segments.map((s,i) => `<g class="chart-node" id="chart-${s.id}" role="button" tabindex="0" data-segment="${s.id}" ${tip(s.job)} aria-label="${escapeHTML(s.name)}"><circle cx="${480+i%2*270}" cy="${125+Math.floor(i/2)*100}" r="25" fill="${s.id===state.selected?"#007fa8":"#d7edf5"}"/>${svgText(shortName(s.id),480+i%2*270,170+Math.floor(i/2)*100,24)}</g>`).join("")}`;
+    $("stage-detail").textContent = "A promising application is not yet a dependable routine workflow.";
+    installChartButtons();
+    return;
+  }
+  const locations = [80, 225, 480, 655, 825];
+  const path = (start, end) => {
+    let d = "";
+    for (let x = start; x <= end; x += 5) { const y = 237 - 183 * Math.exp(-Math.pow((x - 520) / 190, 2) / 2); d += `${x === start ? "M" : "L"}${x},${y.toFixed(1)} `; }
+    return d;
+  };
+  let graph = `<defs><linearGradient id="curve-wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cd3e9" stop-opacity=".55"/><stop offset="1" stop-color="#eaf7fb" stop-opacity=".2"/></linearGradient></defs><path d="${path(340,875)} L875 245 L340 245Z" fill="url(#curve-wash)"/><path d="${path(35,300)}" fill="none" stroke="#80aeba" stroke-width="3"/><path d="${path(340,875)}" fill="none" stroke="#007fa8" stroke-width="3"/><line x1="35" y1="245" x2="875" y2="245" stroke="#d6e5eb"/><rect x="303" y="30" width="34" height="215" fill="#014366" rx="3"/><text x="321" y="139" fill="#fff" text-anchor="middle" font-size="11" letter-spacing="2" transform="rotate(-90 321 139)">THE CHASM</text><text x="165" y="20" fill="#526d79" text-anchor="middle" font-size="11">EXPERIMENTAL / VISIONARY</text><text x="590" y="20" fill="#014366" text-anchor="middle" font-size="11">ROUTINE USE / PRAGMATISTS</text>`;
+  STAGES.forEach((stage, i) => {
+    const x = locations[i], y = 237 - 183 * Math.exp(-Math.pow((x - 520) / 190, 2) / 2);
+    graph += `<g class="chart-node" id="stage-${stage.id}" role="button" tabindex="0" data-stage="${stage.id}" aria-pressed="${state.stage===stage.id}" aria-label="${escapeHTML(stage.label)}: ${escapeHTML(stage.note)}" ${tip(stage.note)}><circle cx="${x}" cy="${y}" r="${state.stage===stage.id?10:6}" fill="${state.stage===stage.id?"#014366":"#fff"}" stroke="#007fa8" stroke-width="2"/><rect x="${x-66}" y="258" width="132" height="42" rx="6" fill="${state.stage===stage.id?"#e2f5fc":"transparent"}"/>${svgText(stage.label,x,283,19)}</g>`;
+  });
+  svg.innerHTML = graph;
+  installChartButtons();
+  $("stage-controls").innerHTML = enabled("stage-explorer") ? `<div class="stage-controls">${STAGES.map(stage => `<button id="stage-control-${stage.id}" type="button" data-stage="${stage.id}" aria-pressed="${state.stage===stage.id}" ${tip(stage.note)}>${escapeHTML(stage.label)}</button>`).join("")}</div>` : "";
+  renderStage();
+}
+function renderStage() {
+  const stage = STAGES.find(s => s.id === state.stage);
+  $("stage-detail").innerHTML = `<strong>${escapeHTML(stage.title)}.</strong> ${escapeHTML(stage.note)}`;
+  document.querySelectorAll("[data-stage]").forEach(node => node.setAttribute("aria-pressed", String(node.dataset.stage === state.stage)));
+}
+function drawPins() {
+  const svg = $("chasm-chart"), positions = { core:[370,130], biopharma:[710,85], methyl:[710,225], small:[355,275] };
+  const extra=STRATEGY.segments.filter(s=>!positions[s.id]);
+  extra.forEach((s,i)=>{positions[s.id]=[350+(i%2)*350,380+Math.floor(i/2)*120];});
+  svg.setAttribute("viewBox",`0 0 900 ${Math.max(380,extra.length?480+Math.floor((extra.length-1)/2)*120:380)}`);
+  $("map-tabs").innerHTML = '<div class="segmented"><button data-map="curve" type="button" aria-pressed="false">Adoption</button><button data-map="pins" type="button" aria-pressed="true">Next pins</button></div>';
+  let graph = '<defs><marker id="pin-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#007fa8"/></marker></defs><rect x="25" y="22" width="165" height="265" rx="10" fill="#edf6f9"/><rect x="200" y="22" width="35" height="265" fill="#014366" rx="3"/><text x="220" y="155" text-anchor="middle" fill="#fff" font-size="11" transform="rotate(-90 220 155)">THE CHASM</text>'+svgText("Early research applications",105,115,18);
+  (STRATEGY.adjacencies || []).forEach(edge => {
+    const from=positions[edge.from],to=positions[edge.to];
+    if (from && to) graph+=`<line x1="${from[0]+32}" y1="${from[1]}" x2="${to[0]-35}" y2="${to[1]}" stroke="#007fa8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#pin-arrow)"/>`;
+  });
+  STRATEGY.segments.forEach(s => {
+    const [x,y] = positions[s.id], out=assess(s).excluded;
+    graph+=`<g class="chart-node" id="pin-${s.id}" role="button" tabindex="0" data-segment="${s.id}" ${tip(s.job+" Rank is not an expansion path.")} aria-label="${escapeHTML(s.name)}${out?", illustrative ownership counterexample":""}" aria-pressed="${state.selected===s.id}"><circle cx="${x}" cy="${y}" r="27" fill="${state.selected===s.id?"#007fa8":"#e5f4f9"}" stroke="${out?"#9a2737":"#007fa8"}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${state.selected===s.id?"#fff":"#014366"}" font-size="12">${out?"X":(scoreOf(s)?.toFixed(1)||"?")}</text>${svgText(shortName(s.id),x,y+46,24)}</g>`;
+  });
+  svg.innerHTML=graph;installChartButtons();$("stage-controls").innerHTML="";
+  $("stage-detail").innerHTML=`<strong>Proposed reuse—not proven expansion.</strong> ${(STRATEGY.adjacencies||[]).map((edge,i)=>`<button type="button" class="text-button" data-edge="${i}" ${tip(edge.extra)}>${escapeHTML(edge.label)}</button>`).join(" / ")}<p class="caption">Dashed arrows stay attached to segment IDs. Preference changes never invent new market-entry paths.</p>`;
+}
+function installChartButtons() {
+  if (!fixed("chart-buttons")) return;
+  const svg=$("chasm-chart"),wrap=$("chart-wrap");
+  $("chart-button-layer")?.remove();
+  const layer=document.createElement("div");layer.id="chart-button-layer";layer.className="chart-button-layer";
+  const view=svg.viewBox.baseVal;
+  svg.querySelectorAll(".chart-node").forEach(node=>{
+    const box=node.getBBox(),button=document.createElement("button");
+    button.type="button";button.id=node.id;button.className="chart-hit";
+    for(const [key,value] of Object.entries(node.dataset))button.dataset[key]=value;
+    button.setAttribute("aria-label",node.getAttribute("aria-label")||node.textContent);
+    if(node.hasAttribute("aria-pressed"))button.setAttribute("aria-pressed",node.getAttribute("aria-pressed"));
+    button.style.cssText=`left:${box.x/view.width*100}%;top:${box.y/view.height*100}%;width:${box.width/view.width*100}%;height:${box.height/view.height*100}%;`;
+    node.removeAttribute("id");node.removeAttribute("role");node.removeAttribute("tabindex");node.removeAttribute("aria-label");node.removeAttribute("aria-pressed");
+    for(const key of Object.keys(node.dataset))delete node.dataset[key];
+    node.classList.remove("chart-node");node.setAttribute("aria-hidden","true");
+    layer.append(button);
+  });
+  svg.setAttribute("role","img");wrap.append(layer);
+}
+function renderBarriers() {
+  if (!enabled("barrier-bridge")) return;
+  const barriers = [
+    ["target", "Buyer", "Who can approve the purchase? A scientist's interest does not identify a budget holder."],
+    ["reason", "Recurring job", "Which repeated costly problem creates an immediate reason to change? One example is not demand prevalence."],
+    ["whole", "Complete workflow", "Which prep, compute, reporting and support pieces must work together for an accepted result?"],
+    ["compete", "Credible alternative", "When is local ownership preferable to keeping the workflow or buying an outsourced result?"]
+  ];
+  $("barrier-strip").innerHTML = `<div class="barrier-strip" aria-label="Questions needed to bridge the adoption gap">${barriers.map(([id,name,question]) => `<button id="barrier-${id}" type="button" class="barrier-button" data-barrier="${id}" aria-pressed="${state.barrier===id}" ${tip(question)}>${escapeHTML(name)}<small>Evidence still needed</small></button>`).join("")}</div>${state.barrier ? `<div class="barrier-explanation"><strong>${escapeHTML(barriers.find(b=>b[0]===state.barrier)[2])}</strong><p>${escapeHTML(segment(state.selected).scores[state.barrier].note)} ${citations(segment(state.selected).evidenceRefs)}</p></div>` : ""}`;
+}
+function renderCompare() {
+  const a=segment(state.selected),b=segment(state.compareB);
+  if (a.id===b.id) {
+    $("compare-summary").innerHTML='<p class="notice">Choose two different candidates. A candidate cannot be its own alternative.</p>';$("comparison-matrix").innerHTML="";return;
+  }
+  $("compare-summary").innerHTML=`<div class="compare-summary">${[a,b].map(s=>`<article class="comparison-card"><h2>${escapeHTML(shortName(s.id))}</h2><p class="job">${escapeHTML(presentation(s.id).job)}</p><p class="mini-label">Does today</p><p class="compact-copy">${escapeHTML(s.alternative)}</p>${enabled("compact-matrix") ? `<button type="button" class="text-button" data-position="${s.id}" ${tip("Inspect the proposed position and whether competitors can credibly claim it.")}>Proposed positioning &amp; competitive challenge</button>` : `<p class="mini-label">Switching question</p><p>${escapeHTML(s.scores.reason.note)}</p>`}<p class="caption">Research context ${citations(s.evidenceRefs)} · Draft judgment</p></article>`).join("")}</div>`;
+  const criteria=state.allCriteria?STRATEGY.criteria:STRATEGY.criteria.filter(c=>c.showstopper);
+  $("compare-options").innerHTML=enabled("compact-matrix")?`<div class="segmented"><button type="button" data-criteria="gates" aria-pressed="${!state.allCriteria}">Four gates</button><button type="button" data-criteria="all" aria-pressed="${state.allCriteria}">All eight</button></div>`:"";
+  $("comparison-matrix").innerHTML=`<div class="matrix" role="table" aria-label="Illustrative judgments and reasons"><div class="matrix-row header" role="row"><span role="columnheader">Criterion / click a score for its reason</span><span role="columnheader">${escapeHTML(shortName(a.id))}</span><span role="columnheader">${escapeHTML(shortName(b.id))}</span></div>${criteria.map(c=>`<div class="matrix-row" role="row"><span class="matrix-label" role="rowheader"><button type="button" class="text-button" data-help="${c.id}" ${tip(c.help)}>${escapeHTML(c.label)}</button>${c.showstopper?'<span class="gate-badge">gate</span>':""}</span>${[a,b].map(s=>{const sc=s.scores[c.id],value=validScore(sc.s)?sc.s:"?";return `<div role="cell"><button id="score-${s.id}-${c.id}" type="button" class="score-button ${value==="?"?"unknown":c.showstopper&&sc.s<=STRATEGY.showstopperFloor?"fail":""}" data-score="${s.id}" data-criterion="${c.id}" ${tip(`${s.name}: ${sc.note} Score is a judgment, not a measured probability.`)} aria-label="${escapeHTML(shortName(s.id)+", "+c.label+": "+(value==="?"?"unknown":value+" of 5")+". Inspect reasoning.")}"><span class="matrix-names">${escapeHTML(shortName(s.id))}</span><span>${value}<small>${value==="?"?"":" / 5"}</small></span></button></div>`;}).join("")}</div>`).join("")}</div><p class="caption">1-5 judgment scale; null = unassessed. Four gate criteria use a project convention, not a measured Moore threshold. Preference-weighted totals do not measure market confidence.</p>`;
+}
+function renderWeights() {
+  $("weight-controls").innerHTML=STRATEGY.criteria.map(c=>`<label class="weight-row" ${tip(c.help)}>${escapeHTML(c.label)}<output id="weight-value-${c.id}">${state.weights[c.id]}</output><input id="weight-${c.id}" type="range" min="0" max="5" step="1" value="${state.weights[c.id]}" data-weight="${c.id}" aria-label="Weight for ${escapeHTML(c.label)}" ${tip(c.help)}></label>`).join("");
+  $("preset-buttons").innerHTML=enabled("preference-presets")?'<div class="path-controls"><button type="button" data-preset="baseline">Baseline</button><button type="button" data-preset="buyer">Buyer first</button><button type="button" data-preset="workflow">Workflow first</button></div>':"";
+  $("gate-toggle").checked=state.gates;renderRanking();
+}
+function renderRanking() {
+  $("ranking").innerHTML=ranking().map(r=>`<div class="rank-row"><span>${escapeHTML(shortName(r.s.id))}${r.excluded?" / screened":r.unknown.length?" / unassessed":""}</span><strong>${r.score===null?"?":r.score.toFixed(2)}</strong><span class="rank-track"><i style="width:${r.score===null?0:r.score*20}%"></i></span></div>`).join("");
+  $("ranking-status").textContent=rankingMessage();
+}
+function planFor(id) { return state.plans[id] ||= new Set(); }
+function renderProduct() {
+  const s=segment(state.selected);
+  if (!enabled("trial-builder")) {
+    $("whole-product").innerHTML=`<div class="gap-list"><h2>Minimum workflow hypotheses</h2>${s.gaps.map(g=>`<div class="gap-item">${escapeHTML(g.item)}<span>${g.status==="has"?"ONT offering to verify":g.status==="partner"?"Owner to establish":"Unresolved"}</span></div>`).join("")}<p class="caption">Availability is not a verified integrated offer. ${citations(s.evidenceRefs)}</p></div>`;return;
+  }
+  const plan=planFor(s.id),selectedPart=PARTS.find(p=>p.id===state.selectedPart);
+  $("whole-product").innerHTML=`<div class="plan-progress"><span><strong>${plan.size} / ${PARTS.length}</strong> components included in your trial plan</span><progress max="${PARTS.length}" value="${plan.size}" aria-label="Components included in the proposed trial plan"></progress><span class="caption">Not readiness or chasm-crossing confidence</span></div><div class="component-grid">${PARTS.map((p,i)=>`<article class="component ${plan.has(p.id)?"included":""}"><button id="component-${p.id}" type="button" class="component-select" data-part="${p.id}" ${tip(p.note)} aria-pressed="${state.selectedPart===p.id}"><span class="mini-label">0${i+1}</span><strong>${escapeHTML(p.name)}</strong><small>${escapeHTML(p.owner)}</small></button><label><input id="include-${p.id}" type="checkbox" data-include="${p.id}" ${plan.has(p.id)?"checked":""}> Include in the trial plan</label></article>`).join("")}</div><div class="component-detail"><strong>${escapeHTML(selectedPart.name)}</strong><p>${escapeHTML(selectedPart.note)} ${citations(selectedPart.refs)}</p><span class="caption">Owners are proposals. Confirm them for ${escapeHTML(shortName(s.id))}; no named partner or accepted workflow is assumed.</span></div>`;
+}
+function renderLayers() {
+  if (!enabled("levitt-layers")) return;
+  $("levitt-view").innerHTML=`<div class="product-subsection"><div><p class="eyebrow">Levitt's product layers</p><div class="layer-tabs">${LAYERS.map(([name],i)=>`<button id="layer-${i}" type="button" data-layer="${i}" aria-pressed="${state.layer===i}">${name}</button>`).join("")}</div></div><div class="layer-detail"><h2>${LAYERS[state.layer][0]} product</h2><p>${escapeHTML(LAYERS[state.layer][1])}</p></div></div>`;
+}
+function renderBuyer() {
+  if (!enabled("buyer-stepper")) return;
+  const s=segment(state.selected),steps=[
+    ["Trigger",s.roles.user,"Ask about the last costly delay, incomplete result or workaround—not general enthusiasm."],
+    ["Evaluate",s.roles.technical,"Establish acceptance criteria, compute/reporting fit, vetoes and a relevant peer reference."],
+    ["Approve",s.roles.economic,"Identify the actual budget holder and approval episode. This proposed role is not verified."],
+    ["Operate","Workflow owner: not established","Who handles repeat work, training and support once the service is routine?"]
+  ];
+  const step=steps[state.buyer];
+  $("buyer-path").innerHTML=`<div class="buyer-path"><p class="eyebrow">Buyer path / proposed roles</p><div class="path-controls">${steps.map(([name],i)=>`<button id="buyer-${i}" type="button" data-buyer="${i}" aria-pressed="${state.buyer===i}">${i+1}. ${name}</button>`).join("")}</div><p class="buyer-detail"><strong>${escapeHTML(step[1])}.</strong> ${escapeHTML(step[2])}</p></div>`;
+}
+function sourceRecords() {
+  const order=["R3","R2","R6","R5","R7","R9","R1","R4","R8","I1"];
+  return order.map(source).filter(Boolean).filter(s=>(!state.sourceQuery||[s.label,s.limitation,s.type,s.verification].join(" ").toLowerCase().includes(state.sourceQuery.toLowerCase()))&&(!state.sourceType||s.type===state.sourceType)&&(!state.sourceSegment||s.segments?.includes(state.sourceSegment)));
+}
+function renderSources() {
+  const records=sourceRecords(),limit=enabled("evidence-pagination")?4:4;
+  const pageCount=Math.ceil(records.length/limit);
+  if (state.sourcePage>=pageCount) state.sourcePage=Math.max(0,pageCount-1);
+  const offset=state.sourcePage*limit,visible=records.slice(offset,offset+limit);
+  $("source-cards").innerHTML=visible.length?visible.map(s=>`<article class="source-card"><span class="source-type">${escapeHTML(s.type)}</span><h2><button id="source-card-${s.id}" type="button" class="source-open" data-source="${s.id}" ${tip(s.limitation)}>[${escapeHTML(sourceNumber(s.id))}] ${escapeHTML(s.label)}</button></h2><p>${escapeHTML(s.limitation)}</p><p class="caption">${s.id==="I1"?"Not conducted":"Referenced in checkpoint; not independently reverified in this revision."}</p></article>`).join(""):'<p class="notice">No matching sources. Clear the search or filters.</p>';
+  $("source-count").textContent=records.length?`Showing ${offset+1}-${Math.min(offset+limit,records.length)} of ${records.length} records. Source repetition is not independent confirmation.`:"No matching source records.";
+  $("source-pagination").innerHTML=enabled("evidence-pagination")?`<button type="button" class="button small secondary" id="source-prev" data-source-page="-1" ${state.sourcePage===0?"disabled":""}>Previous sources</button><span class="caption">${pageCount?state.sourcePage+1:0} / ${pageCount}</span><button type="button" class="button small secondary" id="source-next" data-source-page="1" ${state.sourcePage>=pageCount-1?"disabled":""}>Next sources</button>`:'<button type="button" class="text-button" data-source-page="1">More source records</button>';
+}
+function renderAction() {
+  const stages=[
+    ["Find a real episode","Ask a relevant core decision-maker about the last retained, changed or outsourced sequencing workflow. Who approved it, what caused the search, and what alternatives were rejected?"],
+    ["Test the economics","Establish recurring accepted-result volume and total labor, compute, consumable, reporting and support costs. Compare equivalent outputs, not instrument prices."],
+    ["Trace implementation","Which integrations, training, acceptance criteria and trusted peer references would make a minimum service workable? Who owns the missing pieces?"],
+    ["Refine the real agent","With permission, record/transcribe and anonymize the conversation. Supply it to the shared no-code agent, rerun the same decision prompt and preserve actual before/after reasoning."]
+  ];
+  const [title,text]=stages[state.action];
+  $("first-action").innerHTML=enabled("action-stepper")?`<div class="action-stepper">${stages.map(([name],i)=>`<button id="action-${i}" type="button" data-action-step="${i}" aria-pressed="${state.action===i}">${i+1}. ${escapeHTML(name)}</button>`).join("")}</div><div class="action-card action-layout"><div><p class="eyebrow">Proposed next move / Alex &amp; Jayson</p><h2>${escapeHTML(title)}</h2><p>${escapeHTML(text)}</p><p class="caption">Saved core-first hypothesis; these are research actions, not completed findings. ${citations(["R3","R2","R6"])}</p></div><div class="action-outcomes"><div class="outcome"><strong>Proceed if</strong>A concrete recurring job, reachable approver and feasible workflow make a focused trial worth testing.</div><div class="outcome"><strong>Stop or redirect if</strong>Outsourcing already solves the job, volume is sporadic, approval is inaccessible or integration defeats the value.</div></div></div>`:
+    `<article class="action-card"><p class="eyebrow">Proposed first action</p><h2>Interview a relevant core decision-maker.</h2><p>${escapeHTML(STRATEGY.firstMove)}</p><p class="caption">At least one real permission-based conversation is required; three to five is optional, not a completed sample. ${citations(["R3","R2"])}</p></article>`;
+}
+function renderChallenges() {
+  if (!enabled("challenge-the-call")) return;
+  const challenges=[
+    ["outsourcing","Outsourcing already works","A ready-made result may beat in-house ownership.","If equivalent outsourced results meet timing, cost and interpretation needs, test whether local control creates enough additional value. If not, stop defending instrument ownership."],
+    ["authority","The approver is unclear","Interest is not a buying decision.","Find a recent actual approval or rejection episode. Withhold a firm beachhead choice if no reachable economic buyer can be established."],
+    ["integration","Integration erases the benefit","The missing workflow may be the real product.","Determine the minimum reporting, compute, training and support package and its owner. Do not rank the device as if that complete workflow were already available."]
+  ];
+  $("challenge-cards").innerHTML=`<p class="eyebrow" style="margin-top:22px">What would overturn the call?</p><div class="challenge-grid">${challenges.map(([id,title,sub])=>`<button id="challenge-${id}" type="button" class="challenge-button" data-challenge="${id}" aria-pressed="${state.challenge===id}"><strong>${escapeHTML(title)}</strong><small>${escapeHTML(sub)}</small></button>`).join("")}</div>${state.challenge?`<div class="challenge-answer"><strong>Thought experiment—not new evidence.</strong><p>${escapeHTML(challenges.find(c=>c[0]===state.challenge)[3])}</p></div>`:""}`;
+}
+function printBrief() {
+  const chosen=segment(state.selected),baseline=segment(STRATEGY.recommendation.segmentId);
+  $("print-content").innerHTML=`<h1>ONT research-use beachhead / saved draft</h1><p>Alex Kim and Jayson R. Sumabat. Independent academic work, not ONT endorsement.</p><h2>Saved working hypothesis: ${escapeHTML(baseline.name)}</h2><p>${escapeHTML(STRATEGY.recommendation.call)}</p><p>Exploring ${escapeHTML(chosen.name)}; no evidence or saved recommendation changed.</p><h2>Candidate comparison / current preferences</h2><p>${escapeHTML(rankingMessage())}</p><table><thead><tr><th>Candidate</th><th>Job / alternative</th><th>Illustrative score</th></tr></thead><tbody>${ranking().map(r=>`<tr><td>${escapeHTML(r.s.name)}</td><td>${escapeHTML(r.s.job)}<br>${escapeHTML(r.s.alternative)}</td><td>${r.score===null?"Unassessed":r.score.toFixed(2)}${r.excluded?" / screened":""}</td></tr>`).join("")}</tbody></table><h2>Minimum whole product / proposed owners</h2>${PARTS.map(p=>`<p><strong>${escapeHTML(p.name)}:</strong> ${escapeHTML(p.owner)}. ${escapeHTML(p.note)}</p>`).join("")}<h2>First action</h2><p>${escapeHTML(STRATEGY.firstMove)}</p><p>Interview and actual agent before/after runs remain pending. The real shared agent and the full assignment package are separate requirements.</p><h2>Evidence and limitations</h2>${["R3","R2","R6","R5","R7","R9","R1","R4","R8"].map(source).filter(Boolean).map(s=>`<article><h3>[${sourceNumber(s.id)}] ${escapeHTML(s.label)}</h3><p>${escapeHTML(s.type)} / ${escapeHTML(s.date)}<br>${escapeHTML(s.verification)}<br>${escapeHTML(s.limitation)}<br><a href="${escapeHTML(safeURL(s.url))}">${escapeHTML(s.url)}</a></p></article>`).join("")}<h2>What the agent must challenge</h2><ul>${STRATEGY.ignored.map(s=>`<li>${escapeHTML(s)}</li>`).join("")}</ul>`;
+}
+function renderAll() {
+  renderDecision();renderCandidates();drawChart();renderBarriers();renderCompare();renderWeights();renderProduct();renderLayers();renderBuyer();renderSources();renderAction();renderChallenges();updateContext();
+}
+function resetExploration() {
+  if(fixed("reset-complete")){hideTooltip();dismissedAnchor=null;document.querySelectorAll("details").forEach(d=>d.open=false);if($("detail-dialog").open)$("detail-dialog").close();}
+  state.selected=STRATEGY.recommendation.segmentId;
+  state.compareB=STRATEGY.segments.find(s=>s.id!==state.selected).id;
+  STRATEGY.criteria.forEach(c=>state.weights[c.id]=c.weight);
+  Object.assign(state,{gates:true,stage:"pragmatists",map:"curve",barrier:null,layer:1,buyer:0,action:0,challenge:null,allCriteria:false,sourceQuery:"",sourceType:"",sourceSegment:"",sourcePage:0,plans:{},selectedPart:"intake"});
+  $("compare-a").value=state.selected;$("compare-b").value=state.compareB;$("product-segment").value=state.selected;
+  $("source-search").value="";$("source-type").value="";$("source-segment").value="";
+  preserveFocus(renderAll);history.replaceState(null,"",hashFor(state.page));
+  status("Exploration reset: candidate, preferences, gates, filters and trial plan restored. Current page preserved.");
+}
+function events() {
+  document.addEventListener("click",event=>{
+    if (pinnedHelp && event.target instanceof Element && !event.target.closest("[data-help],#tooltip")) hideTooltip();
+    const target=event.target instanceof Element?event.target.closest("button,a,.chart-node"):null;
+    if (!target) return;
+    if(fixed("skip-link")&&target.classList.contains("skip")){event.preventDefault();hideTooltip();$("main").focus({preventScroll:true});$("main").scrollIntoView({block:"start"});return;}
+    if (target.dataset.page) {event.preventDefault();navigate(target.dataset.page);return;}
+    if (target.dataset.go) {navigate(target.dataset.go);return;}
+    if (target.dataset.segment) {selectSegment(target.dataset.segment);return;}
+    if (target.dataset.stage) {state.stage=target.dataset.stage;preserveFocus(drawChart);status(STAGES.find(s=>s.id===state.stage).title);return;}
+    if (target.dataset.map) {state.map=target.dataset.map;preserveFocus(drawChart);return;}
+    if (target.dataset.source) {showSource(target.dataset.source,target);return;}
+    if (target.dataset.sourcePage) {state.sourcePage=Math.max(0,state.sourcePage+Number(target.dataset.sourcePage));preserveFocus(renderSources);return;}
+    if (target.dataset.criteria) {state.allCriteria=target.dataset.criteria==="all";preserveFocus(renderCompare);return;}
+    if (target.dataset.help) {
+      const c=STRATEGY.criteria.find(c=>c.id===target.dataset.help);
+      if (enabled("hover-help")) {if(fixed("help-switch")&&tooltipAnchor===target&&pinnedHelp){hideTooltip();return;}dismissedAnchor=null;showTooltip(target,true);}
+      else openDialog(c.label,`<p>${escapeHTML(c.help)}</p>`,target);
+      return;
+    }
+    if (target.dataset.score) {
+      const s=segment(target.dataset.score),c=STRATEGY.criteria.find(c=>c.id===target.dataset.criterion),sc=s.scores[c.id];
+      openDialog(`${shortName(s.id)} / ${c.label}`,`<p><strong>${validScore(sc.s)?sc.s+" / 5 judgment":"Unknown / unassessed"}.</strong> ${escapeHTML(sc.note)}</p>${enabled("score-reasons")?`<p>${escapeHTML(c.help)}</p><p class="caption">Research context, not a measurement of this score: ${citations(s.evidenceRefs)}</p><p>Buyer roles, costs and whole-product acceptance still require evidence. Changing a weight does not supply it.</p>`:""}`,target);return;
+    }
+    if (target.dataset.position) {
+      const s=segment(target.dataset.position),p=s.position;
+      openDialog(`${shortName(s.id)} / proposed position`,`<p>For <strong>${escapeHTML(p.target)}</strong> who ${escapeHTML(p.need)}, ONT offers <strong>${escapeHTML(p.category)}</strong> that ${escapeHTML(p.benefit)}. Unlike <strong>${escapeHTML(p.alternative)}</strong>, ${escapeHTML(p.difference)}.</p><p><strong>Competitive challenge:</strong> ${escapeHTML(s.scores.compete.note)}</p><p>Ries and Trout's implication: test a credible opening in this buyer's category, not a generic claim to be better sequencing. This positioning is proposed, not an established customer association. ${citations(s.evidenceRefs)}</p>`,target);return;
+    }
+    if (target.dataset.preset) {
+      STRATEGY.criteria.forEach(c=>{state.weights[c.id]=c.weight;});
+      if (target.dataset.preset==="buyer") {state.weights.target=5;state.weights.channel=4;state.weights.next=1;}
+      if (target.dataset.preset==="workflow") {state.weights.whole=5;state.weights.partners=5;state.weights.next=1;}
+      preserveFocus(()=>{renderWeights();renderCandidates();renderCompare();});return;
+    }
+    if (target.dataset.barrier) {state.barrier=state.barrier===target.dataset.barrier?null:target.dataset.barrier;preserveFocus(renderBarriers);return;}
+    if (target.dataset.part) {state.selectedPart=target.dataset.part;preserveFocus(renderProduct);return;}
+    if (target.dataset.layer) {state.layer=Number(target.dataset.layer);preserveFocus(renderLayers);return;}
+    if (target.dataset.buyer) {state.buyer=Number(target.dataset.buyer);preserveFocus(renderBuyer);return;}
+    if (target.dataset.actionStep) {state.action=Number(target.dataset.actionStep);preserveFocus(renderAction);return;}
+    if (target.dataset.challenge) {state.challenge=target.dataset.challenge;preserveFocus(renderChallenges);return;}
+    if (target.dataset.edge) {
+      const edge=STRATEGY.adjacencies[Number(target.dataset.edge)];
+      openDialog(edge.label,`<p><strong>${escapeHTML(edge.leverage)}</strong></p><p>${escapeHTML(edge.extra)}</p><p>Proposed adjacency, not established customer demand. ${citations(edge.basis)}</p>`,target);return;
+    }
+    if (enabled("hover-help")&&pinnedHelp&&!target.closest("#tooltip")) hideTooltip();
+  });
+  document.addEventListener("input",event=>{
+    const target=event.target;
+    if (target.dataset.weight) {
+      state.weights[target.dataset.weight]=Number(target.value);$(`weight-value-${target.dataset.weight}`).value=target.value;
+      preserveFocus(()=>{renderRanking();renderCompare();renderCandidates();});
+    }
+    if (target.id==="source-search") {state.sourceQuery=target.value;state.sourcePage=0;renderSources();}
+  });
+  document.addEventListener("change",event=>{
+    const target=event.target;
+    if (["compare-a","product-segment"].includes(target.id)) selectSegment(target.value);
+    if (target.id==="compare-b") {state.compareB=target.value;renderCompare();if(fixed("comparison-link")){updateContext();history.replaceState(null,"",hashFor(state.page));}}
+    if (target.id==="gate-toggle") {state.gates=target.checked;renderRanking();renderCandidates();}
+    if (target.id==="source-type"||target.id==="source-segment") {
+      state[target.id==="source-type"?"sourceType":"sourceSegment"]=target.value;state.sourcePage=0;renderSources();
+    }
+    if (target.dataset.include) {
+      const plan=planFor(state.selected);if (target.checked)plan.add(target.dataset.include);else plan.delete(target.dataset.include);
+      preserveFocus(renderProduct);status(`${plan.size} components in the trial plan; not verified readiness.`);
+    }
+  });
+  document.addEventListener("keydown",event=>{
+    const target=event.target;
+    if (event.key==="Escape") {dismissedAnchor=tooltipAnchor;hideTooltip();}
+    if (target instanceof Element&&target.classList.contains("chart-node")&&["Enter"," "].includes(event.key)) {event.preventDefault();target.dispatchEvent(new MouseEvent("click",{bubbles:true}));}
+    if (enabled("keyboard-polish")&&target.closest?.(".page-nav")&&["ArrowRight","ArrowLeft","Home","End"].includes(event.key)) {
+      event.preventDefault();const links=[...document.querySelectorAll(".page-nav a")],index=links.indexOf(target),next=event.key==="Home"?0:event.key==="End"?links.length-1:(index+(event.key==="ArrowRight"?1:-1)+links.length)%links.length;links[next].focus();
+    }
+  });
+  document.addEventListener("pointerover",event=>{
+    const anchor=event.target instanceof Element?event.target.closest("[data-tip]"):null;
+    if (anchor&&anchor!==tooltipAnchor&&anchor!==dismissedAnchor) {dismissedAnchor=null;showTooltip(anchor);}
+  });
+  document.addEventListener("pointerout",event=>{
+    if (dismissedAnchor && event.target instanceof Element && event.target.closest("[data-tip]")===dismissedAnchor && !(event.relatedTarget instanceof Node&&dismissedAnchor.contains(event.relatedTarget))) dismissedAnchor=null;
+    if (pinnedHelp||!tooltipAnchor) return;
+    const related=event.relatedTarget;
+    if (related instanceof Node&&(tooltipAnchor.contains(related)||$("tooltip").contains(related))) return;
+    if ((fixed("help-dismissal")&&!focusHelp)||document.activeElement!==tooltipAnchor) hideTooltip();
+  });
+  document.addEventListener("focusin",event=>{
+    if (event.target instanceof Element&&event.target.matches("[data-tip]")&&(!fixed("help-dismissal")||event.target.matches(":focus-visible"))) {dismissedAnchor=null;showTooltip(event.target,false,true);}
+  });
+  document.addEventListener("focusout",event=>{
+    if (!pinnedHelp&&event.target===tooltipAnchor&&!tooltipAnchor.matches(":hover")) hideTooltip();
+  });
+  $("tooltip").addEventListener("pointerleave",()=>{if(!pinnedHelp&&document.activeElement!==tooltipAnchor)hideTooltip();});
+  $("dialog-close").onclick=()=>$("detail-dialog").close();
+  if(fixed("dialog-back")) {
+    $("dialog-back").onclick=backDialog;
+    $("detail-dialog").addEventListener("cancel",event=>{if(dialogFrames.length){event.preventDefault();backDialog();}});
+  }
+  $("detail-dialog").addEventListener("close",()=>{
+    hideTooltip();
+    if(fixed("modal-help"))document.body.append($("tooltip"));
+    dialogFrames=[];if($("dialog-back"))$("dialog-back").hidden=true;
+    const target=dialogOpener?.isConnected?dialogOpener:$(`heading-${state.page}`);target.focus({preventScroll:true});dialogOpener=null;
+  });
+  $("page-previous").onclick=()=>navigate(PAGES[PAGES.indexOf(state.page)-1]);
+  $("page-next").onclick=()=>navigate(PAGES[PAGES.indexOf(state.page)+1]);
+  $("reset-weights").onclick=()=>{STRATEGY.criteria.forEach(c=>state.weights[c.id]=c.weight);state.gates=true;preserveFocus(()=>{renderWeights();renderCompare();renderCandidates();});status("Baseline weights and gate convention restored.");};
+  $("reset-exploration").onclick=resetExploration;
+  $("print-brief").onclick=()=>{printBrief();window.print();};
+  window.addEventListener("beforeprint",printBrief);
+  window.addEventListener("afterprint",()=>{$("print-content").replaceChildren();});
+  window.addEventListener("resize",positionTooltip);
+  document.addEventListener("scroll",positionTooltip,true);
+  const restoreRoute=()=>{const route=routeFromHash();if(route.page===state.page&&route.selected===state.selected&&(!fixed("comparison-link")||route.compareB===state.compareB))return;restoreSelection(route);navigate(route.page,false,true);};
+  window.addEventListener("popstate",restoreRoute);window.addEventListener("hashchange",restoreRoute);
+}
+function boot() {
+  const errors=validateData(STRATEGY);
+  if (errors.length) {$("app-error").textContent="Strategy unavailable: "+errors.join(" ");$("app-error").hidden=false;document.querySelectorAll(".page,.pagination").forEach(e=>e.hidden=true);return;}
+  STRATEGY.criteria.forEach(c=>state.weights[c.id]=c.weight);
+  if (enabled("compact-masthead")) document.body.classList.add("compact");
+  if (enabled("mobile-comparison")) document.body.classList.add("mobile-comparison");
+  if (enabled("final-polish")) document.body.classList.add("polished");
+  if (enabled("keyboard-polish")) document.body.classList.add("touch-polish");
+  if (fixed("sticky-nav")) document.body.classList.add("fixed-nav");
+  fillSelect("compare-a",state.selected);fillSelect("compare-b",state.compareB);fillSelect("product-segment",state.selected);fillSelect("source-segment","",true);
+  const types=[...new Set(STRATEGY.sources.filter(s=>s.id.startsWith("R")||s.id==="I1").map(s=>s.type))];
+  $("source-type").innerHTML='<option value="">All types</option>'+types.map(type=>`<option>${escapeHTML(type)}</option>`).join("");
+  $("source-type-label").hidden=!enabled("evidence-filters");$("source-segment-label").hidden=!enabled("evidence-filters");
+  $("ignored").innerHTML=STRATEGY.ignored.map(line=>`<li>${escapeHTML(line)}</li>`).join("");
+  $("print-brief").hidden=!enabled("print-brief");
+  renderAll();events();
+  const route=routeFromHash();restoreSelection(route);navigate(route.page,false,false);
+}
+window.addEventListener("error",event=>{
+  if(!event.message)return;
+  $("app-error").textContent="This strategy could not be rendered: "+event.message;$("app-error").hidden=false;
+});
+const APP={state,scoreOf,assess,ranking,rankingMessage,validateData,selectSegment,navigate,resetExploration,renderAll,printBrief};
+boot();

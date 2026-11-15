@@ -1,0 +1,66 @@
+[
+  {
+    "file": "assets/ont-logo.svg",
+    "source": "https://nanoporetech.com/nano-assets/ont-logo.svg",
+    "downloaded": "2026-11-14",
+    "bytes": 18720,
+    "sha256": "d42bc5f4a74083bcb95cf217cd1ff896a217bce37bc28d20d76f4ee6292409a9",
+    "credit": "Oxford Nanopore Technologies; independent academic analysis, not endorsement"
+  },
+  {
+    "file": "assets/minion.webp",
+    "source": "https://nanoporetech.com/api/assets/f/196663/1186x703/449a0d2d75/product-minion.png/m/960x0/filters:format(webp):quality(85)",
+    "downloaded": "2026-11-14",
+    "bytes": 8734,
+    "sha256": "c29056c3c5a578931aced448511b5e5c09b78c86145973600c97bf9bf7eef1eb",
+    "credit": "Oxford Nanopore Technologies; independent academic analysis, not endorsement"
+  },
+  {
+    "file": "assets/gridion.webp",
+    "source": "https://nanoporetech.com/api/assets/f/196663/2010x1191/6435be8703/product-gridion2.png/m/800x0/filters:format(webp):quality(85)",
+    "downloaded": "2026-11-14",
+    "bytes": 16246,
+    "sha256": "f75ce4e636ef3ab6c9021b123b0c9ff0f26a0b72ed8b38becf13b8d800144372",
+    "credit": "Oxford Nanopore Technologies; independent academic analysis, not endorsement"
+  },
+  {
+    "file": "assets/promethion.webp",
+    "source": "https://nanoporetech.com/api/assets/f/196663/2010x1191/d517427eae/product-promethion2.png/m/800x0/filters:format(webp):quality(85)",
+    "downloaded": "2026-11-14",
+    "bytes": 36562,
+    "sha256": "ac78d74e660a26b1e35164914aa18ec1079aaf0217a10fcf209d4bfb595f3b95",
+    "credit": "Oxford Nanopore Technologies; independent academic analysis, not endorsement"
+  },
+  {
+    "file": "assets/noto-sans-300.woff2",
+    "source": "https://nanoporetech.com/_nuxt/noto-sans-v39-latin-300.woff2",
+    "downloaded": "2026-11-14",
+    "bytes": 13428,
+    "sha256": "75e9b07cdac094f04668eb0b283400165af19e321cbb2e451fd04cb2561e8698",
+    "credit": "Noto Sans authors, SIL Open Font License"
+  },
+  {
+    "file": "assets/noto-sans-400.woff2",
+    "source": "https://nanoporetech.com/_nuxt/noto-sans-v38-latin-regular.woff2",
+    "downloaded": "2026-11-14",
+    "bytes": 13104,
+    "sha256": "0d352d8a993d3f79d860e44d74ee3e132649253f2af24caad088c3aed6ec08c8",
+    "credit": "Noto Sans authors, SIL Open Font License"
+  },
+  {
+    "file": "assets/noto-sans-700.woff2",
+    "source": "https://nanoporetech.com/_nuxt/noto-sans-v38-latin-700.woff2",
+    "downloaded": "2026-11-14",
+    "bytes": 13444,
+    "sha256": "f81cddbd38deb95a01750bcee7131bb0b03f7d2f1c5341bda406e5d2e8c0afd8",
+    "credit": "Noto Sans authors, SIL Open Font License"
+  },
+  {
+    "file": "assets/OFL.txt",
+    "source": "https://raw.githubusercontent.com/notofonts/latin-greek-cyrillic/main/OFL.txt",
+    "downloaded": "2026-11-14",
+    "bytes": 4396,
+    "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+    "credit": "Noto Sans authors, SIL Open Font License"
+  }
+]

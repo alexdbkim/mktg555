@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ONT beachhead / V031</title>
+  <link rel="stylesheet" href="assets/focused.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the strategy</a>
+  <header class="masthead">
+    <div class="brand">
+      <img src="assets/ont-logo.svg" alt="Oxford Nanopore Technologies" width="210" height="49">
+      <span class="brand-divider"></span>
+      <span class="project">Research-use strategy<br><strong>Independent MKTG 555 project</strong></span>
+    </div>
+    <div class="masthead-meta"><span class="draft-pill">Draft hypothesis</span><span class="revision">V031</span></div>
+  </header>
+  <nav class="page-nav" aria-label="Strategy pages">
+    <a href="#beachhead" data-page="beachhead"><span>01</span> Beachhead</a>
+    <a href="#compare" data-page="compare"><span>02</span> Compare</a>
+    <a href="#product" data-page="product"><span>03</span> Whole product</a>
+    <a href="#evidence" data-page="evidence"><span>04</span> Evidence</a>
+    <a href="#action" data-page="action"><span>05</span> First move</a>
+  </nav>
+  <div id="context-ribbon" hidden></div>
+  <main id="main" tabindex="-1">
+    <p id="app-error" class="notice error" role="alert" hidden></p>
+    <noscript><p class="notice">This saved draft needs JavaScript for page navigation and comparisons. The research notes and asset credits are included locally. No interview or final agent result is claimed.</p></noscript>
+    <section id="page-beachhead" class="page" aria-labelledby="heading-beachhead">
+      <header class="page-heading"><p class="eyebrow">The strategic decision</p><h1 id="heading-beachhead" tabindex="-1">Where should ONT cross the chasm?</h1><p>Choose a specific research job—not everyone who could use a sequencer.</p></header>
+      <div class="beachhead-grid">
+        <article class="visual-card">
+          <div class="card-top"><h2>The leap to routine use</h2><div id="map-tabs"></div></div>
+          <div id="chart-wrap"><svg id="chasm-chart" viewBox="0 0 900 320" role="group" aria-label="Conceptual chasm and research-use beachhead candidates"></svg></div>
+          <div id="stage-controls"></div>
+          <div id="stage-detail" class="stage-detail"></div>
+          <p class="caption" id="chart-caveat">Conceptual visualization. Not measured ONT market share or an adoption forecast.</p>
+        </article>
+        <aside class="decision-card" id="decision-card"></aside>
+      </div>
+      <div class="section-caption"><h2>Scout the possible beachheads</h2><span>Click, focus or tap to explore.</span></div>
+      <div id="candidate-cards" class="candidate-grid"></div>
+      <div id="barrier-strip"></div>
+    </section>
+    <section id="page-compare" class="page" aria-labelledby="heading-compare" hidden>
+      <header class="page-heading"><p class="eyebrow">Why this recommendation?</p><h1 id="heading-compare" tabindex="-1">Put the alternatives side by side.</h1><p>Compare the job and switching barriers before trusting a score.</p></header>
+      <div class="compare-toolbar">
+        <label>Explore<select id="compare-a"></select></label>
+        <span class="versus" aria-hidden="true">vs</span>
+        <label>Alternative<select id="compare-b"></select></label>
+        <div id="compare-options"></div>
+      </div>
+      <div id="compare-summary"></div>
+      <div id="comparison-matrix"></div>
+      <details id="preference-lab" class="preference-lab">
+        <summary>Challenge the weights <span>Preferences, not new evidence</span></summary>
+        <div class="lab-body"><div id="preset-buttons"></div><label class="gate-label"><input type="checkbox" id="gate-toggle" checked> Apply the project's showstopper convention</label><div id="weight-controls"></div><div class="lab-results"><div id="ranking"></div><p id="ranking-status" class="notice"></p></div><button type="button" class="button secondary" id="reset-weights">Reset weights and gates</button></div>
+      </details>
+    </section>
+    <section id="page-product" class="page" aria-labelledby="heading-product" hidden>
+      <header class="page-heading"><p class="eyebrow">Make switching worthwhile</p><h1 id="heading-product" tabindex="-1">A device is not the whole product.</h1><p>Build a trial plan for the usable result, not just a feature checklist.</p></header>
+      <div class="product-toolbar"><label>Research job<select id="product-segment"></select></label><span class="scenario-pill">Planning exercise—not verified readiness</span></div>
+      <div id="whole-product"></div>
+      <div id="levitt-view"></div>
+      <div id="buyer-path"></div>
+    </section>
+    <section id="page-evidence" class="page" aria-labelledby="heading-evidence" hidden>
+      <header class="page-heading"><p class="eyebrow">Evidence and boundaries</p><h1 id="heading-evidence" tabindex="-1">Inspect the basis. Keep the caveats.</h1><p>A service example is not market prevalence; an offering is not proven buyer value.</p></header>
+      <div class="evidence-toolbar"><label>Find a source<input id="source-search" type="search" placeholder="e.g. Guelph, plasmid, methylation"></label><label id="source-type-label" hidden>Source type<select id="source-type"><option value="">All types</option></select></label><label id="source-segment-label" hidden>Candidate<select id="source-segment"><option value="">All candidates</option></select></label></div>
+      <p id="source-count" class="caption" role="status"></p><div id="source-cards" class="source-grid"></div><div id="source-pagination" class="mini-pagination"></div>
+      <details class="boundaries"><summary>What the agent must ignore or push back on</summary><ul id="ignored"></ul></details>
+    </section>
+    <section id="page-action" class="page" aria-labelledby="heading-action" hidden>
+      <header class="page-heading"><p class="eyebrow">What would you do first?</p><h1 id="heading-action" tabindex="-1">Validate a real purchasing episode.</h1><p>The next move is a conversation, not a commitment to buy hardware.</p></header>
+      <div id="first-action"></div>
+      <div id="challenge-cards"></div>
+      <div class="agent-boundary"><span class="status-dot"></span><p><strong>Interview and real agent runs: pending.</strong> This HTML explores a saved hypothesis. The assignment still requires the shared no-code agent, a permission-based anonymized conversation, and actual before/after refinement.</p></div>
+    </section>
+    <nav class="pagination" aria-label="Previous and next strategy page"><button id="page-previous" type="button" class="button secondary">Previous</button><span id="page-position"></span><button id="page-next" type="button" class="button">Next</button></nav>
+  </main>
+  <footer><span>Alex Kim &amp; Jayson R. Sumabat / Independent academic work; not ONT endorsement.</span><div><button type="button" id="reset-exploration" class="text-button">Reset exploration</button><button type="button" id="print-brief" class="text-button" hidden>Print decision brief</button><a href="review.html">Revision &amp; bug review</a><a href="assets/attribution.json">Asset credits</a></div></footer>
+  <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><button type="button" id="dialog-close" class="dialog-close" aria-label="Close explanation">Close</button><div id="dialog-body"></div></dialog>
+  <div id="print-content"></div>
+  <script src="assets/strategy.js"></script>
+  <script src="assets/revision.js"></script>
+  <script src="assets/focused.js"></script>
+</body>
+</html>

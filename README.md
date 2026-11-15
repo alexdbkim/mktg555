@@ -63,6 +63,8 @@ The repository holds research, a checkpoint draft, and an [interactive beachhead
 
 ### Incremental HTML revisions
 
+**Current recommended version: [V060 - the final targeted bug-fix pass](V060/beachhead_map.html).** Earlier snapshots are preserved for comparison, not recommended over the latest version.
+
 [RevisionPlan-1114.md](RevisionPlan-1114.md) is the task/idea menu. **The original `beachhead_map.html` is preserved.** Each folder below is a cumulative, independently openable revision: open its `beachhead_map.html` directly in a browser, or copy the entire folder elsewhere. Local images, fonts, scripts, styles, research notes and asset attribution are included; no server or application install is required. `revision.json` records the single added aspect and cumulative history.
 
 | Version | One added plan aspect |
@@ -95,3 +97,21 @@ The repository holds research, a checkpoint draft, and an [interactive beachhead
 **Evidence is still pending.** Interview comparisons, process exchanges and real-agent access are not fabricated. Their interfaces remain explicitly awaiting user-supplied material. The economics tool has no assumed prices: enter equivalent-output costs, volumes, dates and sources before calculating. Imported files remain local to the current browser tab; use the download controls to preserve a review or preference scenario. These revisions are not completed assignment deliverables or independently verified market recommendations.
 
 The ONT website and product pages were inspected for the blue/white palette, product photography and typography, not copied as marketing copy. Each folder's `assets/attribution.json` lists exact official image/font URLs and download hashes; `assets/OFL.txt` contains the Noto Sans license. The pages clearly identify the work as an independent academic project, not ONT endorsement. New schema-v2 output instructions are documented within the revisions; the original checkpoint instructions are not silently changed.
+
+### Focused redesign: V026-V050
+
+[Open V050](V050/beachhead_map.html) | [25-refinement index and reproduced-bug review](V050/review.html) | [Validation summary](V050/validation.json).
+
+Twenty-five additional cumulative snapshots replace the overloaded workbench with **five focused pages**: Beachhead, Compare, Whole product, Evidence, and First move. Each folder remains independently openable offline. The original and V002-V025 are unchanged.
+
+The chasm is now an explicitly conceptual adoption curve with clickable stages, candidate scouting, barrier explanations and a separate, stable next-pin map. Other interactions include score/positioning dialogs, a proposed trial-plan builder, Levitt layers, buyer/action steppers, source search/pagination and reversible challenges to the saved recommendation. Hover, focus and tap expose explanations; one candidate selection is shared across the guide.
+
+The cost calculator, interview/trail import forms, manual agent-link editor, product catalogue, duplicate source registers and long course glossary were removed from the main experience. The required real agent, interview, five exchanges and final package remain assignment obligations, not fabricated page content.
+
+The review records reproduced missing hover text, selection drift and a malformed-import crash in the old workbench. Validation covers all five pages of all 25 new snapshots, 320/375/768px layouts, hover/focus/touch, shared selection, scoring edge cases, history/deep links, source pagination, malformed initial data, reduced motion, isolated offline opening and a clean printed brief. V050's default views contain roughly 270-300 visible words each, rather than V025's approximately 1,800-word initial view.
+
+### Final targeted fixes: V051-V060
+
+[Open V060](V060/beachhead_map.html) | [Fix-by-fix review](V060/review.html) | [Validation results](V060/validation.json).
+
+This pass used Computer Use in the existing Edge window and the app's live Browser panel. It corrected the skip-link routing, pinned-help switching, hover dismissal, modal help visibility, nested explanation return path, clipped navigation, SVG-control compatibility, comparison-link context, paging focus and incomplete exploration reset. The ten snapshots add no new strategy sections. The Browser Use plugin itself could not activate because `node` was unavailable on PATH; its tools were not used. All ten snapshots and focused V060 regressions passed; prior files are unchanged.
