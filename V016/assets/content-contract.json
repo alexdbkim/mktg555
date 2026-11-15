@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ONT research-use strategy data v2",
+  "description": "A structural contract, not a guarantee of evidence quality. The runtime validates required fields, safe references, judgment scores and unknown values.",
+  "type": "object",
+  "required": ["meta", "title", "subtitle", "recommendation", "showstopperFloor", "criteria", "segments", "earlyMarket", "firstMove", "killCriteria", "ignored", "sources"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["schemaVersion", "datasetId", "status"],
+      "properties": {
+        "schemaVersion": {"const": 2},
+        "datasetId": {"type": "string", "minLength": 1},
+        "status": {"enum": ["illustrative", "agent-draft", "refined"]},
+        "evidenceDate": {"type": "string"}
+      }
+    },
+    "title": {"type": "string", "minLength": 1},
+    "subtitle": {"type": "string", "minLength": 1},
+    "recommendation": {"type": "object", "required": ["segmentId", "call"], "properties": {"segmentId": {"type": "string"}, "call": {"type": "string", "minLength": 1}}},
+    "showstopperFloor": {"type": "number", "minimum": 1, "maximum": 5},
+    "criteria": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["id", "label", "showstopper", "weight", "help"], "properties": {"id": {"type": "string", "pattern": "^[\\w-]+$"}, "label": {"type": "string"}, "help": {"type": "string"}, "showstopper": {"type": "boolean"}, "weight": {"type": "integer", "minimum": 0, "maximum": 5}}}
+    },
+    "segments": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "job", "roles", "alternative", "scores", "gaps", "position", "unlocks"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[\\w-]+$"},
+          "name": {"type": "string", "minLength": 1},
+          "job": {"type": "string", "minLength": 1},
+          "alternative": {"type": "string", "minLength": 1},
+          "roles": {"type": "object", "required": ["user", "technical", "economic"], "properties": {"user": {"type": "string"}, "technical": {"type": "string"}, "economic": {"type": "string"}}},
+          "scores": {"type": "object", "additionalProperties": {"type": "object", "required": ["s", "tag", "note"], "properties": {"s": {"anyOf": [{"type": "number", "minimum": 1, "maximum": 5}, {"type": "null"}]}, "tag": {"const": "assumption"}, "note": {"type": "string", "minLength": 1}, "src": {"type": "string"}}}},
+          "gaps": {"type": "array", "items": {"type": "object", "required": ["item", "status"], "properties": {"item": {"type": "string"}, "status": {"enum": ["has", "partner", "missing"]}}}},
+          "position": {"type": "object", "required": ["target", "need", "category", "benefit", "alternative", "difference"], "additionalProperties": {"type": "string"}},
+          "unlocks": {"type": "array", "items": {"type": "object", "required": ["name", "via"], "properties": {"name": {"type": "string"}, "via": {"type": "string"}}}},
+          "evidenceRefs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "earlyMarket": {"type": "array", "items": {"type": "object", "required": ["name", "note"], "properties": {"name": {"type": "string"}, "note": {"type": "string"}}}},
+    "firstMove": {"type": "string", "minLength": 1},
+    "killCriteria": {"type": "array", "items": {"type": "string"}},
+    "ignored": {"type": "array", "items": {"type": "string"}},
+    "adjacencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "label", "leverage", "extra", "basis"],
+        "properties": {
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "label": {"type": "string", "minLength": 1},
+          "leverage": {"type": "string", "minLength": 1},
+          "extra": {"type": "string", "minLength": 1},
+          "basis": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "label", "url", "date"], "properties": {"id": {"type": "string"}, "label": {"type": "string", "minLength": 1}, "url": {"type": "string"}, "date": {"type": "string"}, "type": {"type": "string"}, "verification": {"type": "string"}, "limitation": {"type": "string"}, "supports": {"type": "string"}, "segments": {"type": "array", "items": {"type": "string"}}}}
+    }
+  }
+}
