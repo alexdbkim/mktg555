@@ -63,7 +63,7 @@ The repository holds research, a checkpoint draft, and an [interactive beachhead
 
 ### Incremental HTML revisions
 
-**Current recommended version: [V060 - the final targeted bug-fix pass](V060/beachhead_map.html).** Earlier snapshots are preserved for comparison, not recommended over the latest version.
+**Current recommended version: [V063 - by-application chasm view, verified sources, Levitt per segment](V063/beachhead_map.html)** ([single-file copy for Canvas](V063/beachhead_map_single.html); [what to do next](V063/FEEDBACK.md)). Earlier snapshots are preserved for comparison, not recommended over the latest version.
 
 [RevisionPlan-1114.md](RevisionPlan-1114.md) is the task/idea menu. **The original `beachhead_map.html` is preserved.** Each folder below is a cumulative, independently openable revision: open its `beachhead_map.html` directly in a browser, or copy the entire folder elsewhere. Local images, fonts, scripts, styles, research notes and asset attribution are included; no server or application install is required. `revision.json` records the single added aspect and cumulative history.
 
@@ -115,3 +115,19 @@ The review records reproduced missing hover text, selection drift and a malforme
 [Open V060](V060/beachhead_map.html) | [Fix-by-fix review](V060/review.html) | [Validation results](V060/validation.json).
 
 This pass used Computer Use in the existing Edge window and the app's live Browser panel. It corrected the skip-link routing, pinned-help switching, hover dismissal, modal help visibility, nested explanation return path, clipped navigation, SVG-control compatibility, comparison-link context, paging focus and incomplete exploration reset. The ten snapshots add no new strategy sections. The Browser Use plugin itself could not activate because `node` was unavailable on PATH; its tools were not used. All ten snapshots and focused V060 regressions passed; prior files are unchanged.
+
+### Market-scan update: V061
+
+[Open V061](V061/beachhead_map.html) | [Single-file version](V061/beachhead_map_single.html) | [Scan that fed it](research_scans/2026-11-14.md)
+
+Applies the first daily scan (Nov 14) from [research_scans/](research_scans/README.md). It adds 17 sources (R10-R26), updates score notes and the core facilities' alternatives and kill criteria, and rewrites the recommendation and core positioning to take a stated position. A new **Market signals** page shows the channel conflict (ONT supplies both mail-in services and cores, which compete for the same lab orders), a plasmid price benchmark, core-facility moves and competitor moves. Scores are unchanged and still team judgments. Snippet-only sources are labeled on the Evidence page. `beachhead_map_single.html` inlines all CSS, JS, fonts and images, so it can be uploaded to Canvas as one file.
+
+### Has ONT already crossed? V062-V063
+
+[Open V063](V063/beachhead_map.html) | [Single-file version](V063/beachhead_map_single.html) | [Critique and next steps](V063/FEEDBACK.md)
+
+- **V062** answers "has ONT already crossed the chasm?" by application. A new chart tab and table score nine applications against five Moore markers, with evidence for and against (R29–R44, including ONT's FY2025 and H1 2026 results).
+  - Verdict: ONT has crossed only where partners package the whole product (plasmid checks via mail-in services; outbreak surveillance in decentralized settings). Research cores are framed as the next pin.
+  - V062 also corrects V061's scan data against primary sources.
+- **V063** moves Levitt's product layers into per-segment data. It fixes the cramped nav, the context ribbon, the citation overload, the print brief and the single-file credits link.
+- Scores are still unchanged and still need a team decision.

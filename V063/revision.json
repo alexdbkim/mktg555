@@ -1,0 +1,8 @@
+{
+  "version": "V063",
+  "previous": "V062",
+  "added": "levitt-per-segment-and-feedback-fixes",
+  "title": "Segment-specific Levitt layers; nav, ribbon, citation, print and single-file fixes",
+  "evidence": "Applies V061/FEEDBACK.md items: Levitt layers moved into STRATEGY per segment with citations; six-page nav scrolls instead of colliding below 1100px; context ribbon states the evidence date; decision card shows four citations plus a link to the rest on the Evidence page; print brief includes crossing verdicts, market signals and every numbered source; single-file bundle no longer links to a missing attribution file.",
+  "scope": "No scores changed."
+}
