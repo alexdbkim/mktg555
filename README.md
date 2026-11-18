@@ -131,3 +131,14 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
   - V062 also corrects V061's scan data against primary sources.
 - **V063** moves Levitt's product layers into per-segment data. It fixes the cramped nav, the context ribbon, the citation overload, the print brief and the single-file credits link.
 - Scores are still unchanged and still need a team decision.
+
+### Scans Nov 15–18 applied: V064
+
+[Open V064](V064/beachhead_map.html) | [Single-file version](V064/beachhead_map_single.html) | [What changed and what's next](V064/FEEDBACK.md)
+
+- Applies the Nov 15–18 daily scans. It adds R45–R62, with key pages re-fetched and spot-checked on Nov 18.
+- Finding: cores answer the Sanger decline three ways. Some host a mail-in drop box, some batch an in-house service weekly, and some run ONT at mail-in speed (MGH, Dartmouth). Volume looks like the condition that qualifies a core.
+- The Market signals page gains a "Can a core match the mail-in product?" table and drop-box and PacBio Vega timeline entries.
+- A new challenge card, "ONT should back mail-in instead", carries the channel decision through. The decision card shows a two-sentence call.
+- Scores are unchanged. The compete note now argues for a lower score, which is a team decision.
+

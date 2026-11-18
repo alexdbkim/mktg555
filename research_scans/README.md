@@ -1,6 +1,6 @@
 # Daily market scans: Nov 15 – Dec 8, 2026
 
-A scheduled Claude task (`ont-daily-market-scan`, 7:00 am local) scans Oxford Nanopore's and other sequencing companies' marketing material, plus relevant scientific, technical and core-facility information, to supply data for the beachhead map (latest: `V060/`).
+A scheduled Claude task (`ont-daily-market-scan`, 7:00 am local) scans Oxford Nanopore's and other sequencing companies' marketing material, plus relevant scientific, technical and core-facility information, to supply data for the beachhead map (latest: `V064/`).
 
 **Lens focus:** Moore (crossing the chasm: beachhead, whole product, references, next pins) first, with Levitt's total product as the secondary lens. Change this in the task prompt if the team picks different lenses.
 

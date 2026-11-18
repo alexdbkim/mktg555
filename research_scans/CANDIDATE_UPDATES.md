@@ -1,6 +1,6 @@
 # Candidate updates to the STRATEGY data
 
-Proposed changes to `V060/assets/strategy.js` (or the highest-numbered V0xx folder). Nothing here is applied automatically; the team decides. Superseded items are marked, not deleted.
+Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (currently V064). Nothing here is applied automatically; the team decides. Superseded items are marked, not deleted.
 
 ## 2026-11-14
 
@@ -39,7 +39,7 @@ Proposed changes to `V060/assets/strategy.js` (or the highest-numbered V0xx fold
 
 ## 2026-11-15
 
-Nothing applied. Proposed for the team's review.
+**Status (V064, 2026-11-18):** items 1, 2, 3, 5, 6, 7 (as channel note and node label) and 8 applied. Item 4 skipped (low-confidence inference). Scores not changed; see `V064/FEEDBACK.md`.
 
 | # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
 |---|---|---|---|---|---|
@@ -58,7 +58,7 @@ Nothing applied. Proposed for the team's review.
 
 ## 2026-11-16
 
-Nothing applied. Proposed for the team's review.
+**Status (V064, 2026-11-18):** items 1-6 and 8 applied. Item 7 skipped (snippet only). Scores not changed; see `V064/FEEDBACK.md`.
 
 | # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
 |---|---|---|---|---|---|
@@ -79,7 +79,7 @@ Nothing applied. Proposed for the team's review.
 
 ## 2026-11-17
 
-Nothing applied. Proposed for the team's review.
+**Status (V064, 2026-11-18):** items 1-6 and 8 applied; item 3's score change left to the team. Item 7 skipped (abstract only). Correction: Plasmidsaurus colony input is a separate ZeroPrep service. Scores not changed; see `V064/FEEDBACK.md`.
 
 | # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
 |---|---|---|---|---|---|
@@ -103,7 +103,7 @@ Nothing applied. Proposed for the team's review.
 
 ## 2026-11-18
 
-Nothing applied. Proposed for the team's review.
+**Status (V064, 2026-11-18):** items 1, 2, 3, 5 and 7 applied. Items 4 and 6 skipped (unverified listings; paywalled snippet). Correction: Dartmouth runs its own ONT plasmid service (1-2 days). Scores not changed; see `V064/FEEDBACK.md`.
 
 | # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
 |---|---|---|---|---|---|
