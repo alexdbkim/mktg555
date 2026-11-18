@@ -76,3 +76,48 @@ Nothing applied. Proposed for the team's review.
 - **Plasmid price table (extends the 11-14 block):** add rows {MGH CCIB, price TBD (rates page), next business day, ONT, 2026-11-16, SCAN-01}; {ANU JCSMR, AUD $30, weekly (Wed in, Mon out), ONT PromethION, 2026-11-16, SCAN-02}; {GENEWIZ bulk Sanger, $3.50–$4.50 per read, n/a, Sanger, 2026-11-16, SCAN-08} as the generic-product reference row.
 - **Core long-read recharge table:** {core, platform, unit, internal, external academic, industry, date checked, source}. Seed: Cornell BRC PromethION 1 sample $2,900 / $3,625 / $4,750; 6 barcoded $4,405 / $5,500 / $7,205; MinION 1 sample $2,185 / $2,735 / $3,575 (SCAN-03). Comparison row: PacBio Vega consumables $995 per run (list, vendor claim, not a recharge).
 - **Core-adoption timeline:** add MGH CCIB (in-house ONT plasmid, next day, Sanger retained); ANU JCSMR (in-house ONT plasmid, weekly batch); Edinburgh Genomics (closed, consolidated, Jan 2026, snippet).
+
+## 2026-11-17
+
+Nothing applied. Proposed for the team's review.
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].scores.target.note | (current, plus 11-15/11-16 NIH additions) | Add: "ONT's Nov 17 investor talk names research WGS with methylation as its research priority. Core facilities and plasmid work aren't named, so frame the core beachhead as the delivery point for that priority." | SCAN-20261117-01 | medium (vendor claim; transcript speaker attribution wrong, check replay) |
+| 2 | segments[methyl].scores.target.note | (current) | Add: "Methylation-enabled WGS is ONT's named research priority (Jefferies, Nov 2026), so vendor investment favours this segment. This partly offsets the 11-16 note on PacBio 5hmC parity." | SCAN-20261117-01; cf. SCAN-20261116-04 | medium |
+| 3 | segments[core].scores.compete.note | "…PacBio Vega…" (plus 11-16 additions) | Add: "Cores adding long reads in 2026 sometimes choose Vega, not ONT (Emory ENBRC, Univ. of Michigan). Others still run Sanger plus short-read only (UTHSC)." Consider lowering the compete score by one step if the team agrees. | SCAN-20261117-03, -04, -05 | medium (Emory and UTHSC fetched; Michigan snippet only) |
+| 4 | segments[small].alternative | (current, plus 11-16 bulk Sanger) | Add "Novogene PlasmidGo (ONT-powered, UK, £12, one-day)" and "core Sanger at $5/plasmid (UTHSC)". | SCAN-20261117-02, -05 | high (posted prices) |
+| 5 | marketSignals.channel | nodes: ont, mailin, core, labs | Add Novogene as a second named node under mailin, or relabel the mailin node "ONT-powered mail-in (Plasmidsaurus, Eurofins, Novogene)". This shows the channel conflict spans the US and Europe. | SCAN-20261117-02 | high |
+| 6 | segments[core].gaps | (current) | Add: "A core plasmid service must match the mail-in augmented product: colony/culture input (no miniprep), up to 300 kb, AB1 file for Sanger tools, E. coli contamination estimate, next-day results." | SCAN-20261117-07; cf. SCAN-20261116-02 | high (vendor's own spec) |
+| 7 | segments[biopharma].scores.reason.note | (current) | Add: "A 2026 gene-therapy paper reports a nanopore AAV method (AviNP-seq) more sensitive than PacBio HiFi for head-to-tail tandem impurities in small vectors (abstract only)." | SCAN-20261117-06 | low (unverified abstract) |
+| 8 | sources | R1–R44 (+ proposed) | Add the Jefferies transcript (with a caveat on speaker names), Novogene, Emory, UTHSC and the Plasmidsaurus technical document as new R entries. | SCAN-20261117-01, -02, -03, -05, -07 | high |
+
+**Status note on 2026-11-16 item 3 (methylation 5hmC parity):** not superseded. Item 2 above adds the counterweight. Weigh the two together.
+
+### Proposed content blocks (data, not code)
+
+- **Plasmid price table (extends earlier blocks):** add rows {Novogene PlasmidGo (UK), £12, one day after receipt, ONT, 2026-11-17, SCAN-02}; {UTHSC MRC Sanger plasmid, $5/sample, n/a, Sanger, FY26, SCAN-05}.
+- **Core long-read recharge table:** add {Iowa IIHG, ONT, single barcoded library, $425, eff. 2026-03-01, snippet, SCAN-08}; {Emory ENBRC, PacBio Vega, quote only, 2026-08-03, SCAN-03}.
+- **Core-adoption timeline / platform choice:** new column "long-read platform chosen". Rows: Emory ENBRC (Vega, 2026), Univ. of Michigan AGC (Vega, snippet), UTHSC MRC (none; Sanger + Illumina/AVITI), Iowa IIHG (ONT in-house + Plasmidsaurus drop box).
+- **Whole-product checklist for core plasmid service vs. mail-in:** rows {colony input, max size, turnaround, AB1 output, contamination estimate, price}; columns {Plasmidsaurus, Novogene, Eurofins, MGH, ANU, Guelph}. Seed from SCAN-20261117-07 and -02 and the 11-14/11-16 rows.
+
+## 2026-11-18
+
+Nothing applied. Proposed for the team's review.
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].gaps | (current, plus 11-17 mail-in parity item) | Add: "ONT's own Nov 2026 content (protocols, app notes, webinars) covers methylation WGS and biopharma but nothing for core plasmid services. The core beachhead would need ONT to build that whole product (core plasmid workflow, recharge template, mail-in parity)." | SCAN-20261118-01; cf. SCAN-20261117-01 | medium (one repository page; vendor content) |
+| 2 | segments[methyl].scores.wholeProduct.note (or equivalent whole-product field) | (current) | Add: "ONT published a multiplex methylation WGS protocol, Adaptive Sampling methylation protocols and a methylation application note in Nov 2026, so vendor whole-product support for this segment is growing." | SCAN-20261118-01 | medium |
+| 3 | segments[core].scores.compete.note | "…PacBio Vega…" (plus 11-16/11-17 additions) | Add: "Vega also reaches smaller institutions as a self-service instrument (Miami University, ~$1,100 per run). Counter-example: Dartmouth's core is ONT-only (PromethION $1,264 per flow cell, FY27 internal)." Do not lower the score on this alone; read with 11-17 item 3. | SCAN-20261118-02, -03 | medium (Miami run cost snippet-only) |
+| 4 | segments[small].alternative | (current, plus 11-16/11-17 additions) | Add, flagged unverified: "Listings show whole-plasmid offers below $15: Quintara $2.99 (third-party listing), GenScript $10 (≤5 kb), Bakar Labs $5." | SCAN-20261118-04 | low (not confirmed on vendor sites) |
+| 5 | segments[core].scores.reason.note | "…Sanger exits continue…" | Add OHSU Vollum (closed June 30, 2025) to the list of Sanger core exits. | SCAN-20261118-05 | medium (snippet; page now 404) |
+| 6 | segments[core].scores.compete.note | (current) | Optional context: "Roche AXELIOS's first buyers are large genome centres (CNAG), and Roche is steering toward clinical use, so it is not yet a mid-size core competitor." | SCAN-20261118-07 | low–medium (paywalled snippet) |
+| 7 | sources | R1–R44 (+ proposed) | Add Dartmouth GSR and the ONT document repository (both fetched) as new R entries. | SCAN-20261118-01, -02 | high |
+
+### Proposed content blocks (data, not code)
+
+- **Core long-read recharge table:** add {Dartmouth GSR, ONT PromethION, per flow cell, $1,264 internal, external by quote, FY2027, SCAN-02}; {Dartmouth GSR, ONT MinION, per flow cell, $954 internal, FY2027, SCAN-02}; comparison row {Miami University, PacBio Vega, per run, ~$1,100 operating cost (2025, snippet), SCAN-03}.
+- **Plasmid price table:** add rows flagged "unverified listing": {Quintara, $2.99, platform unknown, checked 2026-08, SCAN-04}; {GenScript, $10 ≤5 kb, platform unknown, undated, SCAN-04}; {Bakar Labs, $5, undated, SCAN-04}.
+- **Core-adoption timeline / platform choice:** add {Dartmouth GSR, ONT only, FY2027}; {Miami University CBFG, PacBio Vega self-service, 2025}; {OHSU Vollum, Sanger core closed, 2025-06-30, snippet}.
+- **Vendor content-mix tally (new block):** count ONT document-repository items by theme for a fixed window (Oct 19–Nov 12, 2026, first page: methylation-related 6+, biopharma 2, clinical/infectious/biodiversity rest, plasmid/core 0). Shows where ONT is putting whole-product effort. Re-count before using.
