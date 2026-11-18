@@ -142,3 +142,11 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
 - A new challenge card, "ONT should back mail-in instead", carries the channel decision through. The decision card shows a two-sentence call.
 - Scores are unchanged. The compete note now argues for a lower score, which is a team decision.
 
+### Nanopore service providers: V065
+
+[Open V065](V065/beachhead_map.html) | [Single-file version](V065/beachhead_map_single.html) | [What changed and what's next](V065/FEEDBACK.md)
+
+- A new Market signals section treats nanopore service providers (Plasmidsaurus, Eurofins, GenScript, GENEWIZ, Novogene and others) as ONT's won customer, its channel and a rival to cores.
+- ONT's own provider directory has 44 listings. About half are academic cores, but only one US academic unit is listed. Eurofins, GenScript and GENEWIZ are absent.
+- Adds R63–R70, a provider table, channel risks and a proposed outreach plan (a team proposal). Scores are unchanged.
+
