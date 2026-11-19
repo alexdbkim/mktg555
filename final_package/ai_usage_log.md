@@ -47,6 +47,16 @@ These are the user prompts, exactly as typed:
      - This `final_package/` folder: instructions v2, interview guide, test protocol, register and this log.
      - V066 (next-pin map).
 
+7. "what is our current status"
+   - **Produced:** a status summary.
+8. "go forward and build with that you think is needed so far, ill get feedback in a bit"
+   - **Produced:**
+     - The revised brief draft.
+     - The open-house prep.
+     - The agent upload bundle.
+     - The interview outreach plan. A research subagent found Seattle cores; the Fred Hutch and MGH rates were checked by hand.
+     - V067: core price parity.
+
 **What we kept or changed:** to fill by the team.
 
 ## Prompts to the agent itself

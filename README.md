@@ -163,3 +163,15 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
   - the training-materials register
   - an AI usage log
 
+### Core price parity and outreach prep: V067
+
+[Open V067](V067/beachhead_map.html) | [Single-file version](V067/beachhead_map_single.html) | [Review](V067/FEEDBACK.md) | [Final package tracker](final_package/README.md)
+
+- High-volume cores now price at or below mail-in: MGH charges $14.39 to external academics, and Fred Hutch (Seattle) $15 internal for ONT whole-plasmid sequencing. Both were checked Nov 18.
+- Seattle-area cores were added, and the Plasmidsaurus official price ($15) filled in.
+- Final-package additions:
+  - a revised problem-brief draft (word counts checked by `tools/count_brief_words.py`)
+  - open-house prep
+  - an agent upload bundle (`final_package/agent_upload/`, built by `tools/build_agent_upload.py`)
+  - an interview outreach plan ranking Fred Hutch Genomics first
+

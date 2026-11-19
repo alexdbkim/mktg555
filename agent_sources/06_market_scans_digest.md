@@ -1,6 +1,6 @@
 # 06. Market scan digest: Nov 14–18, 2026
 
-**Purpose for the agent:** what changed in the market after the original source pack (Nov 4), condensed from five daily scans. Full findings, URLs and confidence levels are in `research_scans/YYYY-MM-DD.md`; proposed map changes and their applied/skipped status are in `research_scans/CANDIDATE_UPDATES.md`. Map source numbers (R#) refer to `V066/assets/strategy.js`.
+**Purpose for the agent:** what changed in the market after the original source pack (Nov 4), condensed from five daily scans. Full findings, URLs and confidence levels are in `research_scans/YYYY-MM-DD.md`; proposed map changes and their applied/skipped status are in `research_scans/CANDIDATE_UPDATES.md`. Map source numbers (R#) refer to `V067/assets/strategy.js`.
 
 **Labels:** Fact, Vendor claim, Independent view, Customer voice, Inference (as in files 01–05). "Spot-checked" means the page was re-fetched by hand on Nov 18. "Snippet-only" means only a search result was seen.
 
@@ -24,12 +24,16 @@ Other closures: OHSU Vollum Sanger core (June 2025, snippet); Edinburgh Genomics
 | Provider | Price | Turnaround | Status |
 |---|---|---|---|
 | Eurofins (mail-in, ONT) | $15 (2.5–25 kb) | 1 business day | Vendor claim, fetched |
-| Plasmidsaurus (mail-in, ONT) | ~$15 (no official price page) | Overnight claim | Vendor claim, snippet |
+| Plasmidsaurus (mail-in, ONT) | $15 (<25 kb) | Under 1 day (claim) | Vendor claim, fetched Nov 18 |
 | Novogene PlasmidGo (UK, ONT) | £12 | 1 day | Vendor claim, spot-checked |
 | GenScript (ONT) | $15–$60 | 2 business days | Vendor claim, fetched |
+| MGH CCIB core | $14.39 external academic ($9.99 MGB members) | Usually next business day | Fact, spot-checked Nov 18 |
+| Fred Hutch Genomics core (Seattle) | $15 internal / $26.35 external | Not captured | Fact, spot-checked Nov 18 |
 | Guelph core | $19.50 academic / $25 commercial | Next day | Fact |
 | ANU core | AUD $30 | Weekly | Fact, spot-checked |
 | Sanger read (contrast) | $3.50–$5 per read (GENEWIZ bulk; UTHSC core $5) | n/a | Fact / vendor claim |
+
+**Update, Nov 18:** high-volume cores now price at or below mail-in (MGH, Fred Hutch). Price parity is achievable at volume; the gap for low-volume cores (ANU, Guelph) remains.
 
 Unverified listings below $15 (Quintara $2.99, GenScript $10 for ≤5 kb, Bakar Labs $5) were not confirmed on vendor sites. **Don't rely on them.**
 
@@ -77,5 +81,5 @@ MGH accepts purified DNA only, up to 25 kb. Dartmouth returns FASTA, GenBank and
 ## Gaps still open
 
 - **Who approves core instrument and service purchases, and how?** No source answers this. It's the interview's job.
-- **Missing prices:** MGH's FY27 rate pages, Plasmidsaurus's official price, and Dartmouth's plasmid price.
+- **Missing prices:** Dartmouth's plasmid price (cost calculator not checked); turnaround for Fred Hutch's plasmid service.
 - **Core adoption rates:** how many US cores run an ONT plasmid service. Only examples are known, not prevalence.

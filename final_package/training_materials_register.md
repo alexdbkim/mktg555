@@ -1,6 +1,6 @@
 # Training materials register (final package item 3)
 
-Every file supplied to the agent, with one line on why. Upload exactly this set; if you add or remove a file, update this table and the instruction version. The full source lists live inside each file (and in `research_scans/SOURCES.md` and the map's Evidence page).
+Every file supplied to the agent, with one line on why. Upload exactly this set (assembled by `python3 -I tools/build_agent_upload.py <V0xx>` into `final_package/agent_upload/`); if you add or remove a file, update this table and the instruction version. The full source lists live inside each file (and in `research_scans/SOURCES.md` and the map's Evidence page).
 
 | # | File to upload | Version / date | Why the agent needs it |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Every file supplied to the agent, with one line on why. Upload exactly this set;
 | 6 | `agent_sources/05_crossing_the_chasm_framework.md` | Nov 4 | Moore's beachhead checklist and showstopper logic as a decision method. |
 | 7 | `agent_sources/06_market_scans_digest.md` | Nov 18 | What changed after Nov 4: core responses to the Sanger decline, the price to beat, competitor moves, ONT's stated priority, the funding climate. |
 | 8 | `agent_sources/07_service_providers.md` | Nov 18 | Nanopore service providers as ONT's won customer, its channel and a rival to cores; ONT's provider directory. |
-| 9 | Beachhead map: `V066/beachhead_map_single.html` (or the latest V0xx) | Nov 18 | The team's current scores, evidence register and structure the agent fills; scores are judgments. |
+| 9 | Beachhead map data: `strategy_data.json`, exported from `V067/assets/strategy.js` by `tools/build_agent_upload.py` | Nov 18 | The team's current scores, notes, gaps and numbered sources (R1–R70) in a form the agent can read; scores are judgments. The interactive HTML is for people, not the agent. |
 | 10 | Latest scan file(s): `research_scans/YYYY-MM-DD.md` (the newest 1–2) | daily to Dec 8 | Fresh findings not yet in the digest. |
 | 11 | `final_package/interview_transcript_anonymized.md` | **not yet conducted** | Firsthand evidence on who approves purchases and what keeps users in-house; the only source for the buyer question. |
 

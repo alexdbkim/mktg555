@@ -1,6 +1,6 @@
 # 07. Nanopore service providers: customer, channel and rival
 
-**Purpose for the agent:** who sells sequencing services built on ONT, how they fit Moore's model, and what that means for the "cores as next pin" hypothesis. The research was done on Nov 18, 2026. A research agent did a first pass, and ONT's directory was re-read by hand. Map source numbers (R#) refer to `V066/assets/strategy.js`.
+**Purpose for the agent:** who sells sequencing services built on ONT, how they fit Moore's model, and what that means for the "cores as next pin" hypothesis. The research was done on Nov 18, 2026. A research agent did a first pass, and ONT's directory was re-read by hand. Map source numbers (R#) refer to `V067/assets/strategy.js`.
 
 **Labels:** Fact, Vendor claim, Independent view, Customer voice, Inference. Each source row says whether it was fetched or snippet-only.
 
@@ -62,7 +62,7 @@ No ONT service was found for Psomagen, Admera, MedGenome or Full Circle Labs.
 ## Gaps
 
 - Certification prices.
-- Plasmidsaurus's sample volume and official price.
+- Plasmidsaurus's sample volume (its official price is $15 for <25 kb, checked Nov 18).
 - What was said at the Jefferies talk (check the replay).
 - Prices for Quintara, Macrogen and SeqCenter.
 - How many US cores run ONT services without being listed.
