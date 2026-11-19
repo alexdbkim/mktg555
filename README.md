@@ -63,7 +63,7 @@ The repository holds research, a checkpoint draft, and an [interactive beachhead
 
 ### Incremental HTML revisions
 
-**Current recommended version: [V063 - by-application chasm view, verified sources, Levitt per segment](V063/beachhead_map.html)** ([single-file copy for Canvas](V063/beachhead_map_single.html); [what to do next](V063/FEEDBACK.md)). Earlier snapshots are preserved for comparison, not recommended over the latest version.
+**Current recommended version: [V066 - ONT introduction and cumulative market research](V066/beachhead_map.html)** ([single-file copy for Canvas](V066/beachhead_map_single.html); [what to do next](V066/FEEDBACK.md)). Earlier snapshots are preserved for comparison, not recommended over the latest version.
 
 [RevisionPlan-1114.md](RevisionPlan-1114.md) is the task/idea menu. **The original `beachhead_map.html` is preserved.** Each folder below is a cumulative, independently openable revision: open its `beachhead_map.html` directly in a browser, or copy the entire folder elsewhere. Local images, fonts, scripts, styles, research notes and asset attribution are included; no server or application install is required. `revision.json` records the single added aspect and cumulative history.
 
@@ -150,3 +150,10 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
 - ONT's own provider directory has 44 listings. About half are academic cores, but only one US academic unit is listed. Eurofins, GenScript and GENEWIZ are absent.
 - Adds R63–R70, a provider table, channel risks and a proposed outreach plan (a team proposal). Scores are unchanged.
 
+### ONT introduction: V066
+
+[Open V066](V066/beachhead_map.html) | [Single-file version](V066/beachhead_map_single.html)
+
+Adds **Intro** as the first top-level tab and default opening page, with a company summary, three capability tags, and ONT's official one-minute YouTube introduction. Beachhead is the second of seven tabs and starts directly with the strategy. The credited video thumbnail is saved locally; watching opens YouTube and requires internet access. R71-R72 record the technology overview and film. The introduction is included in the single-file export and printed brief; the working hypothesis sits left of the chart. Scores and the recommendation are unchanged.
+
+A product showcase below the Intro module presents MinION, GridION and PromethION with official, locally saved images and links to ONT's product pages. The cards stack on mobile; the printed brief keeps their names, descriptions and links.

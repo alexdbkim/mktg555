@@ -1,0 +1,8 @@
+{
+  "version": "V066",
+  "previous": "V065",
+  "added": "ont-company-introduction",
+  "title": "Intro as the first tab, with video thumbnail and product showcase",
+  "evidence": "ONT's technology overview and MinION product page fetched and read on 2026-11-18. R71 covers the technology. R72 records the official 64-second film, confirmed against ONT's technology page and YouTube metadata. The locally saved thumbnail is attributed in assets/attribution.json.",
+  "scope": "Intro is the first of seven top-level tabs and the default opening page. A product showcase below the intro uses attributed MinION, GridION and PromethION images fetched November 18, with official product links. Beachhead starts directly with the strategic decision; working hypothesis stays left of the chart. Navigation, deep links, folder, single-file page and printed brief are updated. Video opens on YouTube; no embedded player or third-party requests on page load. Images work offline. No scores or recommendation changed."
+}
