@@ -121,3 +121,23 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 - **Plasmid price table:** add rows flagged "unverified listing": {Quintara, $2.99, platform unknown, checked 2026-08, SCAN-04}; {GenScript, $10 ≤5 kb, platform unknown, undated, SCAN-04}; {Bakar Labs, $5, undated, SCAN-04}.
 - **Core-adoption timeline / platform choice:** add {Dartmouth GSR, ONT only, FY2027}; {Miami University CBFG, PacBio Vega self-service, 2025}; {OHSU Vollum, Sanger core closed, 2025-06-30, snippet}.
 - **Vendor content-mix tally (new block):** count ONT document-repository items by theme for a fixed window (Oct 19–Nov 12, 2026, first page: methylation-related 6+, biopharma 2, clinical/infectious/biodiversity rest, plasmid/core 0). Shows where ONT is putting whole-product effort. Re-count before using.
+
+## 2026-11-19
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].scores.whole.note (or segments[core].evidence) | (current) | Add: "First sign that ONT is building the core whole product in the US: UCSD's Center for Microbiome Innovation got a PromethION 24 and ONT technical training (Nov 9, 2026), and aims to become an ONT service provider for users beyond UCSD. One site, microbiome-focused, no plasmid service named." | SCAN-20261119-01 | high on the facts (fetched); low as evidence of a programme |
+| 2 | serviceProviders.directory (figure "4" US listings) | "4 are in the US, and only one is academic (UCSD microbiome)" | Either footnote or change to: "3 listings are tagged United States (plus Plasmidsaurus Americas, region only); the one academic, UCSD CMI, says it is still becoming a provider (Nov 2026)." Count still 44 on 2026-11-19. | SCAN-20261119-02, -01 | high (fetched) |
+| 3 | segments[core].scores.compete.note | "…PacBio Vega…" (plus 11-16 to 11-18 additions) | Add: "Even ONT-listed academic providers buy Vega: Monash MGBP (arrived Oct 2025, launched Mar 2026)." Read with 11-17 item 3 and 11-18 item 3; no score change on this alone. | SCAN-20261119-03 | medium (snippet; page blocked) |
+| 4 | segments[core].scores.reason.note | "…Sanger exits continue…" | Add balance: "Not all Sanger cores are breaking: Yale Keck still offers Sanger from $2/well with 1-day turnaround and no nanopore plasmid service. The compelling reason to buy is strongest where Sanger volume is already collapsing." | SCAN-20261119-04 | high (fetched) |
+| 5 | segments[core].gaps (mail-in parity checklist, from 11-17 item 6) | (current) | Add an accuracy line: "Plasmidsaurus markets a blinded 5-vendor comparison (42 conditions; 1 failure, 3 homopolymer/methylation errors). A core service would need comparable published accuracy to win referrals." Label as vendor-published. | SCAN-20261119-05 | medium (vendor claim) |
+| 6 | segments[core].gaps (vendor content mix, from 11-18 item 1) | (current) | Extend: "ONT's AMP 2026 programme (Nov 11–14) was oncology and rare disease only." | SCAN-20261119-06 | medium (snippet) |
+| 7 | sources | R1–R79 (+ proposed) | Add the UCSD CMI release and the Yale Keck page (both fetched) as new R entries. | SCAN-20261119-01, -04 | high |
+
+**Status note:** none of the earlier items are superseded today. Item 2 refines the 11-18 directory figure. Item 4 tempers the Sanger-exit additions (11-18 item 5) without reversing them.
+
+### Proposed content blocks (data, not code)
+
+- **Core-adoption timeline / platform choice:** add {UCSD CMI, ONT PromethION 24 + ONT training, aiming for provider status, 2026-11-09, SCAN-01}; {Monash MGBP (ONT-listed provider), adds PacBio Vega, 2025-10 / launch 2026-03, snippet, SCAN-03}; {Yale Keck, Sanger only, $2–4, 1-day, SCAN-04}.
+- **Plasmid price table:** add comparison row {Yale Keck Sanger, $2.00/well, $4.00/tube, 1 business day, ABI 3730xL, SCAN-04}.
+- **Vendor content-mix tally (from 11-18):** add {AMP 2026 workshops: oncology 1, rare disease 1, plasmid/core 0}.
