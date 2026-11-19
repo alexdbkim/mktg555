@@ -1,6 +1,6 @@
 # 06. Market scan digest: Nov 14–18, 2026
 
-**Purpose for the agent:** what changed in the market after the original source pack (Nov 4), condensed from five daily scans. Full findings, URLs and confidence levels are in `research_scans/YYYY-MM-DD.md`; proposed map changes and their applied/skipped status are in `research_scans/CANDIDATE_UPDATES.md`. Map source numbers (R#) refer to `V067/assets/strategy.js`.
+**Purpose for the agent:** what changed in the market after the original source pack (Nov 4), condensed from five daily scans. Full findings, URLs and confidence levels are in `research_scans/YYYY-MM-DD.md`; proposed map changes and their applied/skipped status are in `research_scans/CANDIDATE_UPDATES.md`. Map source numbers (R#) refer to `V068/assets/strategy.js`.
 
 **Labels:** Fact, Vendor claim, Independent view, Customer voice, Inference (as in files 01–05). "Spot-checked" means the page was re-fetched by hand on Nov 18. "Snippet-only" means only a search result was seen.
 

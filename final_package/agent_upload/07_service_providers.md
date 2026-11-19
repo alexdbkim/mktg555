@@ -1,6 +1,6 @@
 # 07. Nanopore service providers: customer, channel and rival
 
-**Purpose for the agent:** who sells sequencing services built on ONT, how they fit Moore's model, and what that means for the "cores as next pin" hypothesis. The research was done on Nov 18, 2026. A research agent did a first pass, and ONT's directory was re-read by hand. Map source numbers (R#) refer to `V067/assets/strategy.js`.
+**Purpose for the agent:** who sells sequencing services built on ONT, how they fit Moore's model, and what that means for the "cores as next pin" hypothesis. The research was done on Nov 18, 2026. A research agent did a first pass, and ONT's directory was re-read by hand. Map source numbers (R#) refer to `V068/assets/strategy.js`.
 
 **Labels:** Fact, Vendor claim, Independent view, Customer voice, Inference. Each source row says whether it was fetched or snippet-only.
 

@@ -57,6 +57,13 @@ These are the user prompts, exactly as typed:
      - The interview outreach plan. A research subagent found Seattle cores; the Fred Hutch and MGH rates were checked by hand.
      - V067: core price parity.
 
+9. "why no agent portion"
+   - **Produced:** an explanation of why the agent must be built in the team's own account.
+10. "can you push changes and updates"
+    - **Produced:** nothing new to push.
+11. "is there ways you can highlight our learning more in the website? the primary grading is based on our understanding of the concepts especially about crossing the chasm so i wanted to make sure that is getting across"
+    - **Produced:** V068, the "What we learned" page. It needs the team's own wording.
+
 **What we kept or changed:** to fill by the team.
 
 ## Prompts to the agent itself

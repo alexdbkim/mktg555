@@ -175,3 +175,11 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
   - an agent upload bundle (`final_package/agent_upload/`, built by `tools/build_agent_upload.py`)
   - an interview outreach plan ranking Fred Hutch Genomics first
 
+### "What we learned" page: V068
+
+[Open V068](V068/beachhead_map.html) | [Single-file version](V068/beachhead_map_single.html) | [Review](V068/FEEDBACK.md)
+
+- A new page makes our understanding of *Crossing the Chasm* explicit. It walks through ten Moore ideas (with Levitt's total product), saying for each how it applies to ONT, what it changed in our strategy, and where on the site it appears.
+- It also shows how our thinking changed, as seven dated before/after shifts, plus a Moore target-customer scenario, Moore's positioning formula filled in, and the misreadings we avoided.
+- Please edit the concept text into your own words and check it against the course reading.
+

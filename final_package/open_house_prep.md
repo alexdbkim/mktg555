@@ -46,6 +46,10 @@ Interview the directors of US cores that already run ONT, such as MGH, Dartmouth
 - **Success:** a reachable approver, recurring non-routine demand, and interest in certification.
 - **Stop or redirect:** users or labs decide, outsourcing already solves the job, or cores are picking PacBio. In that case, back the providers instead.
 
+## If asked "what did you learn about crossing the chasm?"
+
+Open the map's **What we learned** page. Give the thesis in one breath: *the chasm is crossed one application at a time, by whoever delivers the whole product*. Then walk one before/after shift from the timeline. The Nov 18 price-parity shift is a good one.
+
 ## Limitations to admit if asked
 
 - **Scores:** the map's scores are our judgments. The evidence notes now argue for lowering several.
