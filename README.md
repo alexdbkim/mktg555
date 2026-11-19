@@ -154,6 +154,6 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
 
 [Open V066](V066/beachhead_map.html) | [Single-file version](V066/beachhead_map_single.html)
 
-Adds **Intro** as the first top-level tab and default opening page, with a company summary, three capability tags, and ONT's official one-minute YouTube introduction. Beachhead is the second of seven tabs and starts directly with the strategy. The credited video thumbnail is saved locally; watching opens YouTube and requires internet access. R71-R72 record the technology overview and film. The introduction is included in the single-file export and printed brief; the working hypothesis sits left of the chart. Scores and the recommendation are unchanged.
+Adds **Intro** as the first top-level tab and default opening page, with a company summary and ONT's official one-minute YouTube introduction. Beachhead is the second of seven tabs and starts directly with the strategy. The credited video thumbnail is saved locally; watching opens YouTube and requires internet access. R71-R72 record the technology overview and film. The introduction is included in the single-file export and printed brief; the working hypothesis sits left of the chart. Scores and the recommendation are unchanged.
 
 A product showcase below the Intro module presents MinION, GridION and PromethION with official, locally saved images and links to ONT's product pages. The cards stack on mobile; the printed brief keeps their names, descriptions and links.

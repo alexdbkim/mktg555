@@ -260,7 +260,17 @@ function icon(id) {
 }
 function renderDecision() {
   const s = segment(state.selected), p = presentation(s.id), baseline = s.id === STRATEGY.recommendation.segmentId;
-  $("decision-card").innerHTML = `<p class="eyebrow">${baseline ? "Working beachhead hypothesis" : "Alternative under exploration"}</p><h2>${escapeHTML(p.short)}</h2><p>${escapeHTML(p.job)}</p><p class="key-question"><strong>What must be true?</strong><br>${escapeHTML(p.question || s.scores.target.note)}</p>${baseline?`<p class="our-call"><strong>Our call</strong><br>${escapeHTML(STRATEGY.recommendation.short||STRATEGY.recommendation.call)}${STRATEGY.recommendation.short?` <button type="button" class="text-button" data-full-call="1">Read the full reasoning</button>`:""}</p>`:""}<img src="assets/minion.webp" alt="ONT MinION product photograph; device availability is not evidence of demand" width="155" height="92"><button type="button" class="button" data-go="compare">Compare this choice</button><p class="caption">${citations(s.evidenceRefs.slice(0,4))}${s.evidenceRefs.length>4?` <button type="button" class="text-button" data-evidence-for="${escapeHTML(s.id)}">+${s.evidenceRefs.length-4} more sources</button>`:""} <span>${baseline ? "A hypothesis, not a proven winner." : "Saved recommendation has not changed."}</span></p>`;
+  $("decision-card").innerHTML = `
+    <p class="eyebrow">${baseline ? "Working beachhead hypothesis" : "Alternative under exploration"}</p>
+    <h2>${escapeHTML(p.short)}</h2>
+    <img src="assets/minion-showcase.webp" alt="ONT MinION with its lid open and flow cell visible; device availability is not evidence of demand" width="800" height="600">
+    <p>${escapeHTML(baseline ? STRATEGY.recommendation.short||STRATEGY.recommendation.call : p.job)}</p>
+    <p class="key-question"><strong>To validate</strong><br>${escapeHTML(p.question || s.scores.target.note)}</p>
+    <div class="decision-links">
+      ${baseline&&STRATEGY.recommendation.short?'<button type="button" class="text-button" data-full-call="1">Full reasoning</button>':""}
+      <button type="button" class="text-button" data-evidence-for="${escapeHTML(s.id)}">Sources (${s.evidenceRefs.length})</button>
+    </div>
+    <p class="caption">${baseline ? "A hypothesis, not a proven winner." : "Saved recommendation has not changed."}</p>`;
 }
 function renderCandidates() {
   $("candidate-cards").innerHTML = STRATEGY.segments.map(s => {
@@ -339,11 +349,12 @@ function drawChart() {
   let graph = `<defs><linearGradient id="curve-wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cd3e9" stop-opacity=".55"/><stop offset="1" stop-color="#eaf7fb" stop-opacity=".2"/></linearGradient></defs><path d="${path(340,875)} L875 245 L340 245Z" fill="url(#curve-wash)"/><path d="${path(35,300)}" fill="none" stroke="#80aeba" stroke-width="3"/><path d="${path(340,875)}" fill="none" stroke="#007fa8" stroke-width="3"/><line x1="35" y1="245" x2="875" y2="245" stroke="#d6e5eb"/><rect x="303" y="30" width="34" height="215" fill="#014366" rx="3"/><text x="321" y="139" fill="#fff" text-anchor="middle" font-size="11" letter-spacing="2" transform="rotate(-90 321 139)">THE CHASM</text><text x="165" y="20" fill="#526d79" text-anchor="middle" font-size="11">EXPERIMENTAL / VISIONARY</text><text x="590" y="20" fill="#014366" text-anchor="middle" font-size="11">ROUTINE USE / PRAGMATISTS</text>`;
   STAGES.forEach((stage, i) => {
     const x = locations[i], y = 237 - 183 * Math.exp(-Math.pow((x - 520) / 190, 2) / 2);
-    graph += `<g class="chart-node" id="stage-${stage.id}" role="button" tabindex="0" data-stage="${stage.id}" aria-pressed="${state.stage===stage.id}" aria-label="${escapeHTML(stage.label)}: ${escapeHTML(stage.note)}" ${tip(stage.note)}><circle cx="${x}" cy="${y}" r="${state.stage===stage.id?10:6}" fill="${state.stage===stage.id?"#014366":"#fff"}" stroke="#007fa8" stroke-width="2"/><rect x="${x-66}" y="258" width="132" height="42" rx="6" fill="${state.stage===stage.id?"#e2f5fc":"transparent"}"/>${svgText(stage.label,x,283,19)}</g>`;
+    const label=`<g class="stage-label" font-weight="${state.stage===stage.id?700:400}">${svgText(stage.label,x,283,19,state.stage===stage.id?"#014366":"#536b76",14)}</g>`;
+    graph += `<g class="chart-node adoption-stage" id="stage-${stage.id}" role="button" tabindex="0" data-stage="${stage.id}" aria-pressed="${state.stage===stage.id}" aria-label="${escapeHTML(stage.label)}: ${escapeHTML(stage.note)}" ${tip(stage.note)}><circle cx="${x}" cy="${y}" r="${state.stage===stage.id?10:6}" fill="${state.stage===stage.id?"#014366":"#fff"}" stroke="#007fa8" stroke-width="2"/>${label}</g>`;
   });
   svg.innerHTML = graph;
   installChartButtons();
-  $("stage-controls").innerHTML = enabled("stage-explorer") ? `<div class="stage-controls">${STAGES.map(stage => `<button id="stage-control-${stage.id}" type="button" data-stage="${stage.id}" aria-pressed="${state.stage===stage.id}" ${tip(stage.note)}>${escapeHTML(stage.label)}</button>`).join("")}</div>` : "";
+  $("stage-controls").innerHTML = "";
   renderStage();
 }
 function renderStage() {
@@ -379,6 +390,12 @@ function installChartButtons() {
     const box=node.getBBox(),button=document.createElement("button");
     button.type="button";button.id=node.id;button.className="chart-hit";
     for(const [key,value] of Object.entries(node.dataset))button.dataset[key]=value;
+    if (button.dataset.stage) {
+      button.addEventListener("pointerenter",()=>node.classList.add("is-hovered"));
+      button.addEventListener("pointerleave",()=>node.classList.remove("is-hovered"));
+      button.addEventListener("focus",()=>node.classList.add("is-focused"));
+      button.addEventListener("blur",()=>node.classList.remove("is-focused"));
+    }
     button.setAttribute("aria-label",node.getAttribute("aria-label")||node.textContent);
     if(node.hasAttribute("aria-pressed"))button.setAttribute("aria-pressed",node.getAttribute("aria-pressed"));
     button.style.cssText=`left:${box.x/view.width*100}%;top:${box.y/view.height*100}%;width:${box.width/view.width*100}%;height:${box.height/view.height*100}%;`;
