@@ -1,0 +1,30 @@
+# Final package tracker (due December 7, 2026, noon)
+
+One PDF plus one link on Canvas, in the brief's order. Submit the interactive map separately as an HTML file. The open house is December 9.
+
+**Status as of Nov 18, 2026.** Owners follow `ProjectPlan.md` §10.
+
+| # | Item | Status | Where / next step | Owner |
+|---|---|---|---|---|
+| 1 | Revised problem brief | Checkpoint version done; revision waits on instructor feedback and the interview | `ProjectCheckpoint.md`. Decide the segment framing first ("high-volume cores" or "US cores as certified ONT providers for non-routine work"; see `V066/FEEDBACK.md`) | Both |
+| 2 | Agent: instructions, screenshot, link | **Instructions v2 drafted; agent not built** | [agent_instructions_v2.md](agent_instructions_v2.md). Build the shared project, upload the register's files, take the screenshot, test the link | Alex; Jayson verifies |
+| 3 | Training materials | **Register drafted**; transcript missing | [training_materials_register.md](training_materials_register.md); new source files `agent_sources/06`–`07` | Jayson |
+| 4 | Evidence note | Not started: needs the interview | Template in [interview_guide.md](interview_guide.md) ("After the call") | Jayson; both interpret |
+| 5 | Five exchanges | Not started: needs the agent | Exact prompts in [test_protocol.md](test_protocol.md) | Alex |
+| 6 | Final output (agent's saved strategy) | Not started | Saved after Exchange 5. The map (`V066/beachhead_map_single.html`) is the interactive output | Both |
+| 7 | Two individual reflections, 250–300 words each | Not started | Personal; written by each partner | Each |
+| 8 | AI usage statement | **Log started** | [ai_usage_log.md](ai_usage_log.md): fill the earlier sessions | Both |
+
+## Critical path
+
+1. **Now:** build the agent with instructions v2 and the register's files. Run Exchanges 1 and 2. Exchange 1 can use the checkpoint's v1 instructions to show the improvement.
+2. **This week:** book the interview with a core director (see the guide for who and how). Run Exchange 3 *before* uploading the transcript.
+3. **After the interview:** run Exchange 4, write the evidence note, decide the scores and segment framing, and revise the brief.
+4. **By Dec 4:** run Exchange 5 with an unfamiliar user, save the final output and build the final map version.
+5. **Dec 6:** both approve. Alex submits; Jayson verifies the Canvas receipt.
+
+## What exists already
+
+- **Interactive strategy map:** `V066/` (latest), with 76 sources, a by-application crossing view, market signals, the service-provider section and a print brief.
+- **Daily scans** through Dec 8 in `research_scans/`. These commit and push automatically.
+- **Source pack:** `agent_sources/01`–`07`.

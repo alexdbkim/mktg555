@@ -150,3 +150,16 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
 - ONT's own provider directory has 44 listings. About half are academic cores, but only one US academic unit is listed. Eurofins, GenScript and GENEWIZ are absent.
 - Adds R63–R70, a provider table, channel risks and a proposed outreach plan (a team proposal). Scores are unchanged.
 
+### Next pins and final-package prep: V066
+
+[Open V066](V066/beachhead_map.html) | [Single-file version](V066/beachhead_map_single.html) | [Review](V066/FEEDBACK.md) | [Final package tracker](final_package/README.md)
+
+- The Next pins view now shows the pins ONT has already knocked down through partners: routine plasmid checks via mail-in providers, and outbreak surveillance. It also shows a numbered path: (1) core to methylation-enabled WGS, then (2) core to research construct teams.
+- New agent source files: [06 market scan digest](agent_sources/06_market_scans_digest.md) and [07 service providers](agent_sources/07_service_providers.md).
+- New [`final_package/`](final_package/README.md) folder:
+  - agent instructions v2
+  - a jobs-to-be-done interview guide
+  - the five-exchange test protocol
+  - the training-materials register
+  - an AI usage log
+

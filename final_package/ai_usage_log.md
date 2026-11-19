@@ -1,0 +1,54 @@
+# AI usage log (draft source for final package item 8)
+
+**Brief:** disclose every AI tool used beyond the agent itself, and the exact prompts that materially shaped the work. This file is a running log. The final statement should be written by Alex and Jayson from it.
+
+**Rules for this log:**
+- Record prompts **verbatim**. Add a one-line note on what the tool produced and what we kept or changed.
+- Fill each gap from the session history of the tool that was used. Don't reconstruct prompts from memory and present them as exact.
+
+## Tools used (known so far)
+
+| Tool | Used for | Evidence |
+|---|---|---|
+| GitHub Copilot | Early document conversion, synthesis and planning (per `ProjectPlan.md` §10) | ProjectPlan.md |
+| Claude Code (desktop app) | Research subagents for the source pack, beachhead map versions V001–V066, checkpoint drafting and formatting, daily market scans, service-provider research, final-package drafts | Git history: commits by jaysumabat, Nov 3–18 |
+| Claude scheduled task `ont-daily-market-scan` | Daily web scan, Nov 14 – Dec 8, writing to `research_scans/` | `research_scans/`, scan commits |
+| Others (Alex's tools?) | **To fill** | |
+
+## Log by session
+
+### Nov 1–16: earlier sessions (to fill)
+
+Fill these in from Claude Code session history and Copilot chat history:
+- **Nov 3–4:** precis draft, source pack (four research subagents), map mockup.
+- **Nov 4:** aligning the map with Moore's checklist.
+- **Nov 14:** checkpoint, V001–V063, scheduled scan setup.
+- **Nov 16:** checkpoint revision.
+
+Commits `fd71bf3`, `182ef35`, `bc43f3b`, `2362f02` and `8c87604` mark the outputs.
+
+### Nov 18: Claude Code session (Jayson)
+
+These are the user prompts, exactly as typed:
+
+1. "has there been any daily market checks and can you continue improving on this project. if needed go back through and get everything added to context again"
+   - **Produced:** a summary of the Nov 14–18 scans and V064, which applies the Nov 15–18 scans. Eight key pages were re-fetched and two scan claims corrected. Low-confidence items were skipped. Scores were left unchanged as a team decision.
+2. "has stuff been pushing to github after each scan"
+   - **Produced:** confirmation that scans did not commit or push.
+3. "have scans get pushed, and we will handle actual checkpoints get pushed manually"
+   - **Produced:** the scheduled task now commits and pushes `research_scans/` only. The Nov 17–18 scans were pushed.
+4. "push the newest version as well if you think the changes are good. if you havent done research on sequencing services that are using nanopore sequencing (like plasmid saurus) that should be involved in the market research or outreach of ONT as well."
+   - **Produced:** V064 pushed. A research subagent studied nanopore service providers, and ONT's provider directory was re-read by hand (44 listings, 4 in the US). This became V065.
+5. "great if there is anything to push go ahead and push it"
+   - **Produced:** nothing new to push.
+6. "since i have some free time can you go through and think of areas for improvement or that are incomplete and start filling in those areas. once you are at a satisfactory level, please go ahead and push the latest versions"
+   - **Produced:**
+     - Agent source files 06 and 07.
+     - This `final_package/` folder: instructions v2, interview guide, test protocol, register and this log.
+     - V066 (next-pin map).
+
+**What we kept or changed:** to fill by the team.
+
+## Prompts to the agent itself
+
+These go in the process trail (item 5), not here. See `test_protocol.md`.

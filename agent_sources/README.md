@@ -13,8 +13,10 @@ Final-package item 3 requires every file given to the agent, with one line on wh
 | [03_alternatives.md](03_alternatives.md) | ALT-1 to ALT-20 | The market and product alternatives each segment would compare ONT against (Illumina, PacBio, mail-in services, Sanger, EM-seq, Roche SBX). |
 | [04_segment_evidence.md](04_segment_evidence.md) | SEG-1 to SEG-25 | Customer voice and adoption barriers per segment, plus suggested jobs-to-be-done interview questions. |
 | [05_crossing_the_chasm_framework.md](05_crossing_the_chasm_framework.md) | CTC-1 to CTC-13 | Moore's framework as a decision method: his nine-point beachhead checklist (from two of his own slide decks), showstopper screening, whole product and next-pin logic, buyer roles mapped to life-science tools, critiques, and ready-made pushback rules for the instructions. |
+| [06_market_scans_digest.md](06_market_scans_digest.md) | R10–R62 (map); SCAN IDs in `research_scans/` | Added Nov 18. What changed after Nov 4: how cores respond to the Sanger decline, the price to beat, what a core plasmid service must match, competitor moves, ONT's stated priority and the funding climate. |
+| [07_service_providers.md](07_service_providers.md) | R63–R70 (map) | Added Nov 18. Who sells ONT-based services, ONT's 44-listing provider directory (only 4 in the US), and providers as ONT's won customer, its channel and a rival to cores. |
 
-Other planned training files, not yet created: the five-lens audit and problem statement (checkpoint), the `beachhead_map.html` template, and the anonymized interview transcript.
+The full upload list for the agent, with a one-line reason for each file, is in [`final_package/training_materials_register.md`](../final_package/training_materials_register.md). Still to create: the anonymized interview transcript.
 
 ## How the evidence is labelled
 
