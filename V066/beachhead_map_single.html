@@ -3563,7 +3563,7 @@ function navigate(page, push = true, focus = true) {
   $("page-next").textContent = index === PAGES.length - 1 ? "End of guide" : `Next: ${PAGE_NAMES[index + 1]}`;
   if (push) history.pushState(null, "", hashFor(page));
   if (fixed("sticky-nav")) $("main").style.scrollMarginTop=(document.querySelector(".page-nav").getBoundingClientRect().height+12)+"px";
-  if (focus) { $(`heading-${page}`).focus({ preventScroll: true }); $("main").scrollIntoView({ block: "start", behavior: "auto" }); }
+  if (focus) { $(`heading-${page}`).focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: "auto" }); }
   status(`${PAGE_NAMES[index]}, page ${index + 1} of ${PAGES.length}.`); updateContext();
 }
 function updateContext() {
