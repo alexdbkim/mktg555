@@ -6,6 +6,7 @@
 - Updates all seven page positions, Previous/Next navigation and deep links; the segment context ribbon stays hidden on Intro.
 - Page navigation returns to the document top so the masthead stays visible above the tabs, while keyboard focus still moves to the destination heading.
 - Shortens the introduction to a company summary and the marketing question.
+- Uses the checkpoint's specific challenge—selecting ONT's next research-use pragmatist segment and the whole product needed for switching—in a blended highlight panel directly below the Intro heading. This follows the assignment's targeting/segmentation and adoption-barrier focus rather than a general product-development question.
 - Uses a dark blue, two-column visual module with the official ONT film "How Oxford Nanopore sequencing works" (64 seconds), verified against ONT's technology page and YouTube metadata.
 - Saves the film thumbnail locally, with source and hash in `assets/attribution.json`. The video opens on YouTube rather than relying on an embed that can be blocked in local-file previews. No third-party requests occur on page load; watching requires internet access.
 - Stacks copy and media on mobile. The printed brief retains the video title and URL instead of the large thumbnail.

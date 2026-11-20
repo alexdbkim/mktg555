@@ -335,9 +335,10 @@ body.polished .candidate:hover{border-color:#68a8bf;box-shadow:0 6px 16px #01436
 .ont-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:32px;background:radial-gradient(ellipse at 0 0,#0a6681,transparent 70%),#01384f;color:#fff;border:1px solid #18586d;border-radius:var(--radius);padding:28px;margin-bottom:28px;overflow:hidden}
 .ont-intro .eyebrow{color:#8ed8eb;margin-bottom:14px}
 .ont-intro h1{font-size:clamp(24px,2.7vw,34px);font-weight:300;letter-spacing:-.035em;line-height:1.2;margin-bottom:16px}
-.ont-intro-lede{max-width:47ch;font-size:12px;margin:0;color:#d0e6ee}
+.ont-intro-lede{max-width:47ch;font-size:12px;margin:0 0 14px;color:#d0e6ee}
 .ont-intro-lede strong{color:#fff;font-weight:400}
-.ont-intro-question{font-size:12px;max-width:42ch;margin:16px 0 14px;padding-left:12px;border-left:2px solid #79d3e8}
+.ont-intro-question{font-size:14px;line-height:1.6;margin:0 0 18px;padding:14px 16px;background:#ffffff0d;border:1px solid #8ed8eb30;border-left:3px solid #79d3e8;border-radius:8px}
+.ont-intro-question span{display:block;margin-bottom:6px;color:#9de1ef;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .ont-intro-source{font-size:11px;color:#9ce2f1;text-decoration:none}
 .ont-intro-source:hover{text-decoration:underline}
 .ont-intro-source span{margin-left:6px}
@@ -385,6 +386,7 @@ body.polished .candidate:hover{border-color:#68a8bf;box-shadow:0 6px 16px #01436
 @media(max-width:1000px){.ont-intro{gap:22px;padding:22px}}
 @media(max-width:700px){.ont-intro{grid-template-columns:1fr;gap:20px;padding:20px;margin-bottom:22px}.ont-intro h1{font-size:28px}.ont-intro-lede,.ont-intro-question{max-width:none}}
 @media print{.ont-intro{display:block;background:#fff;color:#000;border-color:#ccc;break-inside:avoid}.ont-intro p,.ont-intro strong,.ont-intro li,.ont-intro .eyebrow,.ont-intro-media figcaption,.ont-intro-media figcaption span{color:#000}.ont-intro-media{margin-top:12px}.ont-video{aspect-ratio:auto;background:none;color:#000;border:0}.ont-video img,.ont-video::before,.ont-video-play,.ont-video-duration{display:none}.ont-video-label{position:static}.ont-video::after{content:attr(href);display:block;font-size:9pt;overflow-wrap:anywhere}}
+@media print{.ont-intro-question{background:none;border-color:#ccc}.ont-intro-question span{color:#000}}
 
 </style>
 </head>
@@ -416,8 +418,8 @@ body.polished .candidate:hover{border-color:#68a8bf;box-shadow:0 6px 16px #01436
         <div class="ont-intro-copy">
           <p class="eyebrow">Meet the company</p>
           <h1 id="heading-intro" tabindex="-1">Oxford Nanopore.<br>Biology, read in real time.</h1>
+          <p class="ont-intro-question"><span>Our marketing challenge</span>Which research-use pragmatist segment should ONT win next, and what whole product does it need before switching?</p>
           <p class="ont-intro-lede"><strong>Oxford Nanopore Technologies (ONT)</strong> makes devices that read DNA and RNA, from portable MinION to high-output lab systems.</p>
-          <p class="ont-intro-question">Our question: what turns a powerful device into a routine research service?</p>
           <a class="ont-intro-source" href="https://nanoporetech.com/platform/technology">Explore the technology <span aria-hidden="true">&rarr;</span></a>
         </div>
         <figure class="ont-intro-media">
