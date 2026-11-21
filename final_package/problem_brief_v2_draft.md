@@ -1,7 +1,7 @@
 # Challenge: Crossing the chasm for Oxford Nanopore (revised brief, DRAFT)
 
 > **Draft status (Nov 18, 2026, pre-interview).** This revises the Nov 16 checkpoint with the Nov 14–18 scans and the service-provider research. It is **not final**:
-> - **It assumes framing B:** *US cores enrolled as certified ONT providers for non-routine work*. If you and Alex choose framing A, *high-volume cores*, rewrite the Moore and positioning sections and the last paragraph of the problem statement.
+> - **Framing B chosen (Nov 20) and sharpened:** US cores in ONT's provider programme for *expert-led* long-read work. Plasmidsaurus now sells custom long-read projects ($500+) and human genomes ($1,750) by mail, so "work mail-in cannot do" in the last paragraph should become "expert-led work mail-in handles poorly (difficult samples, consultation, raw data, samples kept on campus)", and "certified" should become "in ONT's provider programme" (certification may be turning into a training menu). See `context_mds/score_changes_v069.md`. Sources R80–R97 are in `V069`.
 > - **Interview placeholders:** sentences marked **[interview]** need the interview's evidence, or should be cut.
 > - **Feedback:** fold in the instructor's checkpoint feedback before finalizing.
 >

@@ -23,6 +23,8 @@ files = [
     ("05_crossing_the_chasm_framework.md", root / "agent_sources/05_crossing_the_chasm_framework.md", "Moore's checklist as a decision method."),
     ("06_market_scans_digest.md", root / "agent_sources/06_market_scans_digest.md", "What changed Nov 14-18."),
     ("07_service_providers.md", root / "agent_sources/07_service_providers.md", "Nanopore service providers and ONT's directory."),
+    ("08_customer_evidence.md", root / "agent_sources/08_customer_evidence.md", "Published customer voice by segment and criterion (not our interview)."),
+    ("source_register.md", root / "agent_sources/source_register.md", "Per-source documentation: what each R# says and how well it was checked."),
 ]
 scans = sorted(p for p in (root / "research_scans").glob("2026-*.md"))[-2:]
 for p in scans:

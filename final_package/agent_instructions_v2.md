@@ -6,7 +6,7 @@
 - **Service providers:** the agent now treats nanopore service providers as three things at once: the customer ONT has won, its channel, and a rival to cores. *Why:* ONT's directory and FY2025 results show the routine-plasmid crossing ran through providers (file 07).
 - **A test of volume and non-routine work:** the agent asks whether a core is high-volume, or does non-routine work. *Why:* only cores running ONT at mail-in speed look like beachhead customers (file 06).
 - **The open-house questions:** the agent must answer the brief's three questions directly. *Why:* the agent's performance at the open house is graded.
-- **An explicit "ignore" list and two new source files** (06, 07) were added. The map reference now points to V068.
+- **An explicit "ignore" list and two new source files** (06, 07) were added. The map reference now points to V069.
 
 ---
 
@@ -87,7 +87,7 @@ Return:
 
 - [ ] **Shared project:** one Claude, ChatGPT or Gemini project both partners can use, on a current full-strength model.
 - [ ] **Web search on, image generation off** (where the tool has these settings).
-- [ ] **Files:** run `python3 -I tools/build_agent_upload.py V068`, then upload everything in `final_package/agent_upload/` (listed in its `MANIFEST.md` and in `training_materials_register.md`), and nothing else.
+- [ ] **Files:** run `python3 -I tools/build_agent_upload.py V069`, then upload everything in `final_package/agent_upload/` (listed in its `MANIFEST.md` and in `training_materials_register.md`), and nothing else.
 - [ ] **Instructions:** paste the text between the "Paste" lines above.
 - [ ] **Screenshot:** capture the builder screen showing the instructions and settings.
 - [ ] **Share link:** test it in a private window or with a non-member account.

@@ -6,12 +6,12 @@ One PDF plus one link on Canvas, in the brief's order. Submit the interactive ma
 
 | # | Item | Status | Where / next step | Owner |
 |---|---|---|---|---|
-| 1 | Revised problem brief | **Pre-interview draft written** ([problem_brief_v2_draft.md](problem_brief_v2_draft.md), word counts within limits); finalize after feedback, the interview and the framing decision | `ProjectCheckpoint.md`. Decide the segment framing first ("high-volume cores" or "US cores as certified ONT providers for non-routine work"; see `V068/FEEDBACK.md`) | Both |
+| 1 | Revised problem brief | **Pre-interview draft written** ([problem_brief_v2_draft.md](problem_brief_v2_draft.md), word counts within limits); finalize after feedback, the interview and the framing decision | `ProjectCheckpoint.md`. Framing B chosen Nov 20 and sharpened to expert-led work (see `context_mds/score_changes_v069.md`) | Both |
 | 2 | Agent: instructions, screenshot, link | **Instructions v2 drafted; upload bundle ready; agent not built** | [agent_instructions_v2.md](agent_instructions_v2.md) + [agent_upload/](agent_upload/MANIFEST.md). Build the shared project, upload the bundle, take the screenshot, test the link | Alex; Jayson verifies |
 | 3 | Training materials | **Register drafted**; transcript missing | [training_materials_register.md](training_materials_register.md); new source files `agent_sources/06`–`07` | Jayson |
 | 4 | Evidence note | Not started: needs the interview | Template in [interview_guide.md](interview_guide.md) ("After the call") | Jayson; both interpret |
 | 5 | Five exchanges | Not started: needs the agent | Exact prompts in [test_protocol.md](test_protocol.md) | Alex |
-| 6 | Final output (agent's saved strategy) | Not started | Saved after Exchange 5. The map (`V068/beachhead_map_single.html`) is the interactive output | Both |
+| 6 | Final output (agent's saved strategy) | Not started | Saved after Exchange 5. The map (`V069/beachhead_map_single.html`) is the interactive output | Both |
 | 7 | Two individual reflections, 250–300 words each | Not started | Personal; written by each partner | Each |
 | 8 | AI usage statement | **Log started** | [ai_usage_log.md](ai_usage_log.md): fill the earlier sessions | Both |
 
@@ -31,6 +31,6 @@ One PDF plus one link on Canvas, in the brief's order. Submit the interactive ma
 
 ## What exists already
 
-- **Interactive strategy map:** `V068/` (latest), with 85 sources and a "What we learned" page, a by-application crossing view, market signals, the service-provider section and a print brief.
+- **Interactive strategy map:** `V069/` (latest), with 102 sources (audited Nov 20), desk-evidence scores, a "What we learned" page with a Moore critique, a by-application crossing view, market signals, the service-provider section and a print brief.
 - **Daily scans** through Dec 8 in `research_scans/`. These commit and push automatically.
 - **Source pack:** `agent_sources/01`–`07`.

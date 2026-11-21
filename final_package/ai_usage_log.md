@@ -64,6 +64,15 @@ These are the user prompts, exactly as typed:
 11. "is there ways you can highlight our learning more in the website? the primary grading is based on our understanding of the concepts especially about crossing the chasm so i wanted to make sure that is getting across"
     - **Produced:** V068, the "What we learned" page. It needs the team's own wording.
 
+12. "can you put v68 in the browse with claude window so i can sinspect it"
+    - **Produced:** V068 opened in the browser pane.
+13. "what improvements do you think are needed on the content front so far"
+    - **Produced:** a ranked list of eight content gaps.
+14. "i agree with 1 so do what you think is best. update the scores based on what you think is appropriate, if you need customer evidence go look through reviews of platforms using ONT or for ONT themselves. do research. we are planning to conduct interview next week. 3. i agree with this change, make .md file notes for future AI models that need to look at this. 4. critique baesed on the type of language you have seen me use for my writing, i trust your judgement. 5. its fine 6. is for next week 7. what does this mean. 8. do more indepth research on the sources provided. if you need to change the instructions to provide documentation about each source when research is done update the .md files as appropriate. you are free to accept any task for now since it is just website and reserach fixes"
+    - **Produced:** V069. One research subagent gathered published customer evidence (file 08); two subagents audited 46 sources; the main session re-read the four pages that changed the call. Framing B was chosen, then sharpened to expert-led work after Plasmidsaurus's custom and genome pages were confirmed. Scores re-set with a "desk" tag, notes condensed (history kept), a "Where Moore's model strains" critique drafted in Jayson's journal voice, a source register and documentation standard written, and the daily-scan instructions updated to follow it.
+15. "what is the status of the background processes going on right now and is there anything needed on my end"
+    - **Produced:** a status update.
+
 **What we kept or changed:** to fill by the team.
 
 ## Prompts to the agent itself

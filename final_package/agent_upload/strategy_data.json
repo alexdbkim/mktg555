@@ -3,8 +3,8 @@
  "subtitle": "Which pragmatist segment should ONT win first in research sequencing, and what whole product does it need?",
  "recommendation": {
   "segmentId": "core",
-  "call": "ONT has already crossed where partners package the whole product: routine plasmid checks via mail-in services and outbreak surveillance in decentralized settings. The next pin is institutional cores that are rebuilding plasmid and long-read service menus, matching ONT's own stated research target (genome centres, biobanks, core labs). But only cores that can hold users against $15 mail-in services qualify: NC State's 2026 Sanger exit sent users to outside vendors, not to nanopore. ONT's real choice is whether to equip cores to compete with its own mail-in channel. Research biopharma is the strongest alternative; this stays a hypothesis until a core purchasing episode is validated.",
-  "short": "Next pin: institutional cores with enough plasmid and long-read volume to match mail-in speed. ONT has crossed only where partners package the whole product; the open choice is whether to equip cores to compete with its own mail-in channel."
+  "call": "ONT has already crossed where partners package the whole product: routine plasmid checks through mail-in providers, and outbreak surveillance in decentralized settings. The next pin is US research cores, but not on $15 plasmids, which mail-in already owns. ONT should bring the US cores that already run its platform into its service-provider programme for expert-led long-read work: difficult samples, ultra-long and structural-variant genomes, methylation-enabled studies and AAV checks, sold with consultation, raw data and samples kept on campus. Mail-in now sells standard long-read genomes too, so the core wins on expertise, not on the job type. Only one US academic unit is in ONT's provider directory today. Research biopharma ties with cores on our scores; we break the tie toward cores because their references are public, and because hospital cores already carry ONT to local biopharma. This stays a hypothesis until a core director confirms who approves a new service.",
+  "short": "Next pin: bring US research cores into ONT's provider programme for expert-led long-read and methylation work, not $15 plasmids. Mail-in sells the standard jobs; cores win on consultation, difficult samples and keeping data on campus."
  },
  "showstopperFloor": 1,
  "criteria": [
@@ -78,54 +78,106 @@
  "segments": [
   {
    "id": "core",
-   "name": "Institutional sequencing cores",
-   "job": "Offer researchers a reliable menu of sequencing services, including plasmid and long-read work, at predictable cost and turnaround.",
+   "name": "US research cores (expert-led ONT providers)",
+   "job": "Offer researchers expert-led long-read work that mail-in handles poorly: difficult or high-molecular-weight samples, ultra-long and structural-variant genomes, methylation-enabled studies and AAV checks, with consultation, raw data and internal billing. Match mail-in on routine plasmids only where volume allows.",
    "roles": {
     "user": "Core staff scientist",
     "technical": "Core director",
     "economic": "Core director with institutional finance"
    },
-   "alternative": "Illumina (and now Roche AXELIOS) for short reads; PacBio Revio or Vega for long reads; mail-in nanopore services or a neighboring core for plasmids",
+   "alternative": "Mail-in long-read services (Plasmidsaurus custom projects from $500, $1,750 human genomes); PacBio Revio or Vega for long reads and methylation; $15 mail-in or a neighboring core for routine plasmids",
    "scores": {
     "target": {
-     "s": 4,
-     "tag": "assumption",
-     "note": "Core leadership may influence purchasing; the actual budget holder and approval chain need a recent purchasing episode. Nov 14, 2026 market scan: the FY27 budget request again proposes NIH cuts and a 15% indirect-cost cap; Congress and courts have resisted, but capital-approval uncertainty persists. Nov 15-17 scans: NIH is on a stopgap at FY26 levels through Dec 11, 2026, and analysts say forward funding cut new awards in 2026. Core capital decisions are likely slow this quarter. ONT's Nov 17 investor talk names research WGS with methylation as its research priority without naming cores, so the core is best framed as the place that priority gets delivered."
+     "s": 3,
+     "tag": "desk",
+     "note": "Core directors are easy to find and openly fighting to keep campus users, but they don't hold the budget alone: capital and recharge rates go through institutional finance, under indirect-cost and hiring pressure and an NIH stopgap. Identifiable, not yet a single economic buyer, so down from 4.",
+     "refs": [
+      "R81",
+      "R82",
+      "R61"
+     ],
+     "was": 4
     },
     "reason": {
-     "s": 3,
-     "tag": "assumption",
-     "note": "One published core service is a useful example; recurring demand and Sanger displacement across other cores are unverified. Nov 14, 2026 market scan: Sanger exits continue (NC State ended Sanger in Feb 2026, saying other providers are cheaper, and referred users to Sanger vendors Eton and GENEWIZ; a UC Davis facility closed in 2023). Neither pointed users to an in-house nanopore plasmid service. Sanger decline is not yet evidence of ONT adoption. Nov 15-18 scans: cores answer the Sanger decline three ways. Some host a mail-in drop box instead of sequencing (Warwick; Iowa, which also runs ONT in-house). Some run their own ONT plasmid service at mail-in speed (MGH, next business day, Sanger kept; Dartmouth, 1-2 days). Lower-volume cores batch weekly (ANU, AUD $30). Volume may be the condition that qualifies a core. OHSU's Vollum Sanger core also closed (June 2025, snippet). Fred Hutch (Seattle) runs a $15 in-house ONT plasmid service with a Eurofins drop box in the same building, so its users choose between the two daily."
+     "s": 4,
+     "tag": "desk",
+     "note": "Cores say in public that routine work is leaving: Guelph and NC State dropped Sanger, Michigan State blames Plasmidsaurus, and core leaders on the ABRF forum ask how to hold users against vendors. Losing that recharge revenue is a broken process the director owns, so up from 3. The pull is to defend and reposition, not a request for ONT certification.",
+     "refs": [
+      "R80",
+      "R25",
+      "R69",
+      "R81",
+      "R12"
+     ],
+     "was": 3
     },
     "whole": {
-     "s": 3,
-     "tag": "assumption",
-     "note": "Instruments and workflows exist; LIMS and billing fit are uneven."
+     "s": 2,
+     "tag": "desk",
+     "note": "The expert-led services we'd ask cores to sell are where the whole product is thinnest. Cornell leaves super-accuracy basecalling and methylation calling to users, MD Anderson can't guarantee flow-cell output, an HKU core warns of month-long reagent waits, and users report flow-cell faults. Down from 3.",
+     "refs": [
+      "R49",
+      "R23",
+      "R86",
+      "R95",
+      "R96"
+     ],
+     "was": 3
     },
     "compete": {
      "s": 2,
-     "tag": "assumption",
-     "note": "Incumbent workflows, PacBio and outsourced results are credible alternatives; compare equivalent research questions and workflow versions. Nov 14, 2026 market scan: several cores run PromethION next to PacBio Revio (NYU, Missouri). PacBio cut Vega's run price to $995 and says over 90% of Q3 2026 Vega shipments went to new customers, while its cash fell from $279.5M to $199.4M in nine months. Nov 16-18 scans: cores adding long reads in 2026 sometimes choose PacBio Vega, not ONT (Emory lists Vega only; Miami University uses it self-service). Counter-example: Dartmouth's core is ONT-only. Roche AXELIOS lists at $750k and targets about 100 research placements in year one, with first buyers being large genome centres. ONT's European injunction removes MGI's low-price nanopore rival in 8 territories for now. The note now argues for a lower score; the team decides."
+     "tag": "desk",
+     "note": "Mail-in now sells most of what we called non-routine: Plasmidsaurus offers custom long-read projects with methylation calls from $500 and human genomes at $1,750 a flow cell. Some cores adding long reads choose PacBio Vega. The core's edge narrows to consultation, difficult samples, raw data and keeping samples on campus. Held at 2, one point above the gate.",
+     "refs": [
+      "R84",
+      "R85",
+      "R17",
+      "R51",
+      "R91",
+      "R92"
+     ]
     },
     "partners": {
      "s": 3,
      "tag": "assumption",
-     "note": "Automation and LIMS partners exist but need orchestrating. Example: Volta Labs automates PromethION library prep under ONT's Compatible Products Programme (May 2026), marketed to clinical labs, not cores. Nov 18 research: ONT's service-provider directory lists 44 providers, about half of them academic cores, so ONT already treats cores as providers. But only one US academic unit is listed, although US cores such as MGH, Dartmouth and Iowa run ONT services."
+     "note": "ONT partners with cores directly (Boston Children's launched its PromethION service in collaboration with ONT), but no partner yet fills the compute and analysis gap. ONT's certification may be turning into a training menu (snippet only), so we now say 'provider programme', not 'certification'. Unchanged until confirmed.",
+     "refs": [
+      "R63",
+      "R88",
+      "R97"
+     ]
     },
     "channel": {
      "s": 4,
-     "tag": "assumption",
-     "note": "Concentrated buyers reachable by direct sales and user groups."
+     "tag": "desk",
+     "note": "Cores already have ONT instruments, ordering systems and internal, academic and industry price tiers, and hospital cores already sell to biopharma. The plumbing exists; the gap is visibility against vendors' marketing. Unchanged.",
+     "refs": [
+      "R49",
+      "R88",
+      "R89"
+     ]
     },
     "price": {
-     "s": 3,
-     "tag": "assumption",
-     "note": "Compare equivalent usable outputs and total workflow cost. Current local costs and volumes are unknown. Nov 14, 2026 market scan: mail-in whole-plasmid lists at $15 with same-day results (Eurofins, vendor claim) vs. $19.50 academic and $25 commercial at Guelph's core. Nov 16-17 scans: ANU charges AUD $30 per plasmid, weekly. Novogene's ONT-powered UK mail-in service lists £12, one day. Sanger stays cheap per read ($5 at UTHSC). Cornell's PromethION recharges run $2,900 / $3,625 / $4,750 (internal / academic / industry) per sample. Nov 18 check: high-volume cores now price at or below mail-in. MGH charges $14.39 per sample to external academics and Fred Hutch $15 internal ($26.35 external). Price parity is achievable at volume, so the price gap mainly hurts low-volume cores (ANU AUD $30, Guelph $19.50)."
+     "s": 2,
+     "tag": "desk",
+     "note": "Busy cores match mail-in on plasmids (MGH $14.39, Fred Hutch $15), but a core PromethION run costs $2,900-4,750 (Cornell) against $1,750 for a mail-in flow cell. Cores can write off capital, which helps. Price is an obstacle for genomes and less so for consultative work, so down from 3.",
+     "refs": [
+      "R72",
+      "R71",
+      "R49",
+      "R85",
+      "R83"
+     ],
+     "was": 3
     },
     "next": {
      "s": 5,
-     "tag": "assumption",
-     "note": "Each core exposes many labs; a working core playbook transfers to other cores."
+     "tag": "desk",
+     "note": "Hospital cores already use ONT to reach the next pin: Boston Children's built its PromethION service for local biopharma, and MGH sells AAV genome QC. Each core also exposes many labs to methylation work. Unchanged at 5.",
+     "refs": [
+      "R88",
+      "R89"
+     ]
     }
    },
    "gaps": [
@@ -142,25 +194,33 @@
      "status": "missing"
     },
     {
-     "item": "Mail-in parity: AB1, GenBank and contamination estimate outputs, sizes above 25 kb, next-day results",
+     "item": "Mail-in parity on routine plasmids (AB1, GenBank, contamination estimate, >25 kb, next day): needed only where volume allows",
      "status": "missing"
     },
     {
-     "item": "ONT-authored core plasmid workflow, recharge template and app notes (none in ONT's Nov 2026 uploads)",
+     "item": "ONT-authored core playbook for expert-led services: ultra-long, methylation and AAV SOPs, recharge template, app notes",
      "status": "missing"
     },
     {
-     "item": "US cores enrolled in ONT's service-provider programme (1 US academic unit among 44 listings)",
+     "item": "US cores in ONT's service-provider programme (1 US academic unit among 44 listings; certification may be becoming a training menu)",
+     "status": "missing"
+    },
+    {
+     "item": "Super-accuracy and methylation calling delivered with the service, not left to users (compute partner or ONT support)",
+     "status": "missing"
+    },
+    {
+     "item": "Model-version guidance and output expectations a core can show its users",
      "status": "missing"
     }
    ],
    "position": {
-    "target": "sequencing core directors",
-    "need": "have recurring demand for complete plasmid and selected long-read results",
-    "category": "an in-house, ONT-based plasmid and long-read service",
-    "benefit": "keeps routine plasmid and long-read work, and its recharge revenue, inside the institution",
-    "alternative": "sending users to $15 mail-in services or a neighboring core",
-    "difference": "offers what mail-in cannot: local consultation, bundling with other core services and internal billing. It cannot win on price alone"
+    "target": "US research core directors",
+    "need": "are losing routine volume to mail-in services and need services that keep users and recharge revenue on campus",
+    "category": "an expert-led ONT long-read service inside ONT's provider programme",
+    "benefit": "handles the jobs that need consultation, difficult sample prep, raw data or samples kept on campus, on one platform the core already runs",
+    "alternative": "letting users mail standard jobs out, or buying a PacBio benchtop",
+    "difference": "one instrument covers ultra-long genomes, methylation, AAV and plasmids, with ONT's programme and peer-core references behind it. It does not try to beat mail-in on price for standard jobs"
    },
    "unlocks": [
     {
@@ -169,8 +229,8 @@
     }
    ],
    "evidenceRefs": [
-    "R3",
     "R2",
+    "R3",
     "R6",
     "R7",
     "R10",
@@ -179,24 +239,33 @@
     "R14",
     "R16",
     "R17",
+    "R20",
     "R30",
     "R37",
-    "R47",
-    "R50",
     "R45",
     "R46",
+    "R47",
+    "R49",
+    "R50",
     "R51",
     "R54",
     "R55",
     "R56",
+    "R59",
     "R63",
     "R69",
     "R71",
-    "R72"
+    "R72",
+    "R80",
+    "R81",
+    "R84",
+    "R85",
+    "R88",
+    "R89"
    ],
    "levitt": [
     {
-     "text": "Flow cells, kits and a GridION or PromethION that turn plasmid and long-read samples into reads.",
+     "text": "Flow cells, kits and an ONT sequencer sized to the core's volume that turn plasmid and long-read samples into reads.",
      "refs": [
       "R4"
      ]
@@ -238,42 +307,66 @@
     "target": {
      "s": 3,
      "tag": "assumption",
-     "note": "The research team's purchasing authority is unresolved; regulated QA approval is not assumed."
+     "note": "Who in a research team approves a sequencing method is still unknown; no published buyer voice was found. Regulated QA approval is out of scope.",
+     "refs": []
     },
     "reason": {
      "s": 4,
-     "tag": "assumption",
-     "note": "A wrong construct can waste weeks of downstream work."
+     "tag": "desk",
+     "note": "A wrong construct wastes weeks downstream, and full-length AAV and IVT-template checks are real jobs long reads do well; hospital cores already sell AAV QC. Unchanged.",
+     "refs": [
+      "R90",
+      "R89"
+     ]
     },
     "whole": {
      "s": 2,
-     "tag": "assumption",
-     "note": "Research analysis workflows exist, but local reporting, compute, turnaround and integration fit need validation."
+     "tag": "desk",
+     "note": "Research workflows exist, but authors (older chemistry) advise against nanopore for mutation calls on lead candidates, and EPI2ME can't report contaminants. No sign of validated-SOP adoption. Unchanged.",
+     "refs": [
+      "R90",
+      "R6"
+     ]
     },
     "compete": {
-     "s": 3,
-     "tag": "assumption",
-     "note": "PacBio's accuracy proposition and outsourced results require a job-specific comparison; no blanket accuracy leader is established here. Nov 14, 2026 market scan: GENEWIZ, which sells both platforms, again reports GridION and Revio comparable for AAV QC (2026 poster, snippet only). PacBio added compliance controls to Vega."
+     "s": 2,
+     "tag": "desk",
+     "note": "Two strong alternatives: mail-in providers already sell construct and AAV checks (and Plasmidsaurus's CEO is courting biotechs), and cores still treat PacBio as the accuracy reference. GENEWIZ's poster finds GridION and Revio comparable for AAV QC. Down from 3.",
+     "refs": [
+      "R22",
+      "R92",
+      "R64",
+      "R66",
+      "R68"
+     ],
+     "was": 3
     },
     "partners": {
      "s": 3,
      "tag": "assumption",
-     "note": "Some biopharma partners exist; they rarely allow public references."
+     "note": "Some biopharma partners exist, but they rarely allow public references, and we found no CDMO switching plasmid QC to nanopore. Unchanged; untested.",
+     "refs": []
     },
     "channel": {
      "s": 3,
-     "tag": "assumption",
-     "note": "Direct sales; long evaluation cycles."
+     "tag": "desk",
+     "note": "Direct sales with long evaluations, plus a second route through hospital cores that already sell to local biopharma. Unchanged, but the route runs through cores.",
+     "refs": [
+      "R88",
+      "R89"
+     ]
     },
     "price": {
      "s": 4,
      "tag": "assumption",
-     "note": "Avoided downstream rework may be valuable; willingness to pay and actual costs are not measured."
+     "note": "Avoided rework may be worth a lot; willingness to pay and actual costs aren't measured, and we found no published evidence. Untested.",
+     "refs": []
     },
     "next": {
      "s": 4,
      "tag": "assumption",
-     "note": "Another research construct application might be adjacent; regulated lot release is outside scope."
+     "note": "Another research construct application might be adjacent; regulated lot release is outside scope. Untested.",
+     "refs": []
     }
    },
    "gaps": [
@@ -305,11 +398,14 @@
     }
    ],
    "evidenceRefs": [
-    "R6",
     "R2",
+    "R6",
     "R7",
     "R17",
-    "R22"
+    "R22",
+    "R88",
+    "R89",
+    "R90"
    ],
    "levitt": [
     {
@@ -326,7 +422,7 @@
      ]
     },
     {
-     "text": "Structural detail Sanger misses (truncations, mixtures, ITR integrity for AAV) and same-day answers on the team's own bench.",
+     "text": "Structural detail Sanger misses (truncations, mixtures, ITR integrity for AAV) and, if run in-house, faster answers on the team's own bench (hypothesis).",
      "refs": [
       "R22"
      ]
@@ -352,43 +448,64 @@
    "scores": {
     "target": {
      "s": 3,
-     "tag": "assumption",
-     "note": "Many independent PIs; no single buyer. Nov 17-18 scans: methylation-enabled WGS is ONT's named research priority, and its Nov 2026 uploads include a multiplex methylation WGS protocol and an application note. Vendor support is growing, which partly offsets PacBio's 5hmC parity."
+     "tag": "desk",
+     "note": "Many independent PIs and no single buyer, though ONT now names methylation-enabled WGS its research priority and is publishing protocols for it. Unchanged.",
+     "refs": [
+      "R56",
+      "R57"
+     ]
     },
     "reason": {
      "s": 3,
      "tag": "assumption",
-     "note": "Native calling is valued, but EM-seq is good enough for many."
+     "note": "Native calling is valued, but EM-seq is good enough for many questions. We found no methylation-lab voice. Unchanged.",
+     "refs": [
+      "R11"
+     ]
     },
     "whole": {
      "s": 2,
-     "tag": "assumption",
-     "note": "Calling exists; analysis standards are still settling. Nov 14, 2026 market scan: an independent 2026 benchmark (Nature Communications, read via news summary) found newer default Dorado models miss more CpG calls than older ones, so labs need model-version guidance."
+     "tag": "desk",
+     "note": "Calling exists but analysis standards are settling: newer default models miss more CpG calls, and cores list methylation as a capability without selling it as a priced service. Unchanged.",
+     "refs": [
+      "R11",
+      "R49",
+      "R23"
+     ]
     },
     "compete": {
      "s": 2,
-     "tag": "assumption",
-     "note": "PacBio and conversion-based short-read methods are credible alternatives; compare the specific research question. Nov 16 scan: PacBio Vega added a 5hmC caller (Aug 2026), so native 5hmC is no longer ONT-only on benchtop long-read systems."
+     "tag": "desk",
+     "note": "PacBio Vega now calls 5hmC too, conversion methods are cheap, and Plasmidsaurus sells methylation calls by mail. Unchanged at 2, with more pressure than before.",
+     "refs": [
+      "R7",
+      "R58",
+      "R84"
+     ]
     },
     "partners": {
      "s": 2,
      "tag": "assumption",
-     "note": "Few named analysis partners for this job."
+     "note": "Few named analysis partners for this job.",
+     "refs": []
     },
     "channel": {
      "s": 2,
      "tag": "assumption",
-     "note": "Fragmented buyers; often reached through cores."
+     "note": "Fragmented buyers, usually reached through cores.",
+     "refs": []
     },
     "price": {
      "s": 3,
      "tag": "assumption",
-     "note": "Grant budgets are under pressure."
+     "note": "Grant budgets are under pressure.",
+     "refs": []
     },
     "next": {
      "s": 3,
      "tag": "assumption",
-     "note": "Could lead to translational epigenetics."
+     "note": "Could lead to translational epigenetics.",
+     "refs": []
     }
    },
    "gaps": [
@@ -449,7 +566,8 @@
      "text": "Phased and long-range methylation, and 5mC versus 5hmC, from a single run without conversion.",
      "refs": [
       "R5",
-      "R9"
+      "R9",
+      "R38"
      ]
     },
     {
@@ -474,42 +592,64 @@
     "target": {
      "s": 2,
      "tag": "assumption",
-     "note": "Numerous but small, scattered budgets."
+     "note": "Many labs, small and scattered budgets.",
+     "refs": []
     },
     "reason": {
      "s": 1,
-     "tag": "assumption",
-     "note": "Mail-in services already solve the job well."
+     "tag": "desk",
+     "note": "Users describe $15 mail-in as cheap, fast and habit-forming, so owning a device fixes nothing that's broken. Unchanged at 1 (fails the gate).",
+     "refs": [
+      "R93",
+      "R2"
+     ]
     },
     "whole": {
      "s": 2,
-     "tag": "assumption",
-     "note": "The lab would have to own prep, analysis, and upkeep."
+     "tag": "desk",
+     "note": "The lab would own prep, analysis and upkeep; users report flow-cell faults, and ONT ends P2 Solo sales in 2026. Unchanged.",
+     "refs": [
+      "R95",
+      "R96"
+     ]
     },
     "compete": {
      "s": 1,
-     "tag": "assumption",
-     "note": "Outsourced usable results may remove the need to own a device; current price and turnaround require checking."
+     "tag": "desk",
+     "note": "Mail-in already does the job well. The one complaint we found (raw data withheld) was solved by switching providers, not by buying a device. Unchanged at 1.",
+     "refs": [
+      "R2",
+      "R93",
+      "R94"
+     ]
     },
     "partners": {
      "s": 3,
      "tag": "assumption",
-     "note": "ONT-powered services can be channels for ONT and alternatives to in-house instrument ownership. Nov 14, 2026 market scan: the channel keeps widening, with a Plasmidsaurus–Addgene partnership (Mar 2026) and an EU RNA-seq hub."
+     "note": "ONT-powered services are channels for ONT and the alternative to owning an instrument.",
+     "refs": [
+      "R19"
+     ]
     },
     "channel": {
      "s": 3,
      "tag": "assumption",
-     "note": "Easy to reach, low order value."
+     "note": "Easy to reach, low order value.",
+     "refs": []
     },
     "price": {
      "s": 1,
-     "tag": "assumption",
-     "note": "Owning loses to per-sample outsourcing at low volume. An ONT MinION flow cell lists at $840 and a MinION Mk1D at $3,150, so ownership only pays off at steady volume."
+     "tag": "desk",
+     "note": "Owning loses to per-sample outsourcing at low volume; a MinION starter kit and flow cells only pay off at steady volume. Unchanged.",
+     "refs": [
+      "R27"
+     ]
     },
     "next": {
      "s": 2,
      "tag": "assumption",
-     "note": "Wins here mostly grow the service providers."
+     "note": "Wins here mostly grow the service providers.",
+     "refs": []
     }
    },
    "gaps": [
@@ -576,12 +716,12 @@
    ]
   }
  ],
- "firstMove": "First validate a recent purchase or outsourcing episode with a relevant core decision-maker. Establish who approved it, recurring demand, usable-result cost, integration barriers and the alternatives considered. A wider set of three to five conversations is proposed, not yet conducted. A second conversation with a nanopore service provider (or a core listed in ONT's directory) would test the channel side of the call.",
+ "firstMove": "Interview the director of a US core that already runs ONT (Fred Hutch, MGH, Dartmouth or Iowa). Establish who approved its last new service, which expert-led long-read or methylation jobs recur, what users now send to mail-in (including Plasmidsaurus custom projects), who does the basecalling compute, and whether ONT's provider programme would matter to them. Three to five conversations are proposed, not yet conducted. A second conversation with a nanopore service provider would test the channel side of the call.",
  "killCriteria": [
-  "Core directors say users prefer mail-in services, so an in-house service cannot recover its cost.",
+  "Core directors can't name recurring expert-led jobs (difficult samples, ultra-long, methylation, AAV) that their users would keep on campus.",
   "Funding pressure means cores are cutting, not adding, services this year.",
-  "The interview shows end-user labs, not core directors, actually decide which platform gets used.",
-  "Cores retiring Sanger send plasmid users to other cores or mail-in vendors (including on-site drop boxes) rather than launching an in-house nanopore service. NC State's 2026 exit (users sent to Sanger vendors) and drop boxes at Warwick and Iowa point this way; MGH and Dartmouth point the other way."
+  "End-user labs, not core directors, actually decide which platform and service get used.",
+  "Users are happy mailing out even the difficult jobs, or cores adding long reads keep choosing PacBio. Plasmidsaurus already sells custom long-read projects from $500; Emory and Miami chose Vega."
  ],
  "ignored": [
   "Clinical diagnosis and regulated GMP lot release: outside this research-use decision.",
@@ -699,7 +839,7 @@
     "methyl"
    ],
    "date": "cited in checkpoint 2026-11-14",
-   "verification": "Checkpoint reference; external claim not reverified in this design revision",
+   "verification": "Read in full 2026-11-20; ONT news item dated Aug 19, 2026; general priorities only, no segment detail",
    "supports": "Research context and questions only; not validation of a numerical score or buyer role."
   },
   {
@@ -743,7 +883,7 @@
     "small"
    ],
    "date": "cited in checkpoint 2026-11-14",
-   "verification": "Checkpoint reference; external claim not reverified in this design revision",
+   "verification": "Read in full 2026-11-20; Mk1D $3,150 confirmed; flow-cell price and GridION/PromethION not on this page",
    "supports": "Research context and questions only; not validation of a numerical score or buyer role."
   },
   {
@@ -757,7 +897,7 @@
     "core"
    ],
    "date": "cited in checkpoint 2026-11-14",
-   "verification": "Checkpoint reference; external claim not reverified in this design revision",
+   "verification": "Read in full 2026-11-20; 5mC/5hmC/6mA/4mC calls within a standard basecalling run; phasing not covered",
    "supports": "Research context and questions only; not validation of a numerical score or buyer role."
   },
   {
@@ -771,7 +911,7 @@
     "biopharma"
    ],
    "date": "cited in checkpoint 2026-11-14",
-   "verification": "Checkpoint reference; external claim not reverified in this design revision",
+   "verification": "Read in full 2026-11-20; HTML report + GenBank; FAQ says no contaminant reporting; no LIMS/branding",
    "supports": "Research context and questions only; not validation of a numerical score or buyer role."
   },
   {
@@ -786,7 +926,7 @@
     "methyl"
    ],
    "date": "cited in checkpoint 2026-11-14",
-   "verification": "Checkpoint reference; external claim not reverified in this design revision",
+   "verification": "Read in full 2026-11-20; $189k / $995 per run from Oct 1 2026; 5mC+5hmC every run; Part 11 features",
    "supports": "Research context and questions only; not validation of a numerical score or buyer role."
   },
   {
@@ -799,8 +939,8 @@
     "core",
     "methyl"
    ],
-   "date": "cited in checkpoint 2026-11-14",
-   "verification": "Checkpoint reference; external claim not reverified in this design revision",
+   "date": "2025-10-21",
+   "verification": "Read in full 2026-11-20; Illumina feature Oct 21 2025; conversion-based 5-base on NovaSeq X, no phasing claim",
    "supports": "Research context and questions only; not validation of a numerical score or buyer role."
   },
   {
@@ -809,8 +949,8 @@
    "url": "https://sandiegomics.com/the-state-of-the-dna-sequencing-market-incredibly-boring-excitement/",
    "date": "Jun. 1, 2026; cited in checkpoint Nov. 14, 2026",
    "type": "Independent market commentary",
-   "verification": "Checkpoint reference; not independently reverified in this design revision",
-   "limitation": "An independent revenue estimate does not establish leadership in every application's buyer category.",
+   "verification": "Read in full 2026-11-20; share estimates (Illumina ~77%, long-read 8.9% in 2025), no ONT/PacBio split",
+   "limitation": "Market-share estimates from one independent commentator, not revenue data.",
    "supports": "Broad incumbent context, not the target buyer's mental ladder or a numerical segment score.",
    "segments": [
     "core",
@@ -865,7 +1005,7 @@
    "url": "https://dnaseq.ucdavis.edu/news/ucdna-sequencing-facility-closure",
    "date": "2023-06-30",
    "type": "Institutional notice",
-   "verification": "Snippet-only (page returned 403); corrected 2026-11-14 from an earlier misattribution to the DNA Technologies Core",
+   "verification": "Wayback copy (2025-07-20) read in full 2026-11-20; live page 403. Posted 2023-05-04; closed 2023-06-30; no referral named",
    "limitation": "A 2023 closure; older than the other signals and the destination of users is not confirmed.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
@@ -878,8 +1018,8 @@
    "url": "https://lists.ucr.edu/pipermail/iigb_all/attachments/20260715/3a22e962/attachment-0001.pdf",
    "date": "2026-07-15",
    "type": "Institutional notice",
-   "verification": "Snippet-only in the Nov 14 scan; page not fully read",
-   "limitation": "Adding capacity is not evidence of plasmid-service volume or economics.",
+   "verification": "PDF now 404, no archive; search snippet (2026-11-20) matches PromethION 24 + P2; UCR site lists PacBio RS II, not Revio",
+   "limitation": "Original PDF now 404; claim rests on a search snippet.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
     "core"
@@ -891,7 +1031,7 @@
    "url": "https://med.nyu.edu/research/scientific-cores-shared-resources/genome-technology-center",
    "date": "undated; checked 2026-11-14",
    "type": "Institutional service page",
-   "verification": "Snippet-only in the Nov 14 scan; page not fully read",
+   "verification": "Read in full 2026-11-20: in-house PromethION P24 and PacBio Revio beside 3x NovaSeq X Plus; no plasmid service",
    "limitation": "Lists platforms, not usage share between them.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
@@ -904,7 +1044,7 @@
    "url": "https://mugenomicscore.missouri.edu/long_read_sequencing.html",
    "date": "undated; checked 2026-11-14",
    "type": "Institutional service page",
-   "verification": "Snippet-only in the Nov 14 scan; page not fully read",
+   "verification": "Read in full 2026-11-20: MU core outsources Revio and PromethION 24 runs to WashU GTAC; no prices or plasmid service",
    "limitation": "Lists platforms, not usage share between them.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
@@ -943,10 +1083,10 @@
   {
    "id": "R19",
    "label": "Addgene and Plasmidsaurus strategic partnership",
-   "url": "https://www.globenewswire.com/news-release/2026/03/24/3261153/0/en/Addgene-and-Plasmidsaurus-Announce-Strategic-Partnership-to-Scale-Sequencing-for-Leading-Plasmid-Repository.html",
+   "url": "https://www.addgene.org/news/plasmidsaurus-partnership",
    "date": "2026-03-24",
    "type": "Vendor announcement",
-   "verification": "Snippet-only in the Nov 14 scan; page not fully read",
+   "verification": "Read in full 2026-11-20 (Addgene copy); 4-yr deal, 95% of whole-plasmid sequencing; platform not named",
    "limitation": "Partnership announcement, not volume data.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
@@ -960,7 +1100,7 @@
    "url": "https://www.everycrsreport.com/reports/IN12516.html",
    "date": "2026-04-17",
    "type": "Policy report",
-   "verification": "Snippet-only in the Nov 14 scan; page not fully read",
+   "verification": "Read in full 2026-11-20; CRS update Apr 17 2026; FY27 15% cap proposal, injunction upheld Jan 2026",
    "limitation": "Funding policy context, not a measure of core purchasing.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
@@ -972,10 +1112,10 @@
   {
    "id": "R21",
    "label": "Roche AXELIOS 1 rollout in Asia Pacific",
-   "url": "https://macaubusiness.com/roche-opens-up-new-possibilities-for-genomic-research-in-asia-pacific-with-next-generation-sequencing-technology/",
-   "date": "~2026-11",
+   "url": "https://www.biospectrumasia.com/news/47/28656/roche-opens-up-new-possibilities-for-genomic-research-in-apac-with-next-generation-sequencing-technology.html",
+   "date": "2026-11-09",
    "type": "Competitor vendor announcement",
-   "verification": "Snippet-only in the Nov 14 scan; page not fully read",
+   "verification": "Read 2026-11-20 via BioSpectrum copy (Nov 9 2026) + Roche Jun 29 release; Macau Business URL 403",
    "limitation": "Regional launch news; no US core placements shown.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
@@ -988,7 +1128,7 @@
    "url": "https://web.genewiz.com/hubfs/05-2026%20ASGCT%20Posters/GENEWIZ%20Poster%20ASGCT%202026%20AAV%20NGS.pdf",
    "date": "~2026-05",
    "type": "Service-provider poster",
-   "verification": "Snippet-only in the Nov 14 scan; page not fully read; PDF text not extracted",
+   "verification": "PDF read in full 2026-11-20; GridION vs Revio comparable for AAV QC; flip/flop differs; vendor sells both",
    "limitation": "Provider sells both platforms; conclusions unverified.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
@@ -1001,7 +1141,7 @@
    "url": "https://www.mdanderson.org/research/research-resources/core-facilities/advanced-technology-genomics-core/services-and-fees/nanopore-sequencing.html",
    "date": "current page; researched 2026-11-04",
    "type": "Institutional service page",
-   "verification": "Snippet-only in the Nov 4 source pack (SEG-18)",
+   "verification": "Read in full 2026-11-20: PromethION 24, free consultation, sold per flow cell, no prices; launch year not stated",
    "limitation": "Service listing, not usage volume.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
@@ -1014,7 +1154,7 @@
    "url": "https://iddrc.org/?p=11654",
    "date": "2025",
    "type": "Institutional news",
-   "verification": "Snippet-only in the Nov 4 source pack (SEG-19)",
+   "verification": "Read in full 2026-11-20: BCH Molecular Genetics Core PromethION 24 via ONT collaboration; undated (image path May 2025)",
    "limitation": "Launch announcement, not usage volume.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
@@ -1025,10 +1165,10 @@
    "id": "R25",
    "label": "Michigan State RTSF Sanger sample requirements",
    "url": "https://rtsf.natsci.msu.edu/genomics/sample-requirements/sanger-sequencing-sample-requirements.aspx",
-   "date": "undated; researched 2026-11-04",
+   "date": "2026-01-09 (announcement)",
    "type": "Institutional service page",
-   "verification": "Snippet-only in the Nov 4 source pack (SEG-7)",
-   "limitation": "Snippet says Sanger is ending and cites Plasmidsaurus; page not fully read.",
+   "verification": "Wayback copy (2026-02-13) read in full 2026-11-20: Sanger ending (announced 2026-01-09); demand lost to Plasmidsaurus et al.",
+   "limitation": "Weekly Sanger volume fell from 1,200-1,500 to 300-600; no in-house replacement named.",
    "supports": "Scan evidence for a score note or market-signal row; not proof of a numerical score.",
    "segments": [
     "core",
@@ -1156,9 +1296,9 @@
    "id": "R34",
    "label": "Clear Labs Clear Dx (ONT sequencer inside an automated system)",
    "url": "https://www.clearlabs.com/wp-content/uploads/2022/08/APHL-2021-Clear-Labs-Poster.pdf",
-   "date": "2021-2023",
+   "date": "2021 (APHL poster)",
    "type": "Partner vendor claim",
-   "verification": "Snippet-only 2026-11-14; page not fully read",
+   "verification": "Poster read in full 2026-11-20: GridION in Hamilton STAR, ARTIC v3, ~20 h, 32/run, >8,000 PHL samples early 2021",
    "limitation": "Vendor poster; shows a partner-supplied whole product.",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
@@ -1171,7 +1311,7 @@
    "url": "https://www.who.int/publications/i/item/9789240076372",
    "date": "2023-07",
    "type": "Guideline (WHO)",
-   "verification": "Snippet-only 2026-11-14; page not fully read",
+   "verification": "Landing page read 2026-11-20: July 2023 rapid communication announcing tNGS guidance; names no products",
    "limitation": "Endorsement, not deployment numbers; clinical use is outside this project's scope.",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
@@ -1184,8 +1324,8 @@
    "url": "https://www.illumina.com/content/dam/illumina/gcs/assembled-assets/marketing-literature/deeplex-myc-tb-user-manual/user-guide-genoscreen-deeplex-myc-tb.pdf",
    "date": "2023-03",
    "type": "Competitor vendor document",
-   "verification": "Snippet-only 2026-11-14; page not fully read",
-   "limitation": "Competing WHO-listed product.",
+   "verification": "Manual V5 (Mar 2023) read in full 2026-11-20: Illumina-based 24-plex tNGS, 13 drugs, RUO; WHO listing not stated",
+   "limitation": "Competing Illumina-based targeted-sequencing kit (research-use-only manual); WHO listing not stated in this guide.",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
     "biopharma"
@@ -1197,8 +1337,8 @@
    "url": "https://www.unsw.edu.au/science/ramaciotti/services/whole-plasmid-sequencing",
    "date": "2025-2026",
    "type": "Institutional service pages",
-   "verification": "Snippet-only 2026-11-14; page not fully read",
-   "limitation": "Examples of cores launching services, not a count of cores.",
+   "verification": "UNSW read in full 2026-11-20 (ONT, $30, 3-8 days, 2-25 kb); Monash launch 2026-01-13 per search snippet",
+   "limitation": "Examples of cores launching services, not a count of cores. Monash launch (2026-01-13) seen only as a search snippet: https://www.monash.edu/researchinfrastructure/micromon/news-items/full-length-plasmid-sequencing-now-available",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
     "core",
@@ -1209,9 +1349,9 @@
    "id": "R38",
    "label": "ONT and UK Biobank epigenetic dataset (50,000 samples)",
    "url": "https://nanoporetech.com/news/oxford-nanopore-and-uk-biobank-to-create-world-s-first-epigenetic-dataset-targeting-the-causes-of-cancer-dementia-complex-disease",
-   "date": "2024-11-26",
+   "date": "2024-11-27",
    "type": "Vendor announcement",
-   "verification": "Snippet-only 2026-11-14; page not fully read; H1 2026 progress confirmed in R29",
+   "verification": "Read in full 2026-11-20; ONT release Nov 27 2024; 50k samples, phased methylation without conversion",
    "limitation": "A flagship project, not market-wide adoption.",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
@@ -1221,12 +1361,12 @@
   },
   {
    "id": "R39",
-   "label": "Scalable nanopore sequencing of human genomes (NIH CARD preprint)",
-   "url": "https://www.biorxiv.org/content/10.1101/2023.01.12.523790v2.full.pdf",
+   "label": "Scalable nanopore sequencing of human genomes (NIH CARD, Nature Methods 2023)",
+   "url": "https://doi.org/10.1038/s41592-023-01993-x",
    "date": "2023",
-   "type": "Scientific preprint",
-   "verification": "Snippet-only 2026-11-14; page not fully read",
-   "limitation": "One programme; preprint.",
+   "type": "Peer-reviewed paper",
+   "verification": "Abstract read 2026-11-20 (Europe PMC); published Nature Methods 2023, doi 10.1038/s41592-023-01993-x",
+   "limitation": "One programme; paper.",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
     "core"
@@ -1238,7 +1378,7 @@
    "url": "https://doi.org/10.1056/NEJMc2112090",
    "date": "2022-01-12",
    "type": "Peer-reviewed letter",
-   "verification": "Snippet-only 2026-11-14; page not fully read",
+   "verification": "Paywalled; metadata (Europe PMC) + Stanford release snippets 2026-11-20: 12 patients, 5 diagnosed, ~5 h fastest",
    "limitation": "12 patients; clinical, outside this project's scope.",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
@@ -1251,7 +1391,7 @@
    "url": "https://nanoporetech.com/news/lonza-and-oxford-nanopore-technologies-launch-direct-rna-sequencing-solution-for-gmp-mrna-quality-control",
    "date": "2026-05-20",
    "type": "Vendor announcement",
-   "verification": "Snippet-only 2026-11-14; page not fully read",
+   "verification": "Read in full 2026-11-20; May 20 2026 launch aimed at GMP mRNA QC; no validation or availability date",
    "limitation": "Launch, not independent validation; GMP is outside this project's scope.",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
@@ -1260,11 +1400,11 @@
   },
   {
    "id": "R42",
-   "label": "Full-length nanopore vs Illumina 16S comparison (Frontiers in Microbiology)",
+   "label": "Soil 16S comparison: ONT vs PacBio vs Illumina (Frontiers in Microbiology, 2025)",
    "url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2025.1633360/full",
-   "date": "2025",
+   "date": "2025-08-06",
    "type": "Peer-reviewed paper",
-   "verification": "Snippet-only 2026-11-14; page not fully read",
+   "verification": "Read 2026-11-20 (main text): soil 16S, ONT R10.4.1 vs PacBio vs Illumina; ONT ~PacBio, more genera than Illumina",
    "limitation": "One comparison; Illumina V3-V4 remains the common benchmark.",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
@@ -1277,7 +1417,7 @@
    "url": "https://elifesciences.org/articles/14258",
    "date": "2016",
    "type": "Peer-reviewed paper",
-   "verification": "Snippet-only 2026-11-14; page not fully read",
+   "verification": "Read in full via PMC4869913 2026-11-20: 20-student Columbia course, MinION, ~$1,000/team/run",
    "limitation": "Feasibility study; no commercial significance.",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
@@ -1288,9 +1428,9 @@
    "id": "R44",
    "label": "QC sequencing technologies at Addgene",
    "url": "https://blog.addgene.org/qc-sequencing-technologies-at-addgene",
-   "date": "undated",
+   "date": "2025-07-15 (updated 2026-03)",
    "type": "Independent account (repository blog)",
-   "verification": "Snippet-only 2026-11-14; page not fully read",
+   "verification": "Read in full 2026-11-20: Illumina intake QC, ONT for viral/repetitive; Mar 2026 note: most plasmids long-read via Plasmidsaurus",
    "limitation": "Describes one repository's QC choice.",
    "supports": "Evidence for the by-application crossing verdicts.",
    "segments": [
@@ -1357,7 +1497,7 @@
    "url": "https://www.biotech.cornell.edu/core-facilities-brc/services/minion-sequencing-oxford-nanopore",
    "date": "undated",
    "type": "Institutional price list",
-   "verification": "Fetched by the 2026-11-16 scan; not re-checked",
+   "verification": "Read in full 2026-11-20: PromethION 1-sample $2,900/$3,625/$4,750; 6-sample $4,405/$5,500/$7,205; no plasmid service",
    "limitation": "Run recharges, not a plasmid price.",
    "supports": "Tiered PromethION run recharges: $2,900 internal / $3,625 academic / $4,750 industry for one sample.",
    "segments": [
@@ -1396,9 +1536,9 @@
    "url": "https://miamioh.edu/news/2026/04/miami-universitys-new-dna-sequencer-opens-doors-for-student-researchers.html",
    "date": "2026-04-08",
    "type": "Customer voice (institutional news)",
-   "verification": "Fetched by the 2026-11-18 scan; not re-checked",
+   "verification": "Read in full 2026-11-20: Vega bought 2025, used by student researchers, 'user-friendly'; no cost figures",
    "limitation": "University news story; the ~$1,100 run cost comes from a 2025 snippet.",
-   "supports": "PacBio Vega reaches smaller institutions as a self-service instrument.",
+   "supports": "PacBio Vega reaches smaller institutions with students running it themselves.",
    "segments": [
     "core"
    ]
@@ -1409,7 +1549,7 @@
    "url": "https://uthsc.edu/research/institutional-cores/mrc/price-list.php",
    "date": "FY26 (eff. 2025-07-01)",
    "type": "Institutional price list",
-   "verification": "Fetched by the 2026-11-17 scan; not re-checked",
+   "verification": "Read in full 2026-11-20: FY26 Sanger plasmid $5/sample (eff. 2025-07-01, +3%/yr); no long-read service",
    "limitation": "One core.",
    "supports": "Sanger plasmid at $5 per sample; no long-read service.",
    "segments": [
@@ -1451,7 +1591,7 @@
    "url": "https://www.investing.com/news/transcripts/oxford-nanopore-at-jefferies-global-healthcare-conference-sharper-focus-93CH-5032375",
    "date": "2026-11-17",
    "type": "Vendor claim (third-party transcript)",
-   "verification": "Fetched by the 2026-11-17 scan; speaker names in the transcript are wrong, check the replay",
+   "verification": "Read in full 2026-11-20; names research WGS + methylation; no cores/plasmids; transcript speaker names conflict with R1",
    "limitation": "Third-party transcript; management statements are claims.",
    "supports": "ONT names research WGS with methylation as its research priority; cores and plasmid work are not mentioned.",
    "segments": [
@@ -1465,7 +1605,7 @@
    "url": "https://nanoporetech.com/resources/document-repository",
    "date": "2026-10-19 to 2026-11-12",
    "type": "Vendor content",
-   "verification": "Fetched by the 2026-11-18 scan; first page only, not re-counted",
+   "verification": "First page re-read 2026-11-20 (20 items, Oct 19–Nov 12); methylation WGS protocol present; no plasmid/core items",
    "limitation": "First listing page only; a tally, not a strategy statement.",
    "supports": "ONT's recent protocols and app notes cover methylation WGS and biopharma, with nothing for core plasmid services.",
    "segments": [
@@ -1479,7 +1619,7 @@
    "url": "https://www.diagnosticsworldnews.com/news/2026/08/07/new-ceo-for-pacbio--updated-chemistry-for-vega-system",
    "date": "2026-08-07",
    "type": "Vendor claim (competitor, via trade press)",
-   "verification": "Fetched by the 2026-11-16 scan; not re-checked",
+   "verification": "Read in full 2026-11-20; 5hmC caller announced Aug 2026; R7 product page now lists 5hmC on every run",
    "limitation": "Shipping status of the 5hmC caller not confirmed.",
    "supports": "PacBio Vega adds 5hmC calling, matching Revio.",
    "segments": [
@@ -1492,7 +1632,7 @@
    "url": "https://wdez.com/?p=961888",
    "date": "2026-06-29",
    "type": "Independent news + customer voice",
-   "verification": "Fetched by the 2026-11-16 scan; syndicated copy",
+   "verification": "Read in full 2026-11-20 (Reuters copy); $750k US, ~100 units yr 1; Zurich core head expects market to wait",
    "limitation": "Syndicated copy of a Reuters story.",
    "supports": "AXELIOS lists at $750k and targets about 100 research placements in year one; a core voice expects pragmatists to wait.",
    "segments": [
@@ -1514,11 +1654,11 @@
   },
   {
    "id": "R61",
-   "label": "Congress extends government funding through December 11 (Harvard Office for Federal Relations)",
-   "url": "https://ofr.harvard.edu/news/2026/09/congress-extends-government-funding-through-december-11",
-   "date": "2026-09",
-   "type": "Fact (policy summary)",
-   "verification": "Snippet-only 2026-11-15; NIH notice NOT-OD-26-131 returned an error",
+   "label": "NIH notice NOT-OD-26-131: FY2026 funding under the continuing resolution through Dec 11",
+   "url": "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-26-131.html",
+   "date": "2026-09-28",
+   "type": "Policy",
+   "verification": "NIH NOT-OD-26-131 read in full 2026-11-20; FY26 level to Dec 11; upward adjustments await FY27",
    "limitation": "Policy summary; purchasing effect is an inference.",
    "supports": "NIH runs at FY26 levels through Dec 11, 2026; upward award adjustments wait for FY27.",
    "segments": [
@@ -1558,7 +1698,7 @@
    "url": "https://eurofinsgenomics.com/en/products/nanopore-sequencing/",
    "date": "live",
    "type": "Vendor claim (service provider)",
-   "verification": "Fetched 2026-11-18 by a research agent",
+   "verification": "Read in full 2026-11-20: plasmid $15/$30/$60 to 300 kb, colony $20, AAV, bacterial $90; 1-2 business days; drop boxes",
    "limitation": "List prices.",
    "supports": "Plasmid $15/$30/$60 up to 300 kb, culture or colony input $20, linear DNA, PCR, bacterial genome and AAV on nanopore; 1-2 business days.",
    "segments": [
@@ -1573,7 +1713,7 @@
    "url": "https://www.genscript.com/whole-plasmid-sequencing.html",
    "date": "live",
    "type": "Vendor claim (service provider)",
-   "verification": "Fetched 2026-11-18 by a research agent",
+   "verification": "Read in full 2026-11-20: ONT $15/$30/$60 (2 days); short-read $10 (<=5 kb, 3 days)/$25/$50",
    "limitation": "List prices.",
    "supports": "Sells nanopore plasmid sequencing ($15-$60, 2 business days) beside a short-read plasmid option from $10.",
    "segments": [
@@ -1587,7 +1727,7 @@
    "url": "https://www.genewiz.com/public/services/whole-plasmid-sequencing",
    "date": "live",
    "type": "Vendor claim (service provider)",
-   "verification": "Fetched 2026-11-18 by a research agent",
+   "verification": "Read in full 2026-11-20: Colony/Plasmid/PCR-EZ on ONT, same-day or 8 AM next day, 6 labs, 1,800+ drop boxes; no prices",
    "limitation": "No list prices.",
    "supports": "Colony-EZ, Plasmid-EZ and PCR-EZ on nanopore, same-day or next-morning from six labs, beside Sanger and Illumina services.",
    "segments": [
@@ -1601,7 +1741,7 @@
    "url": "https://sourcebioscience.com/genomics/nanopore-sequencing/",
    "date": "live",
    "type": "Vendor claim (service provider)",
-   "verification": "Fetched 2026-11-18 by a research agent",
+   "verification": "Read in full 2026-11-20: ONT certified (GridION, P2 Solo); plasmid, 5mC/5hmC WGS, RNA, microbial; quote only",
    "limitation": "Quote-only pricing.",
    "supports": "UK provider, ONT-certified on GridION and P2 Solo: plasmid, methylation WGS, RNA and microbial work beside Illumina and AVITI.",
    "segments": [
@@ -1615,7 +1755,7 @@
    "url": "https://aseqer.com/p/plasmidsaurus",
    "date": "2025-01-20",
    "type": "Independent newsletter reporting a company claim",
-   "verification": "Fetched 2026-11-18 by a research agent; partly paywalled",
+   "verification": "Read 2026-11-20, paywall after intro; $40M ARR is company claim via video; runs on ONT; ~73–100 staff",
    "limitation": "The $40M ARR figure is the company's own claim from a video, nearly two years old.",
    "supports": "Plasmidsaurus said its annual recurring revenue was $40M; the newsletter estimates roughly 73-100 staff.",
    "segments": [
@@ -1629,7 +1769,7 @@
    "url": "https://www.genomeweb.com/sequencing/plasmidsaurus-rna-seq-service-sparks-interest-researchers-unease-academic-cores",
    "date": "2025-11",
    "type": "Independent news",
-   "verification": "Snippet-only (paywalled, 403)",
+   "verification": "Paywalled (403) 2026-11-20; snippet: cores see service as competition; \"barely profitable\" not seen",
    "limitation": "Read only through search snippets.",
    "supports": "Core heads worry that mail-in RNA-seq will take routine volume and expertise; a co-founder called the service barely profitable.",
    "segments": [
@@ -1642,7 +1782,7 @@
    "url": "https://www.ticker.app/lse/ONT/rns/2026-03-02/Annual-results-for-the-year-ended-31-December-2025/8911U",
    "date": "2026-03-02",
    "type": "Company results",
-   "verification": "Fetched 2026-11-18 by a research agent",
+   "verification": "Read in full 2026-11-20; Industrial £27.5m (+27.2%) = industrial/service settings e.g. outsourced synbio",
    "limitation": "The fetched text does not use the words 'service provider' or 'plasmid'.",
    "supports": "Applied Industrial revenue £27.5m (12.3% of total), up 27.2%, credited to synthetic-biology workflows.",
    "segments": [
@@ -1682,7 +1822,7 @@
    "url": "https://longreads.gs.washington.edu",
    "date": "rates effective 2026-07-01",
    "type": "Institutional price list",
-   "verification": "Fetched 2026-11-18 by a research agent",
+   "verification": "Read in full 2026-11-20: Revio only; HHMI PacBio CSP; SPRQ-Nx run $1,115 UW / $1,326 academic / $1,542 industry",
    "limitation": "Rates page not re-checked by hand.",
    "supports": "A Seattle core that runs PacBio Revio only and is a PacBio certified service provider (Revio run about $1,115 internal).",
    "segments": [
@@ -1695,9 +1835,9 @@
    "url": "https://brotmanbaty.org/platforms/the-university-of-washington-nanopore-sequencing-core",
    "date": "undated",
    "type": "Institutional service page",
-   "verification": "Fetched 2026-11-18 by a research agent; instrument list snippet-only",
+   "verification": "Read in full 2026-11-20: ONT DNA/RNA service, quote by intake form; no instruments or plasmid service named",
    "limitation": "Prices by quote; plasmid work not mentioned.",
-   "supports": "A UW ONT core (PromethION and GridION per snippet) without a plasmid service, in a campus served by many mail-in drop boxes.",
+   "supports": "A UW ONT core (instruments not named on page) without a plasmid service, in a campus served by many mail-in drop boxes.",
    "segments": [
     "core"
    ]
@@ -1781,20 +1921,292 @@
     "methyl",
     "small"
    ]
+  },
+  {
+   "id": "R80",
+   "label": "Genomics facility: Sanger phased out for long reads (University of Guelph AAC)",
+   "url": "https://www.uoguelph.ca/aac/facilities/genomics",
+   "date": "undated; live 2026-11-20",
+   "type": "Customer voice (institutional service page)",
+   "verification": "Fetched and read 2026-11-20 by a research agent",
+   "limitation": "One Canadian core.",
+   "supports": "A core that dropped Sanger entirely for a PromethION 24 and prices whole plasmids at $19.50 internal.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R81",
+   "label": "External competition for core services (ABRF members' forum thread)",
+   "url": "https://abrf.connectedcommunity.org/discussion/external-competition-for-core-services",
+   "date": "2026-02-08",
+   "type": "Customer voice (core directors)",
+   "verification": "Fetched and read in full 2026-11-20 (main session)",
+   "limitation": "Forum thread; the posters run gene-editing and other cores, not sequencing cores, and no vendor is named.",
+   "supports": "Core leaders asking how to hold campus users against outside vendors that out-market them; one tracks lost spend through finance data.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R82",
+   "label": "Protecting shared resources under pressure (Cincinnati Children's blog on a J. Biomol. Tech. study)",
+   "url": "https://scienceblog.cincinnatichildrens.org/paper-of-the-year-protecting-shared-resources-when-put-under-pressure/",
+   "date": "2026-05",
+   "type": "Independent view (core leaders, summary of a peer-reviewed paper)",
+   "verification": "Blog summary fetched 2026-11-20 by a research agent; the paper itself not read",
+   "limitation": "Summary, not the paper; does not discuss commercial competition.",
+   "supports": "Recharge-funded cores are exposed to indirect-cost changes, hiring freezes and staff attrition.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R83",
+   "label": "Plasmidsaurus gene expression service: comments (ASeq newsletter)",
+   "url": "https://aseqer.com/p/plasmidsaurus-gene-expression-service/comments",
+   "date": "2025-10-05",
+   "type": "Independent view (analyst and reader comments)",
+   "verification": "Fetched 2026-11-20 by a research agent",
+   "limitation": "Comment thread; argument, not data.",
+   "supports": "Cores can write off instrument capital and charge mainly for consumables, which private providers can't.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R84",
+   "label": "Custom sequencing (Plasmidsaurus)",
+   "url": "https://plasmidsaurus.com/custom",
+   "date": "undated; live 2026-11-20",
+   "type": "Vendor claim (service provider)",
+   "verification": "Fetched and read in full 2026-11-20 (main session)",
+   "limitation": "The vendor's own page; FASTQ only unless analysis is agreed.",
+   "supports": "Mail-in custom long-read projects from $500 (first Gb, then $50/Gb): ultra-long reads, full-length transcripts, direct 4mC/5mC/5hmC/6mA calls.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R85",
+   "label": "Whole genome sequencing (Plasmidsaurus)",
+   "url": "https://plasmidsaurus.com/genome",
+   "date": "undated; live 2026-11-20",
+   "type": "Vendor claim (service provider)",
+   "verification": "Fetched and read 2026-11-20 (main session)",
+   "limitation": "The vendor's own page.",
+   "supports": "Mail-in eukaryotic genomes up to 3.3 Gb including human: $1,750 for a full flow cell (about 15-30x human), FASTQ in 5-8 business days.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R86",
+   "label": "Nanopore sequencing service (HKU Centre for PanorOmic Sciences)",
+   "url": "https://cpos.hku.hk/nanopore-sequencing/",
+   "date": "2025-09",
+   "type": "Customer voice (institutional service page)",
+   "verification": "Fetched 2026-11-20 by a research agent",
+   "limitation": "Hong Kong core; supply times may differ in the US.",
+   "supports": "Core warns of about one-month ONT reagent delivery and run-to-run output variation.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R88",
+   "label": "Boston Children's launches PromethION 24 for Boston's biopharma innovators (MassBio member news)",
+   "url": "https://www.massbio.org/news/member-news/boston-childrens-hospital-announces-launch-of-high-throughput-promethion-24-sequencing-platform-for-bostons-biopharma-innovators/",
+   "date": "2025-04-24",
+   "type": "Customer voice (core director, institutional announcement)",
+   "verification": "Fetched and read 2026-11-20 (main session)",
+   "limitation": "An announcement, not usage data.",
+   "supports": "A hospital core, in collaboration with ONT, sells expert-led long-read services (ultra-long DNA, direct RNA, adaptive sampling) to local biopharma.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R89",
+   "label": "AAV genome sequencing (MGH CCIB DNA Core)",
+   "url": "https://dnacore.mgh.harvard.edu/new-cgi-bin/site/pages/aav_genome_sequencing_main.jsp",
+   "date": "2026",
+   "type": "Customer voice (institutional service page)",
+   "verification": "Fetched 2026-11-20 by a research agent",
+   "limitation": "One core; research use only.",
+   "supports": "A hospital core sells full-length AAV genome QC on ONT R10.4.1 with a weekly turnaround.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R90",
+   "label": "Nanopore sequencing of AAV genomes (Human Gene Therapy, UMass Chan authors)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9700346",
+   "date": "2022-11",
+   "type": "Peer-reviewed paper",
+   "verification": "Fetched 2026-11-20 by a research agent",
+   "limitation": "Older R9/early R10 chemistry; may be stale.",
+   "supports": "Calls nanopore a rapid, low-cost AAV QC option but not recommended for mutation calls on lead candidates.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R91",
+   "label": "New sequencing capabilities at the Duke Sequencing and Genomic Technologies core",
+   "url": "https://medschool.duke.edu/blog/long-and-short-it-new-sequencing-capabilities-sequencing-genomic-technologies-core-facility",
+   "date": "2023-09-28",
+   "type": "Customer voice (institutional news)",
+   "verification": "Fetched 2026-11-20 by a research agent",
+   "limitation": "2023; one core.",
+   "supports": "A core added PacBio Revio alongside its GridION; long-read bioinformatics support was still being built.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R92",
+   "label": "Long-read sequencing capability (University of Liverpool Centre for Genomic Research)",
+   "url": "https://www.liverpool.ac.uk/genomic-research/our-capability/long-read-sequencing/",
+   "date": "undated",
+   "type": "Customer voice (institutional service page)",
+   "verification": "Fetched 2026-11-20 by a research agent",
+   "limitation": "UK core.",
+   "supports": "Core positions PacBio HiFi for accuracy and ONT for ultra-long reads, speed and direct methylation.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R93",
+   "label": "Plasmidsaurus background (Owl Posting)",
+   "url": "https://owlposting.com/i/148496747/background",
+   "date": "2024-10-07",
+   "type": "Independent view (writer)",
+   "verification": "Fetched 2026-11-20 by a research agent",
+   "limitation": "One writer's research.",
+   "supports": "Users who try the $15 service stay; no sales rep needed; risks are easy in-house nanopore or copycats.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R94",
+   "label": "The unreasonable effectiveness of plasmid sequencing (LessWrong, with comments)",
+   "url": "https://www.lesswrong.com/posts/Yo9cpkvNo3qYteLiw/the-unreasonable-effectiveness-of-plasmid-sequencing-as-a",
+   "date": "2024",
+   "type": "Customer voice (one commenter)",
+   "verification": "Fetched 2026-11-20 by a research agent",
+   "limitation": "One user's complaint.",
+   "supports": "A long-time user says Plasmidsaurus stopped returning full raw data and prefers a provider that does.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R95",
+   "label": "MinION flow cell pore loss (Roberts Lab notebook, University of Washington)",
+   "url": "https://shedurkin.github.io/Roberts-LabNotebook/posts/projects/SIFP_2025/2025_08_25_minion_wildflower.html",
+   "date": "2025-08-25",
+   "type": "Customer voice (lab notebook)",
+   "verification": "Fetched 2026-11-20 by a research agent",
+   "limitation": "One lab, one flow-cell lot.",
+   "supports": "A flow cell lost most pores within hours; the user expected a replacement request to be refused.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R96",
+   "label": "P2 Solo: ONT extends support but not sales (Omics! Omics! blog and comments)",
+   "url": "https://omicsomics.blogspot.com/2026/01/p2-solo-ont-extends-support-but-not.html",
+   "date": "2026-01-28",
+   "type": "Independent view + customer voice (comments)",
+   "verification": "Fetched 2026-11-20 by a research agent",
+   "limitation": "Blog and comments; the kit price rise is one commenter's report.",
+   "supports": "ONT ends P2 Solo sales in summer 2026; a long-time user reports higher kit prices; basecalling bottlenecks on large runs.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R97",
+   "label": "Service provider certification (ONT store)",
+   "url": "https://store.nanoporetech.com/certification.html",
+   "date": "2024-2025",
+   "type": "Vendor claim",
+   "verification": "Snippet-only 2026-11-20 (page returns 404)",
+   "limitation": "Snippet only; can't carry a score change on its own.",
+   "supports": "Certification is being replaced by an application-focused training menu; existing certifications honoured.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
   }
  ],
  "meta": {
   "schemaVersion": 2,
-  "datasetId": "ONT-2026-11-18-learning",
+  "datasetId": "ONT-2026-11-20-framing-b",
   "status": "illustrative",
-  "evidenceDate": "2026-11-18"
+  "evidenceDate": "2026-11-20"
  },
  "adjacencies": [
   {
    "from": "core",
    "to": "methyl",
-   "label": "1. Core service -> methylation-enabled WGS for core users",
-   "leverage": "Same institutional buyer, same run and consumable; matches ONT's named research priority",
+   "label": "1. Core service -> methylation labs it serves",
+   "leverage": "Word-of-mouth leverage: same core and instrument, new application; ONT's named research priority",
    "extra": "ONT names research WGS with methylation as its priority (Nov 2026) and is publishing methylation protocols, so the whole product for this pin is being built. Needs model-version guidance and concordance with bisulfite or EM-seq; PacBio Vega now also calls 5hmC.",
    "basis": [
     "R3",
@@ -1811,21 +2223,23 @@
    "to": "biopharma",
    "label": "2. Core research service -> research construct teams",
    "leverage": "Channel/reference hypothesis, not automatic whole-product transfer",
-   "extra": "Demonstrate research-team demand and purchasing autonomy; an external core service competes with their in-house ownership. Mail-in providers (Eurofins, GENEWIZ, GenScript) already sell construct and AAV checks to these teams, so a core competes with them here too.",
+   "extra": "Demonstrate research-team demand and purchasing autonomy; an external core service competes with their in-house ownership. Mail-in providers (Eurofins, GENEWIZ, GenScript) already sell construct and AAV checks to these teams, so a core competes with them here too. Hospital cores already do this: Boston Children's built a PromethION service for local biopharma, and MGH sells AAV genome QC (R88, R89).",
    "basis": [
     "R2",
     "R6",
     "R64",
-    "R66"
+    "R66",
+    "R88",
+    "R89"
    ],
    "order": 2
   }
  ],
  "presentation": {
   "core": {
-   "short": "Institutional cores",
-   "job": "A recurring service for complete plasmids and selected long-read questions.",
-   "question": "Can a core hold its users against $15, same-day mail-in services, with a reachable approver and workable economics?"
+   "short": "US cores, expert-led",
+   "job": "An on-campus, expert-led service for difficult long-read, methylation and AAV work, inside ONT's provider programme.",
+   "question": "Do US cores have recurring expert-led demand that mail-in doesn't serve, a reachable approver and a reason to join ONT's provider programme?"
   },
   "biopharma": {
    "short": "Research biopharma",
@@ -1869,8 +2283,7 @@
     "text": "Where cores do add ONT, it often sits beside PacBio Revio. ONT wins a slot in the core, so the expected product is a service that is easy to run next to other platforms.",
     "refs": [
      "R15",
-     "R16",
-     "R14"
+     "R16"
     ]
    },
    {
@@ -1886,7 +2299,7 @@
    },
    {
     "lens": "Levitt: augmented product",
-    "text": "ONT's own new content goes to methylation WGS and biopharma, not core plasmid services. If cores are the next pin, ONT has to build their whole product: a workflow, a recharge template and parity with mail-in outputs.",
+    "text": "ONT's own new content goes to methylation, Adaptive Sampling, clinical and biopharma topics, not core plasmid services. If cores are the next pin, ONT has to build their whole product: a workflow, a recharge template and parity with mail-in outputs.",
     "refs": [
      "R57",
      "R56",
@@ -1928,7 +2341,7 @@
     {
      "id": "core",
      "label": "Institutional cores",
-     "sub": "beachhead; some host drop boxes"
+     "sub": "next pin: expert-led long-read work"
     },
     {
      "id": "labs",
@@ -1958,17 +2371,17 @@
     {
      "from": "core",
      "to": "labs",
-     "label": "$19.50 result, next day",
+     "label": "expert-led long-read, methylation, AAV",
      "kind": "sell"
     },
     {
      "from": "mailin",
      "to": "core",
-     "label": "competes for the same lab orders",
+     "label": "overlap on plasmids and standard genomes",
      "kind": "conflict"
     }
    ],
-   "note": "Every lab order ONT's mail-in partners win is still ONT consumable revenue. Backing cores only pays off if they add jobs that mail-in services can't serve, such as consultation, bundled long-read work and internal billing. Some cores now act as a channel for mail-in services by hosting drop boxes (Warwick, Iowa), which sharpens the choice."
+   "note": "Every lab order ONT's mail-in partners win is still ONT consumable revenue. Our call splits the work instead of fighting over it: mail-in keeps routine plasmids and standard genomes, and cores take the expert-led jobs that need consultation, difficult prep, raw data or samples kept on campus. Some cores already host mail-in drop boxes (Warwick, Iowa), which is that split in practice. The risk: Plasmidsaurus's custom service is moving into the cores' half."
   },
   "prices": [
    {
@@ -2095,7 +2508,7 @@
     ]
    },
    {
-    "when": "2025",
+    "when": "Current (launch year not stated)",
     "who": "MD Anderson ATGC",
     "event": "Added PromethION nanopore service with free consultation",
     "kind": "adopt",
@@ -2131,9 +2544,9 @@
     ]
    },
    {
-    "when": "Undated",
+    "when": "Jan 2026",
     "who": "Michigan State RTSF",
-    "event": "Ending Sanger, pointing users to Plasmidsaurus",
+    "event": "Ending Sanger after demand fell to Plasmidsaurus and other mail-in services",
     "kind": "exit",
     "refs": [
      "R25"
@@ -2150,7 +2563,7 @@
    },
    {
     "when": "Current",
-    "who": "NYU Langone; Missouri",
+    "who": "NYU Langone (in-house); Missouri (via WashU GTAC)",
     "event": "Offer PromethION 24 alongside PacBio Revio",
     "kind": "shared",
     "refs": [
@@ -2215,7 +2628,7 @@
    {
     "when": "2026",
     "who": "Miami University",
-    "event": "PacBio Vega as a self-service teaching and research instrument",
+    "event": "PacBio Vega used hands-on by student researchers (bought 2025)",
     "kind": "vega",
     "refs": [
      "R52"
@@ -2269,7 +2682,7 @@
    {
     "name": "Mail-in services",
     "move": "Plasmidsaurus–Addgene partnership; RNA-seq expansion",
-    "caveat": "Run on ONT, so they are also ONT's channel",
+    "caveat": "Plasmid work runs on ONT (R68), so they are also ONT's channel; RNA-seq platform unconfirmed",
     "refs": [
      "R19",
      "R10"
@@ -2278,8 +2691,9 @@
    {
     "name": "PacBio Vega 5hmC",
     "move": "Vega chemistry update adds 5hmC calling (Aug 2026)",
-    "caveat": "Narrows ONT's methylation edge; shipping status unconfirmed",
+    "caveat": "Narrows ONT's methylation edge; 5hmC now listed on the Vega product page",
     "refs": [
+     "R7",
      "R58"
     ]
    },
@@ -2501,9 +2915,9 @@
     "nextPin": "Cores serve exactly these users. A core beachhead could turn lumpy project revenue into recurring consumables.",
     "refs": [
      "R29",
+     "R30",
      "R38",
-     "R39",
-     "R30"
+     "R39"
     ]
    },
    {
@@ -2556,7 +2970,7 @@
      "A regulated version runs with bioMérieux on GridION Dx."
     ],
     "against": [
-     "Deeplex Myc-TB on Illumina is a WHO-listed rival.",
+     "Deeplex Myc-TB on Illumina is a competing Illumina-based kit.",
      "WHO says targeted sequencing doesn't replace simpler rapid tests.",
      "No deployment numbers yet."
     ],
@@ -2610,7 +3024,7 @@
      "owns": "yes"
     },
     "for": [
-     "Lonza and ONT launched a GMP mRNA QC workflow in May 2026.",
+     "Lonza and ONT announced a direct-RNA QC approach aimed at GMP mRNA testing in May 2026 (no availability date or validation data).",
      "BioPharma revenue grew 25% in H1 2026."
     ],
     "against": [
@@ -2747,7 +3161,7 @@
    {
     "role": "A customer ONT has already won",
     "lens": "Moore: beachhead",
-    "text": "For routine plasmid checks, the provider is ONT's buyer. ONT's Industrial revenue, which includes plasmid and synthetic-biology providers, grew 27.2% to £27.5m in FY2025. Plasmidsaurus claimed $40M in annual revenue in early 2025.",
+    "text": "For routine plasmid checks, the provider is ONT's buyer. ONT's Industrial revenue, which covers industrial and service customers such as outsourced synthetic biology, grew 27.2% to £27.5m in FY2025. Plasmidsaurus claimed $40M in annual recurring revenue (reported Jan 2025).",
     "refs": [
      "R70",
      "R68",
@@ -2910,7 +3324,7 @@
     ]
    },
    {
-    "text": "Margins look thin at about $15 per plasmid, and a Plasmidsaurus co-founder called its RNA-seq barely profitable (snippet).",
+    "text": "Margins look thin at about $15 per plasmid, and a Plasmidsaurus co-founder reportedly called its RNA-seq barely profitable (paywalled article; not verified).",
     "refs": [
      "R69",
      "R10"
@@ -2919,12 +3333,15 @@
   ],
   "outreach": [
    {
-    "text": "Enroll the US cores that already run ONT (MGH, Dartmouth, Iowa) in the directory and workflow training. Position them for non-routine work, such as methylation, ultra-long reads and full-length RNA, rather than $15 plasmids.",
+    "text": "Bring the US cores that already run ONT (MGH, Dartmouth, Iowa, Fred Hutch) into the provider directory and workflow training. Position them for expert-led work, such as difficult samples, ultra-long genomes, methylation and AAV checks, rather than $15 plasmids or standard genomes that mail-in now sells.",
     "refs": [
      "R63",
      "R47",
      "R50",
-     "R46"
+     "R46",
+     "R71",
+     "R84",
+     "R85"
     ]
    },
    {
@@ -2957,7 +3374,7 @@
    "label": "Routine plasmid checks",
    "via": "through mail-in service providers",
    "feeds": "core",
-   "link": "Users already trust nanopore plasmid results; cores must match or exceed that expected product.",
+   "link": "Users already trust nanopore plasmid results, so a core's ONT service starts with a trusted name. Cores don't need to win this job back; they build on it.",
    "refs": [
     "R54",
     "R63",
@@ -3013,8 +3430,8 @@
     "id": "beachhead",
     "concept": "Beachhead: one niche with a broken process",
     "moore": "Pick a niche where a process owner is under pressure from a problem the conventional approach can't fix, and focus everything there, like D-Day, rather than attacking the whole market.",
-    "ont": "Sanger's decline breaks the core's plasmid process, and the core director owns that process. But a broken process isn't adoption: NC State sent its users to outside vendors and some cores host mail-in drop boxes instead.",
-    "changed": "We narrowed the beachhead from 'cores' to cores with enough volume to run ONT at mail-in speed, and added a kill criterion for cores that refer users out.",
+    "ont": "Sanger's decline and mail-in's growth break the core's service model, and the core director owns that problem. But a broken process isn't adoption: NC State sent its users to outside vendors and some cores host mail-in drop boxes instead.",
+    "changed": "We narrowed the beachhead twice: first from 'cores' to high-volume cores, then (Nov 20) to US cores in ONT's provider programme for expert-led work. Kill criteria now test for expert-led demand mail-in doesn't serve.",
     "refs": [
      "R76",
      "R12",
@@ -3027,8 +3444,8 @@
     "id": "reason",
     "concept": "A compelling reason to buy is a fix, not a feature",
     "moore": "In the bowling-alley stage, buyers get ahead of the herd to fix a broken process. Enthusiasm for a capability is the early-market reason and doesn't carry pragmatists across.",
-    "ont": "'Native methylation from the same run' is a capability. 'Our Sanger plasmid service is losing users and recharge revenue' is a broken process.",
-    "changed": "Methylation moved from a candidate beachhead to the first follow-on pin; the core's compelling reason is framed around its failing plasmid and long-read service.",
+    "ont": "'Native methylation from the same run' is a capability. 'Our routine work is leaving for mail-in, and our users' long-read jobs go to a PacBio core across town' is a broken process.",
+    "changed": "The core's compelling reason is now framed around keeping expert-led work on campus, not winning back $15 plasmids. Methylation became what the core sells, not a separate beachhead.",
     "refs": [
      "R76",
      "R11",
@@ -3041,7 +3458,7 @@
     "concept": "The whole product is the minimum needed to deliver that reason, for that segment",
     "moore": "The whole product is the minimum set of products and services the target needs to get its compelling reason to buy. Anything the vendor doesn't supply must come from a named partner. Levitt's layers show it is customer-relative: what is augmented for one segment is expected for another.",
     "ont": "For a core, the expected product is set by mail-in: GenBank and AB1 files, a contamination estimate, large plasmids, next-day results. ONT supplies the instrument and software but not the workflow, recharge template or parity outputs, and its new content targets other segments.",
-    "changed": "We built the 'can a core match mail-in?' parity table, listed each gap with an owner, and concluded ONT would have to build this whole product itself.",
+    "changed": "We built the 'can a core match mail-in?' parity table, then moved parity to a 'where volume allows' item. The missing pieces are now an expert-led service playbook, compute for super-accuracy and methylation calling, and model-version guidance, which ONT would have to supply.",
     "refs": [
      "R76",
      "R54",
@@ -3068,7 +3485,7 @@
     "concept": "Partners, allies and distribution",
     "moore": "Choose a channel pragmatists already accept, and recruit partners to fill whole-product gaps. The lead vendor is still responsible for the customer's success.",
     "ont": "Mail-in providers are ONT's partners and channel to bench labs, and they are the customer ONT has already won. They also compete with the cores ONT wants next. ONT's provider directory lists cores as providers, but only one US academic unit.",
-    "changed": "This became the channel question (back cores, back providers, or certify cores for non-routine work), the service-provider section and the outreach proposals.",
+    "changed": "This became the channel question (back cores, back providers, or bring cores into ONT's provider programme for expert-led work), the service-provider section and the outreach proposals.",
     "refs": [
      "R75",
      "R63",
@@ -3081,7 +3498,7 @@
     "concept": "Price the whole product so it isn't an obstacle",
     "moore": "Pragmatists judge the whole-product price against the alternative, and in the bowling alley pricing should reflect value and risk avoidance rather than undercut.",
     "ont": "We assumed cores couldn't match $15 mail-in. Busy cores do: MGH charges $14.39 to outside academics and Fred Hutch $15 internal. Low-volume cores can't (ANU AUD $30).",
-    "changed": "Price stopped being the main barrier for high-volume cores; the real tests became outputs, turnaround, volume and who approves the service.",
+    "changed": "Price stopped being the main barrier for high-volume cores. That also told us price parity is not a beachhead: anyone with volume can reach $15, so the core has to win on work mail-in can't do.",
     "refs": [
      "R76",
      "R72",
@@ -3184,6 +3601,19 @@
      "R72",
      "R71"
     ]
+   },
+   {
+    "when": "Nov 20",
+    "before": "Cores should win plasmid users back from mail-in at volume.",
+    "after": "Leave routine plasmids and standard genomes to mail-in; bring cores into ONT's provider programme for expert-led work.",
+    "why": "Parity is only reachable at high volume, and Plasmidsaurus now sells custom long-read and human-genome work by mail, so the core's edge is expertise, not the job type. Only one US academic unit is in ONT's directory.",
+    "refs": [
+     "R72",
+     "R71",
+     "R84",
+     "R85",
+     "R63"
+    ]
    }
   ],
   "scenario": {
@@ -3191,23 +3621,25 @@
    "who": "The director of a high-volume research core at a US medical research institution, reporting to research administration and funded by recharges.",
    "before": "Plasmid users increasingly drop samples in the mail-in box down the hall. The core's Sanger volume falls, and with it recharge revenue that pays staff. Long-read requests are growing, and peer cores have chosen PacBio's lower-cost benchtop for them.",
    "pain": "Losing routine volume makes the core harder to fund, but buying a new platform during an NIH stopgap needs approval the director doesn't control alone.",
-   "after": "With an ONT-certified core workflow (mail-in-parity outputs, a recharge template and peer-core references), the core prices plasmids at mail-in level and sells methylation and long-read work on the same instrument.",
+   "after": "With an ONT core playbook (delivered super-accuracy and methylation calls, a recharge template and peer-core references) and a listing in ONT's provider programme, the core keeps the difficult long-read, methylation and AAV jobs its users can't simply mail out, and prices plasmids at mail-in level where volume allows.",
    "refs": [
     "R71",
     "R72",
     "R61",
     "R51",
-    "R63"
+    "R63",
+    "R84",
+    "R88"
    ]
   },
   "positioning": {
    "label": "Moore's positioning formula, filled in from our evidence (a proposal, not an established position)",
-   "text": "For research labs at high-volume institutions who are dissatisfied with mailing samples out for plasmid-only answers, the core's ONT service is an on-campus sequencing service that returns plasmid, long-read and methylation answers from one platform, with local consultation and internal billing. Unlike a PacBio benchtop, the same instrument handles $15 plasmid checks and methylation-enabled genomes, backed by ONT certification and peer-core references.",
+   "text": "For researchers at US medical research institutions whose long-read projects need more than a mail-in FASTQ, the core's ONT service is an on-campus, expert-led sequencing service that handles difficult samples, ultra-long and methylation-enabled genomes and AAV checks, with consultation, raw data and internal billing. Unlike a mail-in custom project, the core helps design the run and stays accountable for the result; unlike a PacBio benchtop, one instrument also covers ultra-long reads and plasmid checks, backed by ONT's provider programme and peer-core references.",
    "refs": [
     "R78",
-    "R71",
-    "R72",
-    "R56",
+    "R84",
+    "R88",
+    "R23",
     "R63"
    ]
   },
@@ -3248,6 +3680,58 @@
      "R77"
     ]
    }
-  ]
+  ],
+  "strains": {
+   "intro": "Applying Moore to ONT taught us as much from where the model didn't fit as from where it did. These are the places we had to adapt it, and what we did about each.",
+   "items": [
+    {
+     "title": "Moore assumes the vendor crosses. At ONT, a customer did.",
+     "text": "Crossing the Chasm is written for a technology company that builds its own whole product, with partners filling the gaps. ONT's clearest crossing doesn't look like that. Plasmidsaurus bought ONT's platform, built the whole product around it and sells the result, not the instrument. We would not say Moore is wrong here, but the company that crossed was the provider, and ONT is a supplier one step back.",
+     "response": "We stopped assuming ONT owns the whole product at the next pin and made 'who owns it' an explicit question.",
+     "refs": [
+      "R63",
+      "R68",
+      "R19"
+     ]
+    },
+    {
+     "title": "The channel and the beachhead compete.",
+     "text": "Moore treats distribution as the route to the target customer. Here ONT's best channel, mail-in providers, competes with its proposed beachhead, cores, for the same lab orders. The book says little about a vendor whose existing customers become rivals of its next target.",
+     "response": "Our answer splits the work (mail-in keeps routine plasmids, cores take expert-led jobs). That is our workaround, not something the book prescribes, and the interview has to test it.",
+     "refs": [
+      "R69",
+      "R45",
+      "R46"
+     ]
+    },
+    {
+     "title": "The economic buyer is blurry in academia.",
+     "text": "Moore's target-customer analysis wants one economic buyer with a budget. In a research core, the director proposes, but capital comes through institutional finance and grant cycles, and recharge rates follow institutional rules. It behaves more like a committee than a buyer.",
+     "response": "We kept the target score as a judgment and made 'who approved your last new service?' the first interview question.",
+     "refs": [
+      "R79",
+      "R61"
+     ]
+    },
+    {
+     "title": "The technology keeps moving under the pragmatist.",
+     "text": "Pragmatists want a stable standard. ONT changes chemistry and basecalling models often, and a 2026 benchmark found newer default models miss more CpG calls than older ones. For a core that has to give users consistent results, a moving platform is a whole-product gap in itself.",
+     "response": "Model-version guidance and delivered methylation calling became named whole-product gaps for the core segment.",
+     "refs": [
+      "R11",
+      "R5"
+     ]
+    },
+    {
+     "title": "Scores make Moore look more precise than it is.",
+     "text": "Our weighted scores put cores and research biopharma within a point of each other. If we had let the total decide, we would have been treating a heuristic as a measurement. Moore's real test is whether you can dominate the niche and use it to reach the next one, and that is a judgment.",
+     "response": "We break the tie on Moore's terms: references we can show (peer cores are public, biopharma references are confidential) and leverage to the next pin. The tie-break is written into the recommendation.",
+     "refs": [
+      "R77",
+      "R78"
+     ]
+    }
+   ]
+  }
  }
 }

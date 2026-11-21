@@ -183,3 +183,13 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
 - It also shows how our thinking changed, as seven dated before/after shifts, plus a Moore target-customer scenario, Moore's positioning formula filled in, and the misreadings we avoided.
 - Please edit the concept text into your own words and check it against the course reading.
 
+
+### Framing B, desk evidence and a Moore critique: V069
+
+[Open V069](V069/beachhead_map.html) | [Single-file version](V069/beachhead_map_single.html) | [Score changes](context_mds/score_changes_v069.md) | [AI handoff](context_mds/AI_HANDOFF.md)
+
+- **Framing B is now the call, sharpened:** US research cores in ONT's service-provider programme for *expert-led* long-read work (difficult samples, ultra-long and SV genomes, methylation, AAV). Plasmidsaurus now sells custom long-read projects and human genomes by mail, so the core wins on expertise, not job type.
+- **Scores re-set on published customer evidence** (`agent_sources/08_customer_evidence.md`). 18 of 32 are tagged "desk" (published evidence, not our interview); 14 remain assumptions. Cores and research biopharma now tie on raw totals; the tie-break (public references, leverage through hospital cores) is written into the recommendation. Each score dialog shows its basis, sources and any change.
+- **Score notes condensed** to claim, evidence and implication. The full dated notes are kept in `context_mds/score_notes_history.md`.
+- **New "Where Moore's model strains for ONT" section** on the What we learned page: five places the model didn't fit and what we did about each.
+- **Source audit:** 46 weakly verified sources re-read; 24 corrected. Per-source documentation is in `agent_sources/source_register.md`, rules in `agent_sources/SOURCE_DOCUMENTATION.md`. Sources R80–R97 added.
