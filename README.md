@@ -150,18 +150,54 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
 - ONT's own provider directory has 44 listings. About half are academic cores, but only one US academic unit is listed. Eurofins, GenScript and GENEWIZ are absent.
 - Adds R63–R70, a provider table, channel risks and a proposed outreach plan (a team proposal). Scores are unchanged.
 
-### ONT introduction: V066
+### Next pins and final-package prep: V066
 
-[Open V066](V066/beachhead_map.html) | [Single-file version](V066/beachhead_map_single.html)
+[Open V066](V066/beachhead_map.html) | [Single-file version](V066/beachhead_map_single.html) | [Review](V066/FEEDBACK.md) | [Final package tracker](final_package/README.md)
 
-Adds **Intro** as the first top-level tab and default opening page, with a company summary and ONT's official 33-second MinION product film. Opening Intro requests muted inline playback after Vimeo is ready; browsers that block autoplay require pressing Play. Reduced-motion preferences retain the locally saved poster until manual playback. Watching requires internet access. An official ONT product-page link remains available. Closing the player or leaving Intro stops playback. Beachhead is the second of seven tabs and starts directly with the strategy. R71-R73 record the technology overview and video sources. The introduction is included in the single-file export and printed brief; the working hypothesis sits left of the chart and keeps a stable height across candidates. Scores and the recommendation are unchanged.
+- The Next pins view now shows the pins ONT has already knocked down through partners: routine plasmid checks via mail-in providers, and outbreak surveillance. It also shows a numbered path: (1) core to methylation-enabled WGS, then (2) core to research construct teams.
+- New agent source files: [06 market scan digest](agent_sources/06_market_scans_digest.md) and [07 service providers](agent_sources/07_service_providers.md).
+- New [`final_package/`](final_package/README.md) folder:
+  - agent instructions v2
+  - a jobs-to-be-done interview guide
+  - the five-exchange test protocol
+  - the training-materials register
+  - an AI usage log
 
-A product showcase below the Intro module presents MinION, GridION and PromethION with official, locally saved images and links to ONT's product pages. The cards stack on mobile; the printed brief keeps their names, descriptions and links.
+### Core price parity and outreach prep: V067
+
+[Open V067](V067/beachhead_map.html) | [Single-file version](V067/beachhead_map_single.html) | [Review](V067/FEEDBACK.md) | [Final package tracker](final_package/README.md)
+
+- High-volume cores now price at or below mail-in: MGH charges $14.39 to external academics, and Fred Hutch (Seattle) $15 internal for ONT whole-plasmid sequencing. Both were checked Nov 18.
+- Seattle-area cores were added, and the Plasmidsaurus official price ($15) filled in.
+- Final-package additions:
+  - a revised problem-brief draft (word counts checked by `tools/count_brief_words.py`)
+  - open-house prep
+  - an agent upload bundle (`final_package/agent_upload/`, built by `tools/build_agent_upload.py`)
+  - an interview outreach plan ranking Fred Hutch Genomics first
+
+### "What we learned" page: V068
+
+[Open V068](V068/beachhead_map.html) | [Single-file version](V068/beachhead_map_single.html) | [Review](V068/FEEDBACK.md)
+
+- A new page makes our understanding of *Crossing the Chasm* explicit. It walks through ten Moore ideas (with Levitt's total product), saying for each how it applies to ONT, what it changed in our strategy, and where on the site it appears.
+- It also shows how our thinking changed, as seven dated before/after shifts, plus a Moore target-customer scenario, Moore's positioning formula filled in, and the misreadings we avoided.
+- Please edit the concept text into your own words and check it against the course reading.
+
+
+### Framing B, desk evidence and a Moore critique: V069
+
+[Open V069](V069/beachhead_map.html) | [Single-file version](V069/beachhead_map_single.html) | [Score changes](context_mds/score_changes_v069.md) | [AI handoff](context_mds/AI_HANDOFF.md)
+
+- **Framing B is now the call, sharpened:** US research cores in ONT's service-provider programme for *expert-led* long-read work (difficult samples, ultra-long and SV genomes, methylation, AAV). Plasmidsaurus now sells custom long-read projects and human genomes by mail, so the core wins on expertise, not job type.
+- **Scores re-set on published customer evidence** (`agent_sources/08_customer_evidence.md`). 18 of 32 are tagged "desk" (published evidence, not our interview); 14 remain assumptions. Cores and research biopharma now tie on raw totals; the tie-break (public references, leverage through hospital cores) is written into the recommendation. Each score dialog shows its basis, sources and any change.
+- **Score notes condensed** to claim, evidence and implication. The full dated notes are kept in `context_mds/score_notes_history.md`.
+- **New "Where Moore's model strains for ONT" section** on the What we learned page: five places the model didn't fit and what we did about each.
+- **Source audit:** 46 weakly verified sources re-read; 24 corrected. Per-source documentation is in `agent_sources/source_register.md`, rules in `agent_sources/SOURCE_DOCUMENTATION.md`. Sources R80–R97 added.
 
 ### Integrated research and visuals: V070
 
 [Open V070](V070/beachhead_map.html) | [Single-file version](V070/beachhead_map_single.html) | [Integration details](V070/FEEDBACK.md)
 
-Combines main's V069 (`63cf1f1`) with this branch's refined V066 interface. V069's expert-led core-provider recommendation, updated scores and sources, price-parity findings, next-pin map and **What we learned** page are preserved. The eight-tab interface retains Intro, the product showcase and MinION film, stable-height Beachhead cards, open analysis sections, centered icons, subtle motion and reduced-motion support.
+Combines main's V069 (`63cf1f1`) with the earlier visual V066 interface retained in V070. V069's expert-led core-provider recommendation, updated scores and sources, price-parity findings, next-pin map and **What we learned** page are preserved. The eight-tab interface retains Intro, the product showcase and MinION film, stable-height Beachhead cards, open analysis sections, centered icons, subtle motion and reduced-motion support.
 
-Research sources R1–R97 keep their meanings; interface sources are R98–R100. Both earlier versions are preserved. Scores remain team judgments and the interview remains pending; this integration does not invent new research or agent results.
+Research sources R1–R97 keep their meanings; interface sources are R98–R100. V066 follows main's snapshot, while V070 retains the combined research and visual work. Scores remain team judgments and the interview remains pending; this integration does not invent new research or agent results.

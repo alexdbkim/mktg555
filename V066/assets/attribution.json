@@ -1,39 +1,5 @@
 [
   {
-    "file": "assets/minion-showcase.webp",
-    "source": "https://nanoporetech.com/api/assets/f/196663/3840x2160/f47374fc2e/minion-mk1d_left-45_elevated_halfopen.png/m/800x0/filters:format(webp):quality(85)",
-    "downloaded": "2026-11-18",
-    "bytes": 42648,
-    "sha256": "a48eb40820f723039d3aff6bcf6525e3218f52b8893e64f8beba711bb95e3db3",
-    "credit": "Oxford Nanopore Technologies; official MinION product photography, independent academic analysis, not endorsement"
-  },
-  {
-    "file": "assets/gridion-showcase.webp",
-    "source": "https://nanoporetech.com/api/assets/f/196663/1740x1392/a6ba3adef0/gridion_front_elevated_closed.png/m/800x0/filters:format(webp):quality(85)",
-    "downloaded": "2026-11-18",
-    "bytes": 32480,
-    "sha256": "e1d045a0963d2519abea25e8fa36e32afc1a4bba024fdbd840062794fc1c2662",
-    "credit": "Oxford Nanopore Technologies; official GridION product photography, independent academic analysis, not endorsement"
-  },
-  {
-    "file": "assets/promethion-showcase.webp",
-    "source": "https://nanoporetech.com/api/assets/f/196663/3840x2160/1b77b4df33/promethion_group_front_elevated.png/m/800x0/filters:format(webp):quality(85)",
-    "downloaded": "2026-11-18",
-    "bytes": 53076,
-    "sha256": "1f44187fbbdd00219a8d47deb23324064070f46a4f06db06da264d286bb2f406",
-    "credit": "Oxford Nanopore Technologies; official PromethION product-family photography, independent academic analysis, not endorsement"
-  },
-  {
-    "file": "assets/ont-intro-video.webp",
-    "source": "https://i.ytimg.com/vi_webp/VxGliKyYuFQ/maxresdefault.webp",
-    "video": "https://www.youtube.com/watch?v=VxGliKyYuFQ",
-    "title": "How Oxford Nanopore sequencing works",
-    "downloaded": "2026-11-18",
-    "bytes": 56180,
-    "sha256": "8cbb0365c968683335ee033c6c64a401a618aa3c761369f1c9d11f89d51f9b3b",
-    "credit": "Oxford Nanopore Technologies / YouTube video thumbnail; linked to the official 64-second film, also embedded on ONT's technology page. Independent academic analysis, not endorsement."
-  },
-  {
     "file": "assets/ont-logo.svg",
     "source": "https://nanoporetech.com/nano-assets/ont-logo.svg",
     "downloaded": "2026-11-14",

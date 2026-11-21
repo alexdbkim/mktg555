@@ -3,8 +3,8 @@ const enabled = name => REFINEMENTS.includes(name);
 const fixed = name => FIXES.includes(name);
 const $ = id => document.getElementById(id);
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-const PAGES = ["intro", "beachhead", "compare", "market", "product", "evidence", "action"];
-const PAGE_NAMES = ["Intro", "Beachhead", "Comparison", "Market signals", "Whole product", "Evidence", "First move"];
+const PAGES = ["beachhead", "compare", "market", "product", "evidence", "action"];
+const PAGE_NAMES = ["Beachhead", "Comparison", "Market signals", "Whole product", "Evidence", "First move"];
 const STAGES = [
   { id: "innovators", label: "Innovators", title: "Explore what is possible", note: "A technically radical mechanism can justify experimentation. It is not, by itself, proof of disruption or demand from routine-service buyers." },
   { id: "visionaries", label: "Early adopters", title: "Pursue a new advantage", note: "A visionary can accept integration work for a novel result. Pragmatists need a dependable whole product and relevant operating references." },
@@ -12,11 +12,6 @@ const STAGES = [
   { id: "conservatives", label: "Late majority", title: "Reduce change and operating risk", note: "Established routines, support and reliable economics matter. Do not infer this stage from funding, publications or device shipments." },
   { id: "skeptics", label: "Laggards", title: "Prefer the established approach", note: "Keeping the current workflow can be rational. An outsourced nanopore result can solve the job without in-house ownership." }
 ];
-const STAGE_X = [80, 225, 480, 655, 825];
-const adoptionY = x => 317 - 263 * Math.exp(-Math.pow((x - 520) / 190, 2) / 2);
-const stageMotionPreference = matchMedia("(prefers-reduced-motion:reduce)");
-let stageAnimationFrame = null;
-let introVideoMessageHandler = null;
 const PARTS = [
   { id: "intake", name: "Sample intake & prep", owner: "Customer / service operator", note: "Validate sample requirements, SOPs, staff time and repeat work.", refs: ["R3", "R6"] },
   { id: "sequence", name: "Sequence the sample", owner: "ONT offering; fit to verify", note: "Choose hardware and consumables for the actual recurring job, volume and usable result—not the largest device.", refs: ["R4"] },
@@ -32,7 +27,7 @@ const LAYERS = [
   ["Potential", "A packaged core service with billing, reporting, training and peer references. Proposed, not an existing integrated offering."]
 ];
 const state = {
-  page: "intro", selected: STRATEGY?.recommendation?.segmentId,
+  page: "beachhead", selected: STRATEGY?.recommendation?.segmentId,
   compareB: Array.isArray(STRATEGY?.segments) ? STRATEGY.segments.find(s => s && typeof s.id==="string" && s.id !== STRATEGY.recommendation?.segmentId)?.id : undefined,
   stage: "pragmatists", map: "curve", barrier: null, layer: 1, buyer: 0, action: 0, challenge: null,
   weights: {}, gates: true, allCriteria: false,
@@ -109,6 +104,7 @@ function validateData(data) {
     if (data.serviceProviders) {const P=data.serviceProviders, ok=l=>Array.isArray(l)&&l.every(r=>Array.isArray(r.refs)&&r.refs.every(id=>sourceIds.has(id))); if(![P.directory,P.roles,P.providers,P.risks,P.outreach].every(ok)) errors.push("Service-provider rows need existing source IDs.");}
     if (!refsOk(M.takeaways)||!refsOk(M.prices)||!refsOk(M.timeline)||!refsOk(M.competitors)||(M.parity&&!refsOk([M.parity]))||!M.channel) errors.push("Market signals rows need existing source IDs.");
   }
+  if (data.knockedDown && (!Array.isArray(data.knockedDown) || data.knockedDown.some(k=>!object(k)||typeof k.label!=="string"||(k.feeds&&!segmentIds.has(k.feeds))||!Array.isArray(k.refs)||k.refs.some(id=>!sourceIds.has(id))))) errors.push("Knocked-down pins need labels, existing segment and source IDs.");
   if (data.adjacencies && (!Array.isArray(data.adjacencies) || data.adjacencies.some(e => !object(e) || !segmentIds.has(e.from) || !segmentIds.has(e.to) || typeof e.label !== "string" || !Array.isArray(e.basis) || e.basis.some(id => !sourceIds.has(id))))) errors.push("Adjacencies require existing segment and source IDs.");
   return errors;
 }
@@ -205,9 +201,9 @@ function fillSelect(id, value, includeAll = false) {
 }
 function routeFromHash() {
   const [page, query = ""] = location.hash.slice(1).split("?");
-  if (!page) return { page: "intro", selected: state.selected };
+  if (!page) return { page: "beachhead", selected: state.selected };
   if (page==="main" && fixed("skip-link")) return {page:state.page,selected:state.selected,compareB:state.compareB};
-  if (!PAGES.includes(page)) { status("Unknown page address. Showing the intro page."); return { page: "intro", selected: state.selected }; }
+  if (!PAGES.includes(page)) { status("Unknown page address. Showing the beachhead page."); return { page: "beachhead", selected: state.selected }; }
   const params=new URLSearchParams(query),id=params.get("segment"),against=params.get("against");
   const selected=id&&segment(id)?id:state.selected;
   const compareB=fixed("comparison-link")&&against&&segment(against)?against:state.compareB!==selected?state.compareB:STRATEGY.segments.find(s=>s.id!==selected).id;
@@ -222,8 +218,6 @@ function restoreSelection(route) {
 }
 function navigate(page, push = true, focus = true) {
   if (!PAGES.includes(page)) return;
-  if (page!=="beachhead") stopStageAnimation();
-  if (page!=="intro") closeIntroVideo();
   hideTooltip(); if ($("detail-dialog").open) $("detail-dialog").close();
   state.page = page;
   document.querySelectorAll(".page").forEach(el => { el.hidden = el.id !== `page-${page}`; });
@@ -237,16 +231,13 @@ function navigate(page, push = true, focus = true) {
   $("page-next").textContent = index === PAGES.length - 1 ? "End of guide" : `Next: ${PAGE_NAMES[index + 1]}`;
   if (push) history.pushState(null, "", hashFor(page));
   if (fixed("sticky-nav")) $("main").style.scrollMarginTop=(document.querySelector(".page-nav").getBoundingClientRect().height+12)+"px";
-  if (focus) { $(`heading-${page}`).focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: "auto" }); }
+  if (focus) { $(`heading-${page}`).focus({ preventScroll: true }); $("main").scrollIntoView({ block: "start", behavior: "auto" }); }
   status(`${PAGE_NAMES[index]}, page ${index + 1} of ${PAGES.length}.`); updateContext();
-  if (page==="intro"&&!stageMotionPreference.matches) playIntroVideo(true);
 }
 function updateContext() {
   if (fixed("comparison-link")) document.querySelectorAll(".page-nav [data-page]").forEach(link=>{link.href=hashFor(link.dataset.page);});
   if (!enabled("shared-context")) return;
-  $("context-ribbon").hidden = state.page==="intro"||state.page==="beachhead";
-  if ($("context-ribbon").hidden) return;
-  $("context-ribbon").className = "context-ribbon";
+  $("context-ribbon").hidden = false; $("context-ribbon").className = "context-ribbon";
   $("context-ribbon").innerHTML = `<span>Exploring <strong>${escapeHTML(shortName(state.selected))}</strong></span><span>Saved hypothesis: <strong>${escapeHTML(shortName(STRATEGY.recommendation.segmentId))}</strong> · Evidence as of ${escapeHTML(STRATEGY.meta?.evidenceDate||"unknown")}; exploring never changes it</span>`;
 }
 function selectSegment(id, updateURL = true) {
@@ -266,24 +257,9 @@ function icon(id) {
   const drawing = { core: '<path d="M3 19V6l9-4 9 4v13M7 9h2m6 0h2M7 13h2m6 0h2M10 19v-3h4v3"/>', biopharma: '<path d="M9 3v6L4 19h16L15 9V3M8 3h8M7 14h10"/>', methyl: '<path d="M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9M8 6h8M8 18h8"/>', small: '<path d="M4 8h16v12H4zM8 8V4h8v4M9 14h6"/>' };
   return `<span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">${drawing[id] || drawing.core}</svg></span>`;
 }
-function decisionContent(s) {
-  const p = presentation(s.id), baseline = s.id === STRATEGY.recommendation.segmentId;
-  return `
-    <p class="eyebrow">${baseline ? "Working beachhead hypothesis" : "Alternative under exploration"}</p>
-    <h2>${escapeHTML(p.short)}</h2>
-    <img src="assets/minion-showcase.webp" alt="ONT MinION with its lid open and flow cell visible; device availability is not evidence of demand" width="800" height="600">
-    <p>${escapeHTML(baseline ? STRATEGY.recommendation.short||STRATEGY.recommendation.call : p.job)}</p>
-    <p class="key-question"><strong>To validate</strong><br>${escapeHTML(p.question || s.scores.target.note)}</p>
-    <div class="decision-links">
-      ${baseline&&STRATEGY.recommendation.short?'<button type="button" class="text-button" data-full-call="1">Full reasoning</button>':""}
-      <button type="button" class="text-button" data-evidence-for="${escapeHTML(s.id)}">Sources (${s.evidenceRefs.length})</button>
-    </div>
-    <p class="caption">${baseline ? "A hypothesis, not a proven winner." : "Saved recommendation has not changed."}</p>`;
-}
 function renderDecision() {
-  $("decision-card").innerHTML = `
-    <div class="decision-content">${decisionContent(segment(state.selected))}</div>
-    <div class="decision-sizer" aria-hidden="true" inert>${STRATEGY.segments.map(s=>`<div class="decision-content">${decisionContent(s)}</div>`).join("")}</div>`;
+  const s = segment(state.selected), p = presentation(s.id), baseline = s.id === STRATEGY.recommendation.segmentId;
+  $("decision-card").innerHTML = `<p class="eyebrow">${baseline ? "Working beachhead hypothesis" : "Alternative under exploration"}</p><h2>${escapeHTML(p.short)}</h2><p>${escapeHTML(p.job)}</p><p class="key-question"><strong>What must be true?</strong><br>${escapeHTML(p.question || s.scores.target.note)}</p>${baseline?`<p class="our-call"><strong>Our call</strong><br>${escapeHTML(STRATEGY.recommendation.short||STRATEGY.recommendation.call)}${STRATEGY.recommendation.short?` <button type="button" class="text-button" data-full-call="1">Read the full reasoning</button>`:""}</p>`:""}<img src="assets/minion.webp" alt="ONT MinION product photograph; device availability is not evidence of demand" width="155" height="92"><button type="button" class="button" data-go="compare">Compare this choice</button><p class="caption">${citations(s.evidenceRefs.slice(0,4))}${s.evidenceRefs.length>4?` <button type="button" class="text-button" data-evidence-for="${escapeHTML(s.id)}">+${s.evidenceRefs.length-4} more sources</button>`:""} <span>${baseline ? "A hypothesis, not a proven winner." : "Saved recommendation has not changed."}</span></p>`;
 }
 function renderCandidates() {
   $("candidate-cards").innerHTML = STRATEGY.segments.map(s => {
@@ -332,7 +308,7 @@ function renderCrossing() {
   if (!A || !box) return;
   const head = A.markers.map(m => `<th scope="col"><button type="button" class="th-help" data-marker="${m.id}" ${tip(m.help)}>${escapeHTML(m.label)}</button></th>`).join("");
   const rows = A.items.map((a, i) => `<tr class="${state.app === a.id ? "row-selected" : ""}"><th scope="row"><button type="button" class="app-row" data-app-open="${a.id}"><span class="app-num ${VERDICTS[a.verdict].cls}">${i + 1}</span>${escapeHTML(a.name)}</button>${a.inScope ? "" : '<span class="scope-tag">outside project scope</span>'}</th><td><span class="verdict ${VERDICTS[a.verdict].cls}">${escapeHTML(VERDICTS[a.verdict].label)}</span></td>${A.markers.map(m => { const v = a.markers[m.id] || "unknown"; return `<td class="mark mark-${v}"><span aria-hidden="true">${MARKS[v][0]}</span><span class="sr-only">${MARKS[v][1]}</span></td>`; }).join("")}<td>${citations(a.refs.slice(0, 3))}</td></tr>`).join("");
-  box.innerHTML = `<div class="section-caption"><h2 id="heading-crossing">${escapeHTML(A.question)}</h2></div><p class="crossing-lede">${escapeHTML(A.framing)}</p><div class="table-wrap market-panel"><table class="signal-table crossing-table"><caption>Moore's markers of a crossed niche, by application (team judgments from cited evidence)</caption><thead><tr><th scope="col">Application</th><th scope="col">Verdict</th>${head}<th scope="col">Key sources</th></tr></thead><tbody>${rows}</tbody></table></div><div class="signal-grid so-what">${A.soWhat.map(s => `<article class="signal-card"><span class="lens-tag">${escapeHTML(s.lens)}</span><p>${escapeHTML(s.text)}</p><p class="caption">${citations(s.refs)}</p></article>`).join("")}</div>`;
+  box.innerHTML = `<div class="section-caption"><h2>${escapeHTML(A.question)}</h2><span>Click an application for evidence for and against.</span></div><p class="crossing-lede">${escapeHTML(A.framing)}</p><div class="table-wrap market-panel"><table class="signal-table crossing-table"><caption>Moore's markers of a crossed niche, by application (team judgments from cited evidence)</caption><thead><tr><th scope="col">Application</th><th scope="col">Verdict</th>${head}<th scope="col">Key sources</th></tr></thead><tbody>${rows}</tbody></table></div><div class="signal-grid so-what">${A.soWhat.map(s => `<article class="signal-card"><span class="lens-tag">${escapeHTML(s.lens)}</span><p>${escapeHTML(s.text)}</p><p class="caption">${citations(s.refs)}</p></article>`).join("")}</div>`;
 }
 function openApp(id, opener) {
   const a = appById(id); if (!a) return;
@@ -342,7 +318,6 @@ function openApp(id, opener) {
   preserveFocus(renderCrossing);
 }
 function drawChart() {
-  stopStageAnimation();
   const svg = $("chasm-chart");
   if (enabled("next-pin-map") && state.map === "pins") { drawPins(); return; }
   if (state.map === "apps" && STRATEGY.applications) { drawApps(); return; }
@@ -354,74 +329,34 @@ function drawChart() {
     installChartButtons();
     return;
   }
-  svg.setAttribute("viewBox","0 0 900 400");
+  const locations = [80, 225, 480, 655, 825];
   const path = (start, end) => {
     let d = "";
-    for (let x = start; x <= end; x += 5) { d += `${x === start ? "M" : "L"}${x},${adoptionY(x).toFixed(1)} `; }
+    for (let x = start; x <= end; x += 5) { const y = 237 - 183 * Math.exp(-Math.pow((x - 520) / 190, 2) / 2); d += `${x === start ? "M" : "L"}${x},${y.toFixed(1)} `; }
     return d;
   };
-  let graph = `<defs><linearGradient id="curve-wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cd3e9" stop-opacity=".55"/><stop offset="1" stop-color="#eaf7fb" stop-opacity=".2"/></linearGradient></defs><path d="${path(340,875)} L875 325 L340 325Z" fill="url(#curve-wash)"/><path d="${path(35,300)}" fill="none" stroke="#80aeba" stroke-width="3"/><path d="${path(340,875)}" fill="none" stroke="#007fa8" stroke-width="3"/><line x1="35" y1="325" x2="875" y2="325" stroke="#d6e5eb"/><rect x="303" y="30" width="34" height="295" fill="#014366" rx="3"/><text x="321" y="179" fill="#fff" text-anchor="middle" font-size="11" letter-spacing="2" transform="rotate(-90 321 179)">THE CHASM</text><text x="165" y="20" fill="#526d79" text-anchor="middle" font-size="11">EXPERIMENTAL / VISIONARY</text><text x="590" y="20" fill="#014366" text-anchor="middle" font-size="11">ROUTINE USE / PRAGMATISTS</text>`;
+  let graph = `<defs><linearGradient id="curve-wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cd3e9" stop-opacity=".55"/><stop offset="1" stop-color="#eaf7fb" stop-opacity=".2"/></linearGradient></defs><path d="${path(340,875)} L875 245 L340 245Z" fill="url(#curve-wash)"/><path d="${path(35,300)}" fill="none" stroke="#80aeba" stroke-width="3"/><path d="${path(340,875)}" fill="none" stroke="#007fa8" stroke-width="3"/><line x1="35" y1="245" x2="875" y2="245" stroke="#d6e5eb"/><rect x="303" y="30" width="34" height="215" fill="#014366" rx="3"/><text x="321" y="139" fill="#fff" text-anchor="middle" font-size="11" letter-spacing="2" transform="rotate(-90 321 139)">THE CHASM</text><text x="165" y="20" fill="#526d79" text-anchor="middle" font-size="11">EXPERIMENTAL / VISIONARY</text><text x="590" y="20" fill="#014366" text-anchor="middle" font-size="11">ROUTINE USE / PRAGMATISTS</text>`;
   STAGES.forEach((stage, i) => {
-    const x = STAGE_X[i], y = adoptionY(x), selected = state.stage===stage.id;
-    const label=`<g class="stage-label" font-weight="${selected?700:400}"><rect class="stage-label-bg" x="${x-65}" y="341" width="130" height="38" rx="16"/>${svgText(stage.label,x,364,19,"#536b76",14)}</g>`;
-    graph += `<g class="chart-node adoption-stage${selected?" is-selected":""}" id="stage-${stage.id}" role="button" tabindex="0" data-stage="${stage.id}" aria-pressed="${selected}" aria-label="${escapeHTML(stage.label)}: ${escapeHTML(stage.note)}" ${tip(stage.note)}><circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#007fa8" stroke-width="2"/>${label}</g>`;
+    const x = locations[i], y = 237 - 183 * Math.exp(-Math.pow((x - 520) / 190, 2) / 2);
+    graph += `<g class="chart-node" id="stage-${stage.id}" role="button" tabindex="0" data-stage="${stage.id}" aria-pressed="${state.stage===stage.id}" aria-label="${escapeHTML(stage.label)}: ${escapeHTML(stage.note)}" ${tip(stage.note)}><circle cx="${x}" cy="${y}" r="${state.stage===stage.id?10:6}" fill="${state.stage===stage.id?"#014366":"#fff"}" stroke="#007fa8" stroke-width="2"/><rect x="${x-66}" y="258" width="132" height="42" rx="6" fill="${state.stage===stage.id?"#e2f5fc":"transparent"}"/>${svgText(stage.label,x,283,19)}</g>`;
   });
-  const selectedX=STAGE_X[STAGES.findIndex(stage=>stage.id===state.stage)];
-  graph += `<circle id="adoption-marker" cx="${selectedX}" cy="${adoptionY(selectedX)}" r="10" fill="#014366" stroke="#007fa8" stroke-width="2" aria-hidden="true" pointer-events="none"/>`;
   svg.innerHTML = graph;
   installChartButtons();
-  $("stage-controls").innerHTML = "";
+  $("stage-controls").innerHTML = enabled("stage-explorer") ? `<div class="stage-controls">${STAGES.map(stage => `<button id="stage-control-${stage.id}" type="button" data-stage="${stage.id}" aria-pressed="${state.stage===stage.id}" ${tip(stage.note)}>${escapeHTML(stage.label)}</button>`).join("")}</div>` : "";
   renderStage();
 }
 function renderStage() {
   const stage = STAGES.find(s => s.id === state.stage);
   $("stage-detail").innerHTML = `<strong>${escapeHTML(stage.title)}.</strong> ${escapeHTML(stage.note)}`;
   document.querySelectorAll("[data-stage]").forEach(node => node.setAttribute("aria-pressed", String(node.dataset.stage === state.stage)));
-  document.querySelectorAll(".adoption-stage").forEach((node,i)=>{
-    const selected=STAGES[i].id===state.stage;
-    node.classList.toggle("is-selected",selected);
-    node.querySelector(".stage-label").setAttribute("font-weight",selected?"700":"400");
-  });
 }
-function stopStageAnimation() {
-  if (stageAnimationFrame!==null) cancelAnimationFrame(stageAnimationFrame);
-  stageAnimationFrame=null;
-  $("stage-detail").style.opacity="";
-}
-function selectStage(id) {
-  const index=STAGES.findIndex(stage=>stage.id===id);
-  if (index===-1) {status("Adoption stage unavailable.");return;}
-  if (state.stage===id) return;
-  const marker=$("adoption-marker"),detail=$("stage-detail");
-  const previousHTML=detail.innerHTML;
-  stopStageAnimation();
-  hideTooltip();
-  state.stage=id;
-  status(STAGES[index].title);
-  if (!marker) {preserveFocus(drawChart);return;}
-  const from=Number(marker.getAttribute("cx")),to=STAGE_X[index];
-  renderStage();
-  if (stageMotionPreference.matches) {
-    marker.setAttribute("cx",to);
-    marker.setAttribute("cy",adoptionY(to));
-    return;
-  }
-  const nextHTML=detail.innerHTML,started=performance.now();
-  detail.innerHTML=previousHTML;
-  let textSwitched=false;
-  const tick=now=>{
-    const elapsed=now-started,progress=Math.min(elapsed/540,1);
-    const eased=(1-Math.cos(Math.PI*progress))/2;
-    const x=from+(to-from)*eased;
-    marker.setAttribute("cx",x);
-    marker.setAttribute("cy",adoptionY(x));
-    const textProgress=Math.min(elapsed/260,1);
-    if (textProgress>=.5&&!textSwitched) {detail.innerHTML=nextHTML;textSwitched=true;}
-    detail.style.opacity=String(Math.abs(1-2*textProgress));
-    if (progress<1) stageAnimationFrame=requestAnimationFrame(tick);
-    else {stageAnimationFrame=null;detail.style.opacity="";}
-  };
-  stageAnimationFrame=requestAnimationFrame(tick);
+function knockedPins(positions) {
+  const K=STRATEGY.knockedDown||[]; if(!K.length) return svgText("Early research applications",105,115,18);
+  let g=svgText("Already knocked down (via partners)",107,42,20,"#014366",11);
+  K.forEach((k,i)=>{const x=107,y=105+i*110,to=k.feeds&&positions[k.feeds];
+    if(to) g+=`<line x1="${x+24}" y1="${y}" x2="${to[0]-32}" y2="${to[1]}" stroke="#8fb7c6" stroke-width="2" marker-end="url(#pin-arrow)"/>`;
+    g+=`<g class="chart-node knocked-pin" role="button" tabindex="0" data-knocked="${i}" aria-label="${escapeHTML(k.label)}, already crossed ${escapeHTML(k.via)}" ${tip(k.link)}><circle cx="${x}" cy="${y}" r="22" fill="#014366"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="15">✓</text>${svgText(k.label,x,y+38,18,"#014366",11)}</g>`;});
+  return g;
 }
 function drawPins() {
   const svg = $("chasm-chart"), positions = { core:[370,130], biopharma:[710,85], methyl:[710,225], small:[355,275] };
@@ -429,17 +364,17 @@ function drawPins() {
   extra.forEach((s,i)=>{positions[s.id]=[350+(i%2)*350,380+Math.floor(i/2)*120];});
   svg.setAttribute("viewBox",`0 0 900 ${Math.max(380,extra.length?480+Math.floor((extra.length-1)/2)*120:380)}`);
   $("map-tabs").innerHTML = mapTabs();
-  let graph = '<defs><marker id="pin-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#007fa8"/></marker></defs><rect x="25" y="22" width="165" height="265" rx="10" fill="#edf6f9"/><rect x="200" y="22" width="35" height="265" fill="#014366" rx="3"/><text x="220" y="155" text-anchor="middle" fill="#fff" font-size="11" transform="rotate(-90 220 155)">THE CHASM</text>'+svgText("Early research applications",105,115,18);
+  let graph = '<defs><marker id="pin-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#007fa8"/></marker></defs><rect x="25" y="22" width="165" height="265" rx="10" fill="#edf6f9"/><rect x="200" y="22" width="35" height="265" fill="#014366" rx="3"/><text x="220" y="155" text-anchor="middle" fill="#fff" font-size="11" transform="rotate(-90 220 155)">THE CHASM</text>'+knockedPins(positions);
   (STRATEGY.adjacencies || []).forEach(edge => {
     const from=positions[edge.from],to=positions[edge.to];
-    if (from && to) graph+=`<line x1="${from[0]+32}" y1="${from[1]}" x2="${to[0]-35}" y2="${to[1]}" stroke="#007fa8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#pin-arrow)"/>`;
+    if (from && to) graph+=`<line x1="${from[0]+32}" y1="${from[1]}" x2="${to[0]-35}" y2="${to[1]}" stroke="#007fa8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#pin-arrow)"/>`+(edge.order&&from&&to?`<circle cx="${(from[0]+to[0])/2}" cy="${(from[1]+to[1])/2}" r="11" fill="#fff" stroke="#007fa8"/><text x="${(from[0]+to[0])/2}" y="${(from[1]+to[1])/2+4}" text-anchor="middle" font-size="11" fill="#007fa8">${edge.order}</text>`:"");
   });
   STRATEGY.segments.forEach(s => {
     const [x,y] = positions[s.id], out=assess(s).excluded;
     graph+=`<g class="chart-node" id="pin-${s.id}" role="button" tabindex="0" data-segment="${s.id}" ${tip(s.job+" Rank is not an expansion path.")} aria-label="${escapeHTML(s.name)}${out?", illustrative ownership counterexample":""}" aria-pressed="${state.selected===s.id}"><circle cx="${x}" cy="${y}" r="27" fill="${state.selected===s.id?"#007fa8":"#e5f4f9"}" stroke="${out?"#9a2737":"#007fa8"}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${state.selected===s.id?"#fff":"#014366"}" font-size="12">${out?"X":(scoreOf(s)?.toFixed(1)||"?")}</text>${svgText(shortName(s.id),x,y+46,24)}</g>`;
   });
   svg.innerHTML=graph;installChartButtons();$("stage-controls").innerHTML="";
-  $("stage-detail").innerHTML=`<strong>Proposed reuse—not proven expansion.</strong> ${(STRATEGY.adjacencies||[]).map((edge,i)=>`<button type="button" class="text-button" data-edge="${i}" ${tip(edge.extra)}>${escapeHTML(edge.label)}</button>`).join(" / ")}<p class="caption">Dashed arrows stay attached to segment IDs. Preference changes never invent new market-entry paths.</p>`;
+  $("stage-detail").innerHTML=`${(STRATEGY.knockedDown||[]).length?`<p><strong>Already knocked down, through partners:</strong> ${(STRATEGY.knockedDown).map((k,i)=>`<button type="button" class="text-button" data-knocked="${i}">${escapeHTML(k.label)}</button>`).join(" / ")}. <strong>Proposed path:</strong> the numbered arrows.</p>`:""}<strong>Proposed reuse—not proven expansion.</strong> ${(STRATEGY.adjacencies||[]).map((edge,i)=>`<button type="button" class="text-button" data-edge="${i}" ${tip(edge.extra)}>${escapeHTML(edge.label)}</button>`).join(" / ")}<p class="caption">Dashed arrows stay attached to segment IDs. Preference changes never invent new market-entry paths.</p>`;
 }
 function installChartButtons() {
   if (!fixed("chart-buttons")) return;
@@ -451,12 +386,6 @@ function installChartButtons() {
     const box=node.getBBox(),button=document.createElement("button");
     button.type="button";button.id=node.id;button.className="chart-hit";
     for(const [key,value] of Object.entries(node.dataset))button.dataset[key]=value;
-    if (button.dataset.stage) {
-      button.addEventListener("pointerenter",()=>node.classList.add("is-hovered"));
-      button.addEventListener("pointerleave",()=>node.classList.remove("is-hovered"));
-      button.addEventListener("focus",()=>node.classList.add("is-focused"));
-      button.addEventListener("blur",()=>node.classList.remove("is-focused"));
-    }
     button.setAttribute("aria-label",node.getAttribute("aria-label")||node.textContent);
     if(node.hasAttribute("aria-pressed"))button.setAttribute("aria-pressed",node.getAttribute("aria-pressed"));
     button.style.cssText=`left:${box.x/view.width*100}%;top:${box.y/view.height*100}%;width:${box.width/view.width*100}%;height:${box.height/view.height*100}%;`;
@@ -475,13 +404,7 @@ function renderBarriers() {
     ["whole", "Complete workflow", "Which prep, compute, reporting and support pieces must work together for an accepted result?"],
     ["compete", "Credible alternative", "When is local ownership preferable to keeping the workflow or buying an outsourced result?"]
   ];
-  const icons = {
-    target: '<circle cx="12" cy="7" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
-    reason: '<path d="M4 8a9 9 0 1 1-1 7M3 4v5h5M12 7v5l3 2"/>',
-    whole: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6h5a3 3 0 0 1 3 3v5M14 18H9a3 3 0 0 1-3-3v-5"/>',
-    compete: '<path d="M12 21V11L5 4M12 11l7-7M4 9V4h5M15 4h5v5"/>'
-  };
-  $("barrier-strip").innerHTML = `<div class="barrier-strip" aria-label="Questions needed to bridge the adoption gap">${barriers.map(([id,name,question]) => `<button id="barrier-${id}" type="button" class="barrier-button" data-barrier="${id}" aria-pressed="${state.barrier===id}" ${tip(question)}><span class="barrier-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg></span><strong>${escapeHTML(name)}</strong><small>Evidence still needed</small></button>`).join("")}</div>${state.barrier ? `<div class="barrier-explanation"><strong>${escapeHTML(barriers.find(b=>b[0]===state.barrier)[2])}</strong><p>${escapeHTML(segment(state.selected).scores[state.barrier].note)} ${citations(segment(state.selected).evidenceRefs)}</p></div>` : ""}`;
+  $("barrier-strip").innerHTML = `<div class="barrier-strip" aria-label="Questions needed to bridge the adoption gap">${barriers.map(([id,name,question]) => `<button id="barrier-${id}" type="button" class="barrier-button" data-barrier="${id}" aria-pressed="${state.barrier===id}" ${tip(question)}>${escapeHTML(name)}<small>Evidence still needed</small></button>`).join("")}</div>${state.barrier ? `<div class="barrier-explanation"><strong>${escapeHTML(barriers.find(b=>b[0]===state.barrier)[2])}</strong><p>${escapeHTML(segment(state.selected).scores[state.barrier].note)} ${citations(segment(state.selected).evidenceRefs)}</p></div>` : ""}`;
 }
 function renderCompare() {
   const a=segment(state.selected),b=segment(state.compareB);
@@ -599,85 +522,11 @@ function renderChallenges() {
 function printBrief() {
   const chosen=segment(state.selected),baseline=segment(STRATEGY.recommendation.segmentId);
   $("print-content").innerHTML=`<h1>ONT research-use beachhead / saved draft</h1><p>Alex Kim and Jayson R. Sumabat. Independent academic work, not ONT endorsement.</p><h2>Saved working hypothesis: ${escapeHTML(baseline.name)}</h2><p>${escapeHTML(STRATEGY.recommendation.call)}</p><p>Exploring ${escapeHTML(chosen.name)}; no evidence or saved recommendation changed.</p><h2>Candidate comparison / current preferences</h2><p>${escapeHTML(rankingMessage())}</p><table><thead><tr><th>Candidate</th><th>Job / alternative</th><th>Illustrative score</th></tr></thead><tbody>${ranking().map(r=>`<tr><td>${escapeHTML(r.s.name)}</td><td>${escapeHTML(r.s.job)}<br>${escapeHTML(r.s.alternative)}</td><td>${r.score===null?"Unassessed":r.score.toFixed(2)}${r.excluded?" / screened":""}</td></tr>`).join("")}</tbody></table><h2>Minimum whole product / proposed owners</h2>${PARTS.map(p=>`<p><strong>${escapeHTML(p.name)}:</strong> ${escapeHTML(p.owner)}. ${escapeHTML(p.note)}</p>`).join("")}${STRATEGY.applications?`<h2>Has ONT already crossed? By application</h2><table><thead><tr><th>Application</th><th>Verdict</th><th>Summary</th></tr></thead><tbody>${STRATEGY.applications.items.map(a=>`<tr><td>${escapeHTML(a.name)}</td><td>${escapeHTML(VERDICTS[a.verdict].label)}</td><td>${escapeHTML(a.summary)}</td></tr>`).join("")}</tbody></table>`:""}${STRATEGY.marketSignals?`<h2>Market signals (${escapeHTML(STRATEGY.marketSignals.scanDate)})</h2><p>${escapeHTML(STRATEGY.marketSignals.headline)}</p><ul>${STRATEGY.marketSignals.takeaways.map(x=>`<li>${escapeHTML(x.text)}</li>`).join("")}</ul><p>${escapeHTML(STRATEGY.marketSignals.channel.question)} ${escapeHTML(STRATEGY.marketSignals.channel.note)}</p>`:""}${STRATEGY.serviceProviders?`<h2>Nanopore service providers</h2><p>${escapeHTML(STRATEGY.serviceProviders.headline)}</p><ul>${STRATEGY.serviceProviders.directory.map(x=>`<li>${escapeHTML(x.figure)} ${escapeHTML(x.label)}</li>`).join("")}${STRATEGY.serviceProviders.roles.map(r=>`<li><strong>${escapeHTML(r.role)}:</strong> ${escapeHTML(r.text)}</li>`).join("")}</ul><p><strong>Proposed outreach:</strong></p><ul>${STRATEGY.serviceProviders.outreach.map(x=>`<li>${escapeHTML(x.text)}</li>`).join("")}</ul>`:""}<h2>First action</h2><p>${escapeHTML(STRATEGY.firstMove)}</p><p>Interview and actual agent before/after runs remain pending. The real shared agent and the full assignment package are separate requirements.</p><h2>Evidence and limitations</h2>${STRATEGY.sources.filter(s=>/^R\d+$/.test(s.id)).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))).map(s=>`<article><h3>[${sourceNumber(s.id)}] ${escapeHTML(s.label)}</h3><p>${escapeHTML(s.type)} / ${escapeHTML(s.date)}<br>${escapeHTML(s.verification)}<br>${escapeHTML(s.limitation)}<br><a href="${escapeHTML(safeURL(s.url))}">${escapeHTML(s.url)}</a></p></article>`).join("")}<h2>What the agent must challenge</h2><ul>${STRATEGY.ignored.map(s=>`<li>${escapeHTML(s)}</li>`).join("")}</ul>`;
-  const intro=$("ont-intro").cloneNode(true);
-  intro.querySelector("iframe")?.remove();
-  intro.querySelector(".ont-video").hidden=false;
-  intro.querySelector("[data-close-intro]").remove();
-  intro.querySelector('[role="status"]').remove();
-  [intro,...intro.querySelectorAll("[id]")].forEach(el=>el.removeAttribute("id"));
-  const heading=document.createElement("h2");
-  heading.append(...intro.querySelector("h1").childNodes);
-  intro.querySelector("h1").replaceWith(heading);
-  const products=$("ont-products").cloneNode(true);
-  products.removeAttribute("id");
-  products.removeAttribute("aria-labelledby");
-  products.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
-  $("print-content").querySelector("h1").after(intro,products);
-}
-function closeIntroVideo() {
-  if (introVideoMessageHandler) window.removeEventListener("message",introVideoMessageHandler);
-  introVideoMessageHandler=null;
-  $("ont-video-player")?.remove();
-  $("ont-video-poster").hidden=false;
-  $("ont-video-close").hidden=true;
-  $("ont-video-error").hidden=true;
-}
-function playIntroVideo(autoplay = false) {
-  if ($("ont-video-player")) {
-    if (!autoplay) return;
-    closeIntroVideo();
-  }
-  const frame=document.createElement("iframe");
-  frame.id="ont-video-player";
-  frame.dataset.autoplay=String(autoplay);
-  frame.title="MinION Mk1D product film — Oxford Nanopore";
-  frame.src=`https://player.vimeo.com/video/1035927800?dnt=1&autoplay=1&muted=${autoplay?1:0}&playsinline=1&title=0&byline=0&portrait=0`;
-  frame.allow="autoplay; fullscreen; picture-in-picture";
-  frame.allowFullscreen=true;
-  frame.referrerPolicy="strict-origin-when-cross-origin";
-  const origin="https://player.vimeo.com";
-  const request=(method,value)=>{
-    if (frame.isConnected) frame.contentWindow.postMessage(value===undefined?{method}:{method,value},origin);
-  };
-  const showError=message=>{
-    if (!frame.isConnected) return;
-    $("ont-video-error").textContent=message;
-    $("ont-video-error").hidden=false;
-  };
-  let startRequested=false;
-  introVideoMessageHandler=event=>{
-    if (event.origin!==origin||event.source!==frame.contentWindow) return;
-    let data=event.data;
-    if (typeof data==="string") {
-      try {data=JSON.parse(data);}
-      catch (error) {console.warn("Invalid Vimeo player message.",error);return;}
-    }
-    if (!data||typeof data!=="object") return;
-    if (autoplay&&!startRequested&&(data.event==="ready"||data.method==="ping")) {
-      startRequested=true;
-      request("setMuted",true);
-    }
-    if (autoplay&&data.method==="setMuted"&&data.value===true) request("play");
-    if (data.event==="play"||data.method==="play") $("ont-video-error").hidden=true;
-    if (data.event==="error"&&["ready","setMuted","play"].includes(data.data?.method)) {
-      showError(data.data.name==="NotAllowedError"
-        ?"This browser blocked autoplay. Press Play in the video, or use View on ONT."
-        :`The product film could not start: ${data.data.message||"use View on ONT to watch it."}`);
-    }
-  };
-  window.addEventListener("message",introVideoMessageHandler);
-  frame.onload=()=>request("ping");
-  frame.onerror=()=>showError("The product film could not load. Check your connection or use View on ONT.");
-  $("ont-video-poster").hidden=true;
-  $("ont-video-close").hidden=false;
-  $("ont-video-shell").append(frame);
-  if (!autoplay) frame.focus({preventScroll:true});
 }
 function renderAll() {
   renderDecision();renderCandidates();drawChart();renderBarriers();renderCrossing();renderCompare();renderWeights();renderProduct();renderLayers();renderBuyer();renderSources();renderMarket();renderAction();renderChallenges();updateContext();
 }
 function resetExploration() {
-  closeIntroVideo();
   if(fixed("reset-complete")){hideTooltip();dismissedAnchor=null;document.querySelectorAll("details").forEach(d=>d.open=false);if($("detail-dialog").open)$("detail-dialog").close();}
   state.selected=STRATEGY.recommendation.segmentId;
   state.compareB=STRATEGY.segments.find(s=>s.id!==state.selected).id;
@@ -693,17 +542,16 @@ function events() {
     if (pinnedHelp && event.target instanceof Element && !event.target.closest("[data-help],#tooltip")) hideTooltip();
     const target=event.target instanceof Element?event.target.closest("button,a,.chart-node"):null;
     if (!target) return;
-    if (target.dataset.playIntro) {event.preventDefault();playIntroVideo();return;}
-    if (target.dataset.closeIntro) {closeIntroVideo();$("ont-video-poster").focus({preventScroll:true});return;}
     if(fixed("skip-link")&&target.classList.contains("skip")){event.preventDefault();hideTooltip();$("main").focus({preventScroll:true});$("main").scrollIntoView({block:"start"});return;}
     if (target.dataset.page) {event.preventDefault();navigate(target.dataset.page);return;}
     if (target.dataset.go) {navigate(target.dataset.go);return;}
     if (target.dataset.segment) {selectSegment(target.dataset.segment);return;}
-    if (target.dataset.stage) {selectStage(target.dataset.stage);return;}
+    if (target.dataset.stage) {state.stage=target.dataset.stage;preserveFocus(drawChart);status(STAGES.find(s=>s.id===state.stage).title);return;}
     if (target.dataset.map) {state.map=target.dataset.map;preserveFocus(drawChart);return;}
     if (target.dataset.app) {state.app=state.app===target.dataset.app?null:target.dataset.app;preserveFocus(()=>{drawChart();renderCrossing();});return;}
     if (target.dataset.evidenceFor) {state.sourceSegment=target.dataset.evidenceFor;state.sourcePage=0;$("source-segment").value=state.sourceSegment;renderSources();navigate("evidence");return;}
     if (target.dataset.fullCall) {openDialog("Our call: full reasoning",`<p>${escapeHTML(STRATEGY.recommendation.call)}</p><p class="caption">A hypothesis until a core purchasing episode is validated. Scores are team judgments.</p>`,target);return;}
+    if (target.dataset.knocked) {const k=STRATEGY.knockedDown[Number(target.dataset.knocked)];openDialog(`${k.label}: already crossed`,`<p>Crossed ${escapeHTML(k.via)}.</p><p>${escapeHTML(k.link)}</p><p class="caption">Team judgment from the by-application view. ${citations(k.refs)}</p>`,target);return;}
     if (target.dataset.appOpen) {openApp(target.dataset.appOpen,target);return;}
     if (target.dataset.marker) {const m=STRATEGY.applications.markers.find(x=>x.id===target.dataset.marker);openDialog(m.label,`<p>${escapeHTML(m.help)}</p>`,target);return;}
     if (target.dataset.source) {showSource(target.dataset.source,target);return;}
@@ -807,10 +655,6 @@ function events() {
   window.addEventListener("beforeprint",printBrief);
   window.addEventListener("afterprint",()=>{$("print-content").replaceChildren();});
   window.addEventListener("resize",positionTooltip);
-  stageMotionPreference.addEventListener("change",()=>{
-    if (stageMotionPreference.matches&&stageAnimationFrame!==null) preserveFocus(drawChart);
-    if (stageMotionPreference.matches&&$("ont-video-player")?.dataset.autoplay==="true") closeIntroVideo();
-  });
   document.addEventListener("scroll",positionTooltip,true);
   const restoreRoute=()=>{const route=routeFromHash();if(route.page===state.page&&route.selected===state.selected&&(!fixed("comparison-link")||route.compareB===state.compareB))return;restoreSelection(route);navigate(route.page,false,true);};
   window.addEventListener("popstate",restoreRoute);window.addEventListener("hashchange",restoreRoute);

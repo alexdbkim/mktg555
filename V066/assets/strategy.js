@@ -1648,59 +1648,11 @@ const STRATEGY = {
         "small",
         "core"
       ]
-    },
-    {
-      "id": "R71",
-      "label": "How nanopore sequencing works (Oxford Nanopore)",
-      "url": "https://nanoporetech.com/platform/technology",
-      "date": "live, accessed 2026-11-18",
-      "type": "Vendor documentation",
-      "verification": "Fetched and read 2026-11-18 for the company introduction",
-      "limitation": "Describes the technology and product range, not comparative performance or buyer demand.",
-      "supports": "DNA/RNA pass through protein nanopores in consumable flow cells; software interprets current changes as sequence. Describes continuous reads, real-time analysis, preparation kits and devices from MinION to PromethION.",
-      "segments": [
-        "core",
-        "biopharma",
-        "methyl",
-        "small"
-      ]
-    },
-    {
-      "id": "R72",
-      "label": "How Oxford Nanopore sequencing works (official one-minute film)",
-      "url": "https://www.youtube.com/watch?v=VxGliKyYuFQ",
-      "date": "2026-06-08",
-      "type": "Vendor video",
-      "verification": "Checked 2026-11-18: video ID matches ONT's technology page; YouTube oEmbed confirms the official channel and title; video page reports a 64-second runtime.",
-      "limitation": "Vendor introduction, not independent evidence of performance or demand. Watching requires internet access.",
-      "supports": "Background technology explainer; the Intro panel now uses the MinION product film in R73.",
-      "segments": [
-        "core",
-        "biopharma",
-        "methyl",
-        "small"
-      ]
-    },
-    {
-      "id": "R73",
-      "label": "MinION Mk1D product film (Oxford Nanopore)",
-      "url": "https://nanoporetech.com/products/sequence/minion",
-      "date": "product page accessed 2026-11-20; film uploaded 2024-12-04",
-      "type": "Vendor video",
-      "verification": "Fetched 2026-11-20: ONT's MinION page embeds Vimeo video 1035927800. Vimeo oEmbed and player metadata identify Oxford Nanopore, the title MinION Mk1D Web edit and a 33-second runtime.",
-      "limitation": "Product showcase, not independent evidence of performance or buyer demand. Playback requires internet access.",
-      "supports": "Official MinION product film used in the Intro panel; replaces the linked YouTube thumbnail.",
-      "segments": [
-        "core",
-        "biopharma",
-        "methyl",
-        "small"
-      ]
     }
   ],
   "meta": {
     "schemaVersion": 2,
-    "datasetId": "ONT-2026-11-18-company-introduction",
+    "datasetId": "ONT-2026-11-18-next-pins",
     "status": "illustrative",
     "evidenceDate": "2026-11-18"
   },
@@ -1708,25 +1660,32 @@ const STRATEGY = {
     {
       "from": "core",
       "to": "methyl",
-      "label": "Core service -> a native/phased epigenetics job",
-      "leverage": "Same institutional buyer, new application / whole-product reuse",
-      "extra": "Modification calling, independent concordance, reporting and an actual recurring user job.",
+      "label": "1. Core service -> methylation-enabled WGS for core users",
+      "leverage": "Same institutional buyer, same run and consumable; matches ONT's named research priority",
+      "extra": "ONT names research WGS with methylation as its priority (Nov 2026) and is publishing methylation protocols, so the whole product for this pin is being built. Needs model-version guidance and concordance with bisulfite or EM-seq; PacBio Vega now also calls 5hmC.",
       "basis": [
         "R3",
         "R5",
-        "R7"
-      ]
+        "R7",
+        "R56",
+        "R57",
+        "R58"
+      ],
+      "order": 1
     },
     {
       "from": "core",
       "to": "biopharma",
-      "label": "Core research service -> research construct team",
+      "label": "2. Core research service -> research construct teams",
       "leverage": "Channel/reference hypothesis, not automatic whole-product transfer",
-      "extra": "Demonstrate research-team demand and purchasing autonomy; an external core service competes with their in-house ownership.",
+      "extra": "Demonstrate research-team demand and purchasing autonomy; an external core service competes with their in-house ownership. Mail-in providers (Eurofins, GENEWIZ, GenScript) already sell construct and AAV checks to these teams, so a core competes with them here too.",
       "basis": [
         "R2",
-        "R6"
-      ]
+        "R6",
+        "R64",
+        "R66"
+      ],
+      "order": 2
     }
   ],
   "presentation": {
@@ -2811,5 +2770,32 @@ const STRATEGY = {
       }
     ],
     "note": "Directory counts are from a full read on Nov 18, 2026. Provider rows are a selection, not a census. Outreach items are the team's proposals, not findings."
-  }
+  },
+  "knockedDown": [
+    {
+      "id": "plasmid",
+      "label": "Routine plasmid checks",
+      "via": "through mail-in service providers",
+      "feeds": "core",
+      "link": "Users already trust nanopore plasmid results; cores must match or exceed that expected product.",
+      "refs": [
+        "R54",
+        "R63",
+        "R70",
+        "R37"
+      ]
+    },
+    {
+      "id": "surveillance",
+      "label": "Outbreak surveillance",
+      "via": "through partner workflows in decentralized settings",
+      "feeds": null,
+      "link": "A crossed pin, but in public-health labs rather than research cores; it doesn't feed the core pin directly.",
+      "refs": [
+        "R32",
+        "R33",
+        "R34"
+      ]
+    }
+  ]
 };
