@@ -1621,3 +1621,34 @@ One entry per map source, as of **V069 (2026-11-20)**. Follow `SOURCE_DOCUMENTAT
 - Supports: Certification is being replaced by an application-focused training menu; existing certifications honoured.
 - Limits: Snippet only; can't carry a score change on its own.
 - Cited in map: 1
+
+## V070 interface sources carried over from the visual revision
+
+These records were R71-R73 in the visual branch's V066. They are R98-R100 here so V069's research citations keep their original meanings. The recorded reads below are carried over, not new source audits performed during this integration. None changes a score or recommendation.
+
+### R98 — How nanopore sequencing works (Oxford Nanopore)
+- URL: https://nanoporetech.com/platform/technology
+- Publisher / page date / type: Oxford Nanopore / undated / Vendor documentation
+- Access: Fetched and read 2026-11-18 for the company introduction.
+- What it says: DNA/RNA molecules pass through protein nanopores in consumable flow cells. Software interprets electrical-current changes as sequence. Describes continuous reads, real-time analysis and devices from MinION to PromethION.
+- Map claims that rest on it: Intro's description of DNA/RNA sequencing and product scale — Confirmed by the recorded vendor description.
+- Limits: Does not establish comparative performance or buyer demand.
+- Verification string: Fetched and read 2026-11-18 for the company introduction
+
+### R99 — How Oxford Nanopore sequencing works (official one-minute film)
+- URL: https://www.youtube.com/watch?v=VxGliKyYuFQ
+- Publisher / page date / type: Oxford Nanopore Technologies / 2026-06-08 / Vendor video
+- Access: Metadata and official-page video reference checked 2026-11-18; not an independent performance study.
+- What it says: The video's title and channel identify ONT's technology explainer. The official technology page uses the same video ID; runtime was reported as 64 seconds.
+- Map claims that rest on it: Background technology explainer provenance — Confirmed by the recorded official-page reference and metadata. Intro now uses R100 instead.
+- Limits: Vendor introduction, not independent performance or demand evidence. Watching needs internet access.
+- Verification string: Checked 2026-11-18: video ID matches ONT's technology page; YouTube oEmbed confirms the official channel and title; video page reports a 64-second runtime.
+
+### R100 — MinION Mk1D product film (Oxford Nanopore)
+- URL: https://nanoporetech.com/products/sequence/minion
+- Publisher / page date / type: Oxford Nanopore / product page undated; film uploaded 2024-12-04 / Vendor video
+- Access: Product page and Vimeo metadata fetched 2026-11-20; inline-player behavior inspected in the visual session.
+- What it says: ONT's MinION page embeds Vimeo video 1035927800. Metadata identifies Oxford Nanopore, the title MinION Mk1D Web edit and a 33-second runtime.
+- Map claims that rest on it: Intro's official MinION product film and duration — Confirmed by the recorded page reference and metadata.
+- Limits: A product showcase, not independent performance or demand evidence. Playback requires internet access; the app preview can block autoplay even when muted.
+- Verification string: Fetched 2026-11-20: ONT's MinION page embeds Vimeo video 1035927800. Vimeo oEmbed and player metadata identify Oxford Nanopore, the title MinION Mk1D Web edit and a 33-second runtime.
