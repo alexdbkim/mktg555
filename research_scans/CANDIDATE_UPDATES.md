@@ -141,3 +141,22 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 - **Core-adoption timeline / platform choice:** add {UCSD CMI, ONT PromethION 24 + ONT training, aiming for provider status, 2026-11-09, SCAN-01}; {Monash MGBP (ONT-listed provider), adds PacBio Vega, 2025-10 / launch 2026-03, snippet, SCAN-03}; {Yale Keck, Sanger only, $2–4, 1-day, SCAN-04}.
 - **Plasmid price table:** add comparison row {Yale Keck Sanger, $2.00/well, $4.00/tube, 1 business day, ABI 3730xL, SCAN-04}.
 - **Vendor content-mix tally (from 11-18):** add {AMP 2026 workshops: oncology 1, rare disease 1, plasmid/core 0}.
+
+## 2026-11-21
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].scores.reason.note | "…Sanger exits continue…" (plus 11-18/11-19 additions) | Add: "Commercial Sanger is shrinking too: Azenta (GENEWIZ) says lower Sanger revenue drove its Multiomics organic decline in Q4 FY2026 (Nov 10, 2026) and dragged on the full year." | SCAN-20261121-01 | high (primary filing, fetched) |
+| 2 | serviceProviders.providers (GENEWIZ/Azenta entry or note) | GENEWIZ listed as offering nanopore plasmid services; absent from ONT directory | Add: "Azenta's Oct 2026 investments (SynPlexity acquisition, Elegen licence) go to gene synthesis, not long-read sequencing." | SCAN-20261121-02 | high (fetched) |
+| 3 | segments[core].scores.price.note | (current; mail-in $15 vs core recharges) | Add Purdue as another ONT-equipped core above mail-in price: "Purdue Genomics Core WideSeq full plasmid $21 internal (rate page last modified Sep 2025)." Supports the expert-led framing; no score change. | SCAN-20261121-03 | medium (fetched, but page date is 2025 and platform not explicit) |
+| 4 | serviceProviders.directory | 44 listings; US figure footnoted per 11-19 item 2 | Re-confirmed 44 on 2026-11-21 (3 US + Plasmidsaurus Americas, 5 Canada). No change needed beyond 11-19 item 2. | SCAN-20261121-04 | high |
+| 5 | segments[biopharma].scores.target.note | ONT BioPharma +30.4% FY2025 to £18.1m, 8.1% of revenue | Optionally update with H1 2026: £9.5m (8%) vs £7.6m H1 2025, only after confirming on ONT's H1 2026 RNS. | SCAN-20261121-05 | low (paywalled snippet) |
+| 6 | segments[core].scores.compete.note | (current) | Optional context: "Element VITARI ($689k, H2 2026 shipping) adds another short-read option competing for core capital budgets." | SCAN-20261121-06 | low (snippet) |
+
+**Status note:** nothing earlier is superseded. Item 1 strengthens 11-18 item 5 and balances 11-19 item 4 (Yale): Sanger is cheap where it survives, but total Sanger demand is falling.
+
+### Proposed content blocks (data, not code)
+
+- **Plasmid price table:** add {Purdue Genomics Core WideSeq, $21.00 internal, external not shown, platform not stated (core runs ONT GridION/PromethION 2 Solo), last modified 2025-09-08, SCAN-03}.
+- **Core-adoption timeline / platform choice:** add {Purdue Genomics Core, ONT GridION + PromethION 2 Solo + Element AVITI, no Sanger on rate card, not in ONT provider directory, SCAN-03}.
+- **Market signals:** add {Azenta FY2026 Q4, Sanger revenue declining at GENEWIZ parent; investing in gene synthesis, 2026-11-10, SCAN-01/-02}.
