@@ -3,21 +3,25 @@
 ## What changed since V065
 
 - Adds a plain-English ONT introduction as the first top-level tab, **Intro**, and the default opening page. Beachhead is now the second tab and starts directly with the strategic decision.
-- Updates all seven page positions, Previous/Next navigation and deep links; the segment context ribbon stays hidden on Intro.
+- Updates all seven page positions, Previous/Next navigation and deep links; the segment context ribbon stays hidden on Intro and Beachhead.
 - Page navigation returns to the document top so the masthead stays visible above the tabs, while keyboard focus still moves to the destination heading.
 - Shortens the introduction to a company summary and the marketing question.
 - Explicitly frames the Intro question around crossing the chasm and selecting ONT's next research-use beachhead, with the whole product as the condition for adoption. The blended highlight panel sits directly below the heading and stays aligned with the checkpoint's targeting and adoption-barrier challenge.
-- Uses a dark blue, two-column visual module with the official ONT film "How Oxford Nanopore sequencing works" (64 seconds), verified against ONT's technology page and YouTube metadata.
-- Saves the film thumbnail locally, with source and hash in `assets/attribution.json`. The video opens on YouTube rather than relying on an embed that can be blocked in local-file previews. No third-party requests occur on page load; watching requires internet access.
+- Uses a dark blue, two-column visual module with ONT's official 33-second MinION Mk1D product film, verified against the MinION page and Vimeo metadata (video 1035927800).
+- Opening Intro loads the Vimeo film inline and autoplays it muted, with its privacy option (`dnt=1`). Reduced-motion preferences keep the locally saved poster until manual playback. Watching requires internet access; View on ONT provides an official-page fallback. Closing the video, leaving Intro or resetting unloads the player.
+- Playback waits for Vimeo's ready acknowledgement, confirms mute before requesting Play, and starts fresh when Intro is reopened. Player errors are shown beside the fallback link rather than silently ignored.
 - Stacks copy and media on mobile. The printed brief retains the video title and URL instead of the large thumbnail.
 - Adds a three-card product showcase below the Intro module: MinION, GridION and PromethION, using official ONT images fetched November 18 and direct product-page links. Image sources and hashes are included in `assets/attribution.json`. Cards stack on mobile. The printed brief keeps the product names, descriptions and links without large images.
 - Adds restrained CSS-only motion: 240 ms page fades, 360 ms product-card entrances staggered by 60 ms, and a 20% product-image zoom with a slight lift on hover or keyboard focus. Effects do not loop, respect reduced-motion preferences, and stay out of print.
 - Moves the working beachhead hypothesis to the left of the adoption chart, preserving the wider chart column. On mobile, the hypothesis comes first.
 - The Beachhead decision card reuses Intro's updated MinION product photograph.
-- Simplifies Beachhead's default view to the selected hypothesis, chart and candidate choices. The hypothesis summary and validation question remain visible without an expander; the redundant Compare button and repeated labels are removed. Compact Full reasoning and Sources links retain access to the full explanation and evidence. Adoption questions and the application evidence table remain expandable. The two main cards no longer stretch to the same height, and adoption-stage labels appear only once. No analysis, scores or strategy data are removed.
+- Simplifies Beachhead's main view to the selected hypothesis, chart and candidate choices. The hypothesis summary and validation question remain visible; compact Full reasoning and Sources links retain access to detail. Adoption questions and the application evidence table are permanently open, without fold controls. Adoption cards use large centered icons, solid borders and centered labels. The unclear "Click an application" instruction is removed. The two main cards match heights when side by side, and adoption-stage labels appear only once. No analysis, scores or strategy data are removed.
 - Embeds stage labels in the graph beneath their markers, without a separate row of boxes. The selected label is emphasized; existing native button overlays keep stages clickable and keyboard-operable.
-- Adds subtle link-colored underlines to stage labels. Hover and keyboard focus strengthen the underline and marker outline without adding boxes or motion.
-- R71 adds the technology overview to the Evidence page; R72 adds the official film. Both were checked November 18, 2026.
+- Stage labels use soft, embedded pill buttons instead of underlines. Hover, focus and selection subtly highlight the pill and marker. Selecting a stage moves the active dot along the curve over 540 ms and fades the explanation out/in over 260 ms. Rapid clicks retarget from the current dot position; changing pages or chart modes cancels motion. Reduced-motion preferences switch stages immediately.
+- Makes the adoption curve 25% taller to use more of the matched card height, with stage markers and click targets using the same geometry. Label sizes stay unchanged.
+- Reserves the height of the tallest candidate's decision content at each screen width, keeping the hypothesis and chart stable when candidates change. Invisible, inert sizing copies preserve responsive wrapping without exposing duplicate content to assistive technology.
+- The application-crossing introduction spans the full available width, without its earlier 900-pixel cap.
+- R71 adds the technology overview and R72 the earlier technology explainer (checked November 18). R73 records the MinION product film used in Intro, checked November 20.
 - Included in the offline folder, single-file export and printed decision brief. Scores and the recommendation are unchanged.
 
 **Rebuild the single file:** `python3 -I tools/bundle_single_html.py V066 V066/beachhead_map_single.html`.

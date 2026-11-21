@@ -1673,7 +1673,23 @@ const STRATEGY = {
       "type": "Vendor video",
       "verification": "Checked 2026-11-18: video ID matches ONT's technology page; YouTube oEmbed confirms the official channel and title; video page reports a 64-second runtime.",
       "limitation": "Vendor introduction, not independent evidence of performance or demand. Watching requires internet access.",
-      "supports": "Visual introduction to nanopore sequencing, linked from the company introduction.",
+      "supports": "Background technology explainer; the Intro panel now uses the MinION product film in R73.",
+      "segments": [
+        "core",
+        "biopharma",
+        "methyl",
+        "small"
+      ]
+    },
+    {
+      "id": "R73",
+      "label": "MinION Mk1D product film (Oxford Nanopore)",
+      "url": "https://nanoporetech.com/products/sequence/minion",
+      "date": "product page accessed 2026-11-20; film uploaded 2024-12-04",
+      "type": "Vendor video",
+      "verification": "Fetched 2026-11-20: ONT's MinION page embeds Vimeo video 1035927800. Vimeo oEmbed and player metadata identify Oxford Nanopore, the title MinION Mk1D Web edit and a 33-second runtime.",
+      "limitation": "Product showcase, not independent evidence of performance or buyer demand. Playback requires internet access.",
+      "supports": "Official MinION product film used in the Intro panel; replaces the linked YouTube thumbnail.",
       "segments": [
         "core",
         "biopharma",

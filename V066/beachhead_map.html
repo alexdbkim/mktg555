@@ -39,13 +39,15 @@
           <a class="ont-intro-source" href="https://nanoporetech.com/platform/technology">Explore the technology <span aria-hidden="true">&rarr;</span></a>
         </div>
         <figure class="ont-intro-media">
-          <a class="ont-video" href="https://www.youtube.com/watch?v=VxGliKyYuFQ" target="_blank" rel="noopener noreferrer" aria-label="Watch How Oxford Nanopore sequencing works, a one-minute official video (opens YouTube in a new tab)">
-            <img src="assets/ont-intro-video.webp" alt="Molecular illustration of DNA passing through a nanopore, from ONT's introduction video" width="1280" height="720">
-            <span class="ont-video-duration" aria-hidden="true">01:04</span>
-            <span class="ont-video-play" aria-hidden="true"></span>
-            <span class="ont-video-label">Watch on YouTube <span aria-hidden="true">&nearr;</span></span>
-          </a>
-          <figcaption>How Oxford Nanopore sequencing works <span>Official ONT film &middot; internet required</span></figcaption>
+          <div id="ont-video-shell" class="ont-video-shell">
+            <a id="ont-video-poster" class="ont-video ont-product-film" data-play-intro="1" href="https://nanoporetech.com/products/sequence/minion" target="_blank" rel="noopener noreferrer" aria-label="Play ONT's MinION Mk1D product film within this page">
+              <img src="assets/minion-showcase.webp" alt="Official ONT MinION product photograph, with the lid open and flow cell visible" width="800" height="600">
+              <span class="ont-video-duration" aria-hidden="true">00:33</span>
+              <span class="ont-video-play" aria-hidden="true"></span>
+              <span class="ont-video-label">Play product film <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </div>
+          <figcaption>MinION Mk1D in action <span>Official ONT product film &middot; internet required</span><span class="ont-video-actions"><a href="https://nanoporetech.com/products/sequence/minion" target="_blank" rel="noopener noreferrer">View on ONT</a><button id="ont-video-close" type="button" data-close-intro="1" hidden>Close video</button></span><span id="ont-video-error" role="status" hidden></span></figcaption>
         </figure>
       </section>
       <section id="ont-products" class="ont-products" aria-labelledby="heading-ont-products">
@@ -71,7 +73,7 @@
       </section>
     </section>
     <section id="page-beachhead" class="page" aria-labelledby="heading-beachhead" hidden>
-      <header class="page-heading"><p class="eyebrow">The strategic decision</p><h1 id="heading-beachhead" tabindex="-1">Where should ONT cross the chasm?</h1><p>Choose a specific research job—not everyone who could use a sequencer.</p></header>
+      <header class="page-heading"><p class="eyebrow">The strategic decision</p><h1 id="heading-beachhead" tabindex="-1">Where should ONT cross the chasm?</h1></header>
       <div class="beachhead-grid">
         <aside class="decision-card" id="decision-card"></aside>
         <article class="visual-card">
@@ -85,14 +87,13 @@
       <div class="section-caption"><h2>Scout the possible beachheads</h2><span>Click, focus or tap to explore.</span></div>
       <div id="candidate-cards" class="candidate-grid"></div>
       <div class="beachhead-deepdives">
-        <details id="adoption-checklist" class="beachhead-disclosure">
-          <summary>What could block adoption? <small>Buyer, demand, workflow and alternatives</small></summary>
+        <section id="adoption-checklist" class="beachhead-analysis" aria-labelledby="heading-adoption-checklist">
+          <header class="analysis-heading"><h2 id="heading-adoption-checklist">What could block adoption?</h2><p>Buyer, demand, workflow and alternatives</p></header>
           <div id="barrier-strip"></div>
-        </details>
-        <details id="application-analysis" class="beachhead-disclosure">
-          <summary>Has ONT already crossed? <small>Application-by-application evidence</small></summary>
+        </section>
+        <section id="application-analysis" class="beachhead-analysis" aria-labelledby="heading-crossing">
           <div id="app-crossing" class="app-crossing"></div>
-        </details>
+        </section>
       </div>
     </section>
     <section id="page-compare" class="page" aria-labelledby="heading-compare" hidden>
