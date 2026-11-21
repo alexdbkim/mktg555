@@ -63,7 +63,7 @@ The repository holds research, a checkpoint draft, and an [interactive beachhead
 
 ### Incremental HTML revisions
 
-**Current recommended version: [V063 - by-application chasm view, verified sources, Levitt per segment](V063/beachhead_map.html)** ([single-file copy for Canvas](V063/beachhead_map_single.html); [what to do next](V063/FEEDBACK.md)). Earlier snapshots are preserved for comparison, not recommended over the latest version.
+**Current recommended version: [V070 - V069 research with the refined interface](V070/beachhead_map.html)** ([single-file copy for Canvas](V070/beachhead_map_single.html); [what to do next](V070/FEEDBACK.md)). Earlier snapshots are preserved for comparison, not recommended over the latest version.
 
 [RevisionPlan-1114.md](RevisionPlan-1114.md) is the task/idea menu. **The original `beachhead_map.html` is preserved.** Each folder below is a cumulative, independently openable revision: open its `beachhead_map.html` directly in a browser, or copy the entire folder elsewhere. Local images, fonts, scripts, styles, research notes and asset attribution are included; no server or application install is required. `revision.json` records the single added aspect and cumulative history.
 
@@ -193,3 +193,11 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
 - **Score notes condensed** to claim, evidence and implication. The full dated notes are kept in `context_mds/score_notes_history.md`.
 - **New "Where Moore's model strains for ONT" section** on the What we learned page: five places the model didn't fit and what we did about each.
 - **Source audit:** 46 weakly verified sources re-read; 24 corrected. Per-source documentation is in `agent_sources/source_register.md`, rules in `agent_sources/SOURCE_DOCUMENTATION.md`. Sources R80–R97 added.
+
+### Integrated research and visuals: V070
+
+[Open V070](V070/beachhead_map.html) | [Single-file version](V070/beachhead_map_single.html) | [Integration details](V070/FEEDBACK.md)
+
+Combines main's V069 (`63cf1f1`) with the earlier visual V066 interface retained in V070. V069's expert-led core-provider recommendation, updated scores and sources, price-parity findings, next-pin map and **What we learned** page are preserved. The eight-tab interface retains Intro, the product showcase and MinION film, stable-height Beachhead cards, open analysis sections, centered icons, subtle motion and reduced-motion support.
+
+Research sources R1–R97 keep their meanings; interface sources are R98–R100. V066 follows main's snapshot, while V070 retains the combined research and visual work. Scores remain team judgments and the interview remains pending; this integration does not invent new research or agent results.
