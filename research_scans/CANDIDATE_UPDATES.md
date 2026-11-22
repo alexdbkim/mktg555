@@ -160,3 +160,23 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 - **Plasmid price table:** add {Purdue Genomics Core WideSeq, $21.00 internal, external not shown, platform not stated (core runs ONT GridION/PromethION 2 Solo), last modified 2025-09-08, SCAN-03}.
 - **Core-adoption timeline / platform choice:** add {Purdue Genomics Core, ONT GridION + PromethION 2 Solo + Element AVITI, no Sanger on rate card, not in ONT provider directory, SCAN-03}.
 - **Market signals:** add {Azenta FY2026 Q4, Sanger revenue declining at GENEWIZ parent; investing in gene synthesis, 2026-11-10, SCAN-01/-02}.
+
+## 2026-11-22
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | marketSignals (NIH funding entry) | CR at FY26 levels to Dec 11; FY27 unresolved; House roughly flat | Add: "Senate FY27 Labor-HHS draft (Nov 16): NIH $48.99bn, about $500m above FY26; indirect-cost restrictions kept; out-year obligations for multiyear awards capped at FY25 level, which may mean fewer new grants. Draft only; CR still ends Dec 11." | SCAN-20261122-01, -02 | medium (secondary summary, fetched; bill text not read) |
+| 2 | segments[core].scores.target.note | (current; grant pressure on core budgets) | Soften the funding-pressure wording: "Senate draft would keep NIH flat-to-up and protect indirect costs; the risk shifts to fewer new awards rather than budget cuts." No score change until Dec 11 outcome. | SCAN-20261122-01 | low–medium |
+| 3 | segments[core].gaps (vendor content mix, from 11-18/11-19) | ONT Nov content: methylation, biopharma, oncology; none for cores | Extend: "ONT's new CMCO (Oct 2026) frames the opportunity as Research, Clinical, BioPharma; recent newsroom items are clinical/rare disease. No sign yet of ONT marketing investment in core services." | SCAN-20261122-04, -05 | medium (fetched; newsroom items undated) |
+| 4 | recommendation (first move) / serviceProviders | (current) | Add: "ONT has a new US-based Chief Business Development Officer for strategy and partnerships from Jan 4, 2027: the natural owner of a US core provider-programme push." | SCAN-20261122-03 | medium (fetched brief; remit beyond 'partnerships' not stated) |
+| 5 | segments[core].scores.whole.note (or evidence) | (current; includes UCSD CMI, Dartmouth, MGH) | Add: "NCI's CCR Genomics Core runs ONT whole-plasmid sequencing with its own DNAnexus QC app built on ONT's wf-clone-validation: the bioinformatics piece of the core whole product exists in practice." | SCAN-20261122-06 | high on the facts (fetched); one site |
+| 6 | segments[biopharma].scores.compete.note | (current) | Optional context: "PacBio–Verily (Oct 2026) adds a data/AI platform layer to HiFi for clinico-genomic datasets." | SCAN-20261122-07 | medium (fetched mirror of vendor release) |
+| 7 | serviceProviders.providers (GENEWIZ note) | (current, plus 11-21 synthesis item) | Add: "GENEWIZ sells long-read WGS on both PacBio and ONT." | SCAN-20261122-09 | low (snippet) |
+
+**Status note:** nothing earlier is superseded. Item 2 qualifies (does not reverse) earlier funding-pressure items (11-15, 11-16) pending the Dec 11 outcome.
+
+### Proposed content blocks (data, not code)
+
+- **Plasmid price table:** add {Plasmidsaurus ZeroPrep (colony/culture input), $20/sample, E. coli only, ≤25 kb, snippet, SCAN-08}.
+- **Core-adoption timeline / platform choice:** add {NCI CCR Genomics Core, ONT whole-plasmid + DNAnexus QC app (wf-clone-validation), undated, SCAN-06}.
+- **Market signals:** add {Senate FY27 Labor-HHS draft, NIH $48.99bn, 2026-11-16, SCAN-01}; {ONT hires US CBDO for partnerships, starts 2027-01-04, SCAN-03}.
