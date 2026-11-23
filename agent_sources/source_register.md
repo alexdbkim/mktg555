@@ -1193,6 +1193,7 @@ One entry per map source, as of **V069 (2026-11-20)**. Follow `SOURCE_DOCUMENTAT
 - Date / type: live, accessed 2026-11-18 / Vendor directory
 - Access: Fetched 2026-11-18; all 44 listings read
 - Access: Full read 2026-11-21, daily scan (subagent fetch): still 44 listings, no additions or removals; 3 tagged United States (Angstrom Innovation, Renew Biotechnologies, UCSD CMI) plus Plasmidsaurus tagged "Americas"; 5 tagged Canada. Page is JS-driven, so a single fetch may miss late-loaded cards.
+- Access: Full read 2026-11-23, daily scan (subagent fetch): still 44 listings, unchanged; same 3 United States tags (Angstrom Innovation, Renew Biotechnologies, UCSD CMI) plus Plasmidsaurus (Americas) and 5 Canada; no new US core since UCSD CMI (Nov 9).
 - Supports: 44 listings: about half academic, hospital or public institutes; 4 in the US, one of them academic. Eurofins, GenScript and GENEWIZ are absent. Providers can buy workflow training and show a 'Workflow-Trained' badge.
 - Limits: Listing is opt-in; it is not a complete map of who sells ONT-based services.
 - Cited in map: 23
