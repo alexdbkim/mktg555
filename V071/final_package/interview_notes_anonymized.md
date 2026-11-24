@@ -1,12 +1,10 @@
 # Interview 1: notes written from memory (anonymized)
 
-> **Status: not a transcript.** The call was not recorded, and the live transcript could not be recovered. These are Jayson's notes of the main points, written down from memory on Nov 23, 2026. They paraphrase what the participant said; none of it is a verbatim quote. Treat every point as **one person's view**.
->
-> **Still to fill:** **[date]**, the interview date, and **[length]**.
+> **Status: not a transcript.** The call was not recorded, and the live transcript could not be recovered. These are Jayson's notes of the main points, written down from memory the same day (Nov 23, 2026). They paraphrase what the participant said; none of it is a verbatim quote. Treat every point as **one person's view**.
 >
 > **Anonymization:** the participant is identified by role only. Their lab is not named: a named nanopore lab plus "classmate" would identify them.
 
-**Participant:** An academic nanopore researcher who uses ONT's platform and also builds custom nanopores (an expert in the field), and a classmate in MKTG 555. **Interviewer:** Jayson. **Date:** [date]. **Format:** Zoom, about [length] minutes. **Consent:** given, for use in this class project, identified by role only.
+**Participant:** An academic nanopore researcher who uses ONT's platform and also builds custom nanopores (an expert in the field), and a classmate in MKTG 555. **Interviewer:** Jayson. **Date:** Nov 23, 2026. **Format:** Zoom, about 45 minutes. **Consent:** given, for use in this class project, identified by role only.
 
 ## What the participant said (paraphrased)
 

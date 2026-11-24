@@ -2,13 +2,13 @@
 
 > **Final package item 4.** Draft written Nov 23, 2026 from `interview_notes_anonymized.md`. Jayson leads; both interpret. Edit it into your own words before submitting.
 >
-> **Still to fill:** the interview date. Consent was given for use in this class project, identified by role only.
+> Consent was given for use in this class project, identified by role only.
 >
 > **Labels:** everything below reflects **one person**, recalled from memory because the call wasn't recorded. Where we read more into it than they said, the line is marked *(our inference)*.
 
 ## Participant
 
-An academic nanopore researcher who uses Oxford Nanopore's platform and also builds custom nanopores, so an expert in the field. They are also a classmate in MKTG 555. The interview was on [date] over Zoom. It was not recorded, and the live transcript couldn't be recovered, so the notes were written down from memory afterward.
+An academic nanopore researcher who uses Oxford Nanopore's platform and also builds custom nanopores, so an expert in the field. They are also a classmate in MKTG 555. The interview was on Nov 23, 2026, over Zoom, and lasted about 45 minutes. It was not recorded, and the live transcript couldn't be recovered, so the notes were written down from memory afterward.
 
 ## How to weigh this interview
 
