@@ -202,3 +202,24 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 - **Whole-product comparison (mail-in vs core):** add a deliverables row listing Eurofins' outputs (HTML report, consensus FASTA/FASTQ, annotated GenBank, per-base clonal purity, feature table, aligned raw reads; pod5 only on Premium), SCAN-03.
 - **Market signals:** add {Illumina 5-Base with Enrichment catalogue-listed, RUO, NovaSeq X / NextSeq, 2026-11 check, SCAN-01}; {ONT partner ecosystem release names 11 partners, none for plasmid or cores, 2026-05-18, SCAN-02}.
 - **Evidence (AAV/vector QC):** add {Viruses 18(3):315, Indiana University, PCR-free Cas9 nanopore AAV integration detection, cross-checked vs Illumina capture, 2026-03-03, SCAN-05}; {Molecular Therapy: Advances, Roche, ~30% full-length encapsidated genomes unchanged by DNase, 2026-06, snippet, SCAN-06}.
+
+## 2026-11-24
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[small].scores.compete.note | Mail-in ($15) beats core Sanger for plasmid checks | Qualify: "For a single-primer junction check, core Sanger is still cheaper (Virginia Tech: $5.35 per reaction, $350 per plate, 48 h). Mail-in wins when the job is whole-construct verification, not every check." | SCAN-20261124-02 | high on the fact (full read; one core) |
+| 2 | segments[core].scores.compete.note | (current; mail-in services and other long-read platforms) | Add: "Cores have non-ONT routes to whole-plasmid work: UMMC sequences plasmids on Illumina DNA Prep at $50 per sample. Long-read cores are multi-platform by default: NCI Frederick, Clemson and UF all run PacBio Revio alongside ONT." | SCAN-20261124-03, -04, -05, -06 | medium-high (full reads except UF partial) |
+| 3 | segments[core] pricing evidence / proposed core-recharge table | No public core recharge for an ONT flow cell recorded | Add: {NCI Frederick CCR Sequencing Facility, ONT flow cell $1,092 NCI / $2,184 non-NCI, library $188 / $376 plus sequencing, wash and reload $32 / $64, undated}. Shows cores resell ONT runs to outside users at a 2x markup (core as channel). | SCAN-20261124-04 | high on the numbers (full read; page undated) |
+| 4 | core-adoption timeline / platform choice | (current list) | Add: {Clemson CHG Genomics Core, ONT P2i + NovaSeq X+ + Revio + 10x, no Sanger/plasmid listed, SCAN-05}; {UF ICBR, PromethION 24 + MinION Mk1c + Revio + NovaSeq X Plus, SCAN-06}; {Virginia Tech GSC, no ONT sequencer, nanopore library prep only, Sanger retained, SCAN-02}. | SCAN-20261124-02, -05, -06 | medium (undated pages) |
+| 5 | segments[core].gaps (vendor content mix) | ONT marketing skips cores (11-18 tally, 11-22, 11-23) | Add: the Nov 12 space-anniversary release is another newsroom item with no research-services content. | SCAN-20261124-07 | high on the fact; low weight |
+| 6 | marketSignals (competition / Illumina) | (none on litigation) | Add: {Element v. Illumina, N.D. Cal., Section 2 monopolisation claims allowed to proceed Nov 20, 2026, allegations incl. coercive discounting; pleading stage only}. | SCAN-20261124-01 | medium (paywalled partial read) |
+| 7 | serviceProviders.directory | 44 listings, re-confirmed 2026-11-23 | Re-confirmed 2026-11-24: still 44, same US/Americas/Canada set. No change. | SCAN-20261124-08 | high |
+| 8 | marketSignals (NIH funding) | CR to Dec 11; Senate FY27 draft | Add note: another short-term CR into March is expected by advocates (prediction, snippet-only); revisit after Dec 11. | SCAN-20261124-09 | low (snippet-only) |
+
+**Status note:** nothing earlier is superseded. Item 1 qualifies (does not reverse) earlier "Sanger draining to mail-in" items (11-19 Michigan State, 11-21): the drain applies to whole-construct verification. Item 2 extends 11-22 item on multi-platform providers to cores.
+
+### Proposed content blocks (data, not code)
+
+- **Plasmid price table:** add {Virginia Tech core Sanger, $5.35/reaction, $350/plate, 48 h, eff. 2025-11-01, SCAN-02}; {UMMC core, Illumina DNA Prep plasmid, $50/sample, SCAN-03}.
+- **Core recharge table (new):** {NCI Frederick, ONT flow cell $1,092 internal / $2,184 external, SCAN-04}, to set against mail-in per-sample prices.
+- **Market signals:** add {Element v. Illumina antitrust claims proceed, 2026-11-20, SCAN-01}.
