@@ -30,8 +30,10 @@ scans = sorted(p for p in (root / "research_scans").glob("2026-*.md"))[-2:]
 for p in scans:
     files.append((f"scan_{p.name}", p, "Latest daily scan."))
 transcript = root / "final_package/interview_transcript_anonymized.md"
+if not transcript.exists():
+    transcript = root / "final_package/interview_notes_anonymized.md"  # Interview 1 was not recorded; notes from memory stand in
 if transcript.exists():
-    files.append(("interview_transcript_anonymized.md", transcript, "Anonymized JTBD interview."))
+    files.append((transcript.name, transcript, "Anonymized interview (notes from memory if no transcript)."))
 
 for name, src, _ in files:
     shutil.copy2(src, out / name)

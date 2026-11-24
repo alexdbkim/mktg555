@@ -201,3 +201,13 @@ Applies the first daily scan (Nov 14) from [research_scans/](research_scans/READ
 Combines main's V069 (`63cf1f1`) with the earlier visual V066 interface retained in V070. V069's expert-led core-provider recommendation, updated scores and sources, price-parity findings, next-pin map and **What we learned** page are preserved. The eight-tab interface retains Intro, the product showcase and MinION film, stable-height Beachhead cards, open analysis sections, centered icons, subtle motion and reduced-motion support.
 
 Research sources R1–R97 keep their meanings; interface sources are R98–R100. V066 follows main's snapshot, while V070 retains the combined research and visual work. Scores remain team judgments and the interview remains pending; this integration does not invent new research or agent results.
+
+### Interview 1 folded in: V071
+
+[Open V071](V071/beachhead_map.html) | [Single-file version](V071/beachhead_map_single.html) | [Evidence note (draft)](final_package/evidence_note.md) | [Interview notes](final_package/interview_notes_anonymized.md)
+
+- Built on V070 (the refined interface with the Intro page). The first interview, with an experienced ONT user, was not recorded, so it enters as notes written from memory, labeled as one person's paraphrased view.
+- **Accuracy is the main objection** (DNA and modified bases), and the interviewee framed the model-dependent Q-score as ONT turning something tangible into something intangible. That became a new Levitt concept card and a whole-product gap ("accuracy users can see and compare").
+- **Next pins reordered:** construct and AAV checks (consensus jobs) first, methylation second. Methylation is now an add-on in the recommendation.
+- Six scores cite the interview; **no score number changed**. Flow-cell reliability and documented error profiles were added as whole-product gaps, and a sixth "Where Moore strains" card covers trade secrets.
+- **Still open:** who approves a new core service. The interview didn't cover it.

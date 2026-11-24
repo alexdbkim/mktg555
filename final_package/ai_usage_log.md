@@ -73,6 +73,13 @@ These are the user prompts, exactly as typed:
 15. "what is the status of the background processes going on right now and is there anything needed on my end"
     - **Produced:** a status update.
 
+16. "can you boot up the html"
+    - **Produced:** V070 served on localhost and opened in the browser pane.
+17. "i accidentally didnt record my zoom meeting but i had a transcript running, is there anyway to retrieve that transcript or is it lost"
+    - **Produced:** a check of local Zoom folders (nothing found) and where to look in Zoom.
+18. "okay the main thing is the following then [seven interview points] ... can you make v71 with this feedback in mind. if there is any other concepts you think are missing let me know. make a document with this information in mind"
+    - **Produced:** `interview_notes_anonymized.md` (the seven points, labeled as notes from memory), a draft `evidence_note.md`, and V071. The full prompt with the seven points is in the session history.
+
 **What we kept or changed:** to fill by the team.
 
 ## Prompts to the agent itself

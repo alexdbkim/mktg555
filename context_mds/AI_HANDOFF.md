@@ -1,6 +1,6 @@
 # AI handoff: read this first
 
-**For any AI model picking up this project** (a new Claude session, a scheduled scan, a subagent). Last updated **2026-11-20, V069**. Read this file, then the files it points to. Don't re-derive what's already decided.
+**For any AI model picking up this project** (a new Claude session, a scheduled scan, a subagent). Last updated **2026-11-23, V071**. Read this file, then the files it points to. Don't re-derive what's already decided.
 
 ## The project in four lines
 
@@ -13,8 +13,9 @@
 
 | What | Where |
 |---|---|
-| Latest map | `V069/beachhead_map_single.html` (open this one; the multi-file version needs its assets folder) |
-| Map data | `V069/assets/strategy.js` (`const STRATEGY = {...}`, valid JSON after the prefix) |
+| Latest map | `V071/beachhead_map_single.html` (open this one; the multi-file version needs its assets folder) |
+| Version base | V070 merged V069's research into the refined V066 interface (Alex, PR #6); V071 builds on V070. Old versions are in `archive/`. |
+| Map data | `V071/assets/strategy.js` (`const STRATEGY = {...}`, valid JSON after the prefix) |
 | How each version was built | `tools/v0xx_*.py` (records; run once on a fresh copy of the previous version, never re-run) |
 | Score notes, condensed | `tools/v069_scores.py` |
 | Why scores moved | `context_mds/score_changes_v069.md` |
@@ -28,10 +29,10 @@
 
 ## Rules that have bitten before
 
-1. **Scores are team judgments.** Tags: `desk` (published evidence, not our interview) or `assumption`. To add an `interview` tag, update the validator in `assets/focused.js` (search `["assumption","desk"]`) and the basis label in the score dialog.
+1. **Scores are team judgments.** Tags: `interview` (cites I1), `desk` (published evidence) or `assumption`. Score changes per version: `context_mds/score_changes_v069.md`, `score_changes_v071.md`.
 2. **Keep score notes short:** claim, key evidence (with R# in `refs`), what it means for the score. Put dated detail in `score_notes_history.md`, not in the note.
 3. **Sources:** follow `SOURCE_DOCUMENTATION.md`. Snippet-only can't move a score alone. Don't get around paywalls. Short quotes only.
-4. **Don't invent** interviews, quotes, prices or numbers. The interview is planned for the week of Nov 23 and **has not happened**; placeholders say `[interview]`.
+4. **Don't invent** interviews, quotes, prices or numbers. Interview 1 happened but **was not recorded**: `final_package/interview_notes_anonymized.md` holds paraphrased notes from memory (one person). Never present them as quotes. It did not cover the buyer, mail-in or price.
 5. **Pushing:** the scan pushes itself. Map versions, checkpoints and final-package files are pushed only when Jayson asks in that turn.
 6. **New version recipe:** `cp -R V0(n) V0(n+1)`, delete its `beachhead_map_single.html`, write and run `tools/v0(n+1)_*.py`, update `revision.json`, copy any new `agent_sources` files in, then `python3 tools/bundle_single_html.py V0(n+1) V0(n+1)/beachhead_map_single.html`. Test in the browser pane: `APP.validateData(STRATEGY)` returns `[]`, no horizontal overflow at 375px on all 7 pages (`APP.navigate(page)`), and `APP.printBrief()` with `window.print` stubbed. Then add a section to the root `README.md`.
 7. **Writing voice for learning-page text:** Jayson's journals (`Documents/journal_entries/`) are first person, plain, explain the idea and then apply it, and hedge honestly ("I would not say X, but..."). The team should rewrite "Moore's idea, in our words" lines in their own words before submission.

@@ -14,7 +14,7 @@ Every file supplied to the agent, with one line on why. Upload exactly this set 
 | 8 | `agent_sources/07_service_providers.md` | Nov 18 | Nanopore service providers as ONT's won customer, its channel and a rival to cores; ONT's provider directory. |
 | 8b | `agent_sources/08_customer_evidence.md` | Nov 20 | Published customer voice (core directors, provider users, papers) by segment and criterion; not our interview. |
 | 8c | `agent_sources/source_register.md` | Nov 20 | What each numbered source actually says and how well it was checked, so the agent can weigh claims. |
-| 9 | Beachhead map data: `strategy_data.json`, exported from `V069/assets/strategy.js` by `tools/build_agent_upload.py` | Nov 20 | The team's current scores, notes, gaps and numbered sources (R1–R97) in a form the agent can read; scores are judgments. The interactive HTML is for people, not the agent. |
+| 9 | Beachhead map data: `strategy_data.json`, exported from `V071/assets/strategy.js` by `tools/build_agent_upload.py` | Nov 20 | The team's current scores, notes, gaps and numbered sources (R1–R97) in a form the agent can read; scores are judgments. The interactive HTML is for people, not the agent. |
 | 10 | Latest scan file(s): `research_scans/YYYY-MM-DD.md` (the newest 1–2) | daily to Dec 8 | Fresh findings not yet in the digest. |
 | 11 | `final_package/interview_transcript_anonymized.md` | **not yet conducted** | Firsthand evidence on who approves purchases and what keeps users in-house; the only source for the buyer question. |
 

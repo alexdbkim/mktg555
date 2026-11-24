@@ -3,7 +3,7 @@
  "subtitle": "Which pragmatist segment should ONT win first in research sequencing, and what whole product does it need?",
  "recommendation": {
   "segmentId": "core",
-  "call": "ONT has already crossed where partners package the whole product: routine plasmid checks through mail-in providers, and outbreak surveillance in decentralized settings. The next pin is US research cores, but not on $15 plasmids, which mail-in already owns. ONT should bring the US cores that already run its platform into its service-provider programme for expert-led long-read work: difficult samples, ultra-long and structural-variant genomes, methylation-enabled studies and AAV checks, sold with consultation, raw data and samples kept on campus. Mail-in now sells standard long-read genomes too, so the core wins on expertise, not on the job type. Only one US academic unit is in ONT's provider directory today. Research biopharma ties with cores on our scores; we break the tie toward cores because their references are public, and because hospital cores already carry ONT to local biopharma. This stays a hypothesis until a core director confirms who approves a new service.",
+  "call": "ONT has already crossed where partners package the whole product: routine plasmid checks through mail-in providers, and outbreak surveillance in decentralized settings. The next pin is US research cores, but not on $15 plasmids, which mail-in already owns. ONT should bring the US cores that already run its platform into its service-provider programme for expert-led long-read work: ultra-long and structural-variant genomes, difficult samples, and construct and AAV checks, with methylation as an add-on until modified-base accuracy earns users' trust, sold with consultation, raw data and samples kept on campus. Mail-in now sells standard long-read genomes too, so the core wins on expertise, not on the job type. Only one US academic unit is in ONT's provider directory today. Research biopharma ties with cores on our scores; we break the tie toward cores because their references are public, and because hospital cores already carry ONT to local biopharma. Our first interview (an experienced ONT user) backed the long-read strength and our crossed / not-crossed calls, but named accuracy as the main objection. It did not cover who approves a new service, so that stays the open question.",
   "short": "Next pin: bring US research cores into ONT's provider programme for expert-led long-read and methylation work, not $15 plasmids. Mail-in sells the standard jobs; cores win on consultation, difficult samples and keeping data on campus."
  },
  "showstopperFloor": 1,
@@ -79,7 +79,7 @@
   {
    "id": "core",
    "name": "US research cores (expert-led ONT providers)",
-   "job": "Offer researchers expert-led long-read work that mail-in handles poorly: difficult or high-molecular-weight samples, ultra-long and structural-variant genomes, methylation-enabled studies and AAV checks, with consultation, raw data and internal billing. Match mail-in on routine plasmids only where volume allows.",
+   "job": "Offer researchers expert-led long-read work that mail-in handles poorly: ultra-long and structural-variant genomes, difficult or high-molecular-weight samples, and construct and AAV checks (methylation as an add-on), with consultation, raw data and internal billing. Match mail-in on routine plasmids only where volume allows.",
    "roles": {
     "user": "Core staff scientist",
     "technical": "Core director",
@@ -113,9 +113,10 @@
     },
     "whole": {
      "s": 2,
-     "tag": "desk",
-     "note": "The expert-led services we'd ask cores to sell are where the whole product is thinnest. Cornell leaves super-accuracy basecalling and methylation calling to users, MD Anderson can't guarantee flow-cell output, an HKU core warns of month-long reagent waits, and users report flow-cell faults. Down from 3.",
+     "tag": "interview",
+     "note": "The expert-led services are where the whole product is thinnest: Cornell leaves super-accuracy and methylation calling to users, MD Anderson can't guarantee output, and supply can be slow. Our interviewee added two gaps of their own: accuracy still isn't good enough for some jobs, and flow cells lose pores easily, with fewer pores than advertised and a short replacement window. Held at 2.",
      "refs": [
+      "I1",
       "R49",
       "R23",
       "R86",
@@ -126,9 +127,10 @@
     },
     "compete": {
      "s": 2,
-     "tag": "desk",
-     "note": "Mail-in now sells most of what we called non-routine: Plasmidsaurus offers custom long-read projects with methylation calls from $500 and human genomes at $1,750 a flow cell. Some cores adding long reads choose PacBio Vega. The core's edge narrows to consultation, difficult samples, raw data and keeping samples on campus. Held at 2, one point above the gate.",
+     "tag": "interview",
+     "note": "Mail-in now sells custom long-read projects and human genomes; some cores adding long reads choose PacBio. Our interviewee's main objection to ONT was accuracy, which is exactly where fluorescence-based rivals compete. Held at 2, one point above the gate.",
      "refs": [
+      "I1",
       "R84",
       "R85",
       "R17",
@@ -172,9 +174,10 @@
     },
     "next": {
      "s": 5,
-     "tag": "desk",
-     "note": "Hospital cores already use ONT to reach the next pin: Boston Children's built its PromethION service for local biopharma, and MGH sells AAV genome QC. Each core also exposes many labs to methylation work. Unchanged at 5.",
+     "tag": "interview",
+     "note": "Hospital cores already carry ONT to local biopharma (Boston Children's, MGH AAV QC). But the methylation pin we had first now meets an accuracy objection: our interviewee doesn't trust modified-base calls yet. We reordered the next pins so construct and AAV checks (consensus jobs ONT is trusted on) come first, which keeps the leverage strong. Held at 5.",
      "refs": [
+      "I1",
       "R88",
       "R89"
      ]
@@ -210,7 +213,15 @@
      "status": "missing"
     },
     {
-     "item": "Model-version guidance and output expectations a core can show its users",
+     "item": "Accuracy users can see and compare: model-pinned Q-scores, consensus accuracy on a reference standard, and model-version guidance",
+     "status": "missing"
+    },
+    {
+     "item": "Flow-cell reliability: pore counts that match what users get, and a replacement window long enough to use",
+     "status": "missing"
+    },
+    {
+     "item": "Documented error profiles (homopolymers, modified bases) so researchers can judge results despite trade secrets",
      "status": "missing"
     }
    ],
@@ -261,7 +272,8 @@
     "R84",
     "R85",
     "R88",
-    "R89"
+    "R89",
+    "I1"
    ],
    "levitt": [
     {
@@ -271,11 +283,12 @@
      ]
     },
     {
-     "text": "What a core's users already get from mail-in: an annotated whole-plasmid result in about a day for roughly $15-20, easy drop-off and internal recharge billing. Miss any of these and users leave for a vendor.",
+     "text": "What a core's users already get from mail-in: an annotated whole-plasmid result in about a day for roughly $15-20, easy drop-off and internal recharge billing. Miss any of these and users leave for a vendor. Users also expect a flow cell that delivers the pores it advertises, and accuracy they can check.",
      "refs": [
       "R10",
       "R3",
-      "R2"
+      "R2",
+      "I1"
      ]
     },
     {
@@ -321,9 +334,10 @@
     },
     "whole": {
      "s": 2,
-     "tag": "desk",
-     "note": "Research workflows exist, but authors (older chemistry) advise against nanopore for mutation calls on lead candidates, and EPI2ME can't report contaminants. No sign of validated-SOP adoption. Unchanged.",
+     "tag": "interview",
+     "note": "Research workflows exist, but authors advise against nanopore for mutation calls on lead candidates, EPI2ME can't report contaminants, and our interviewee names accuracy as ONT's main weakness. Construct checks that rely on consensus are the safer job. Held at 2.",
      "refs": [
+      "I1",
       "R90",
       "R6"
      ]
@@ -405,7 +419,8 @@
     "R22",
     "R88",
     "R89",
-    "R90"
+    "R90",
+    "I1"
    ],
    "levitt": [
     {
@@ -465,9 +480,10 @@
     },
     "whole": {
      "s": 2,
-     "tag": "desk",
-     "note": "Calling exists but analysis standards are settling: newer default models miss more CpG calls, and cores list methylation as a capability without selling it as a priced service. Unchanged.",
+     "tag": "interview",
+     "note": "Calling exists, but newer default models miss more CpG calls, cores rarely sell methylation as a priced service, and our interviewee says modified-base accuracy still isn't good enough. Q-scores also shift with the model. Held at 2.",
      "refs": [
+      "I1",
       "R11",
       "R49",
       "R23"
@@ -547,7 +563,8 @@
     "R11",
     "R56",
     "R57",
-    "R58"
+    "R58",
+    "I1"
    ],
    "levitt": [
     {
@@ -606,9 +623,10 @@
     },
     "whole": {
      "s": 2,
-     "tag": "desk",
-     "note": "The lab would own prep, analysis and upkeep; users report flow-cell faults, and ONT ends P2 Solo sales in 2026. Unchanged.",
+     "tag": "interview",
+     "note": "A lab that owns a device owns prep, analysis and upkeep. Our interviewee and a published lab notebook both describe flow cells that lose pores easily, and the interviewee finds the warranty window too short. ONT also ends P2 Solo sales in 2026. Held at 2.",
      "refs": [
+      "I1",
       "R95",
       "R96"
      ]
@@ -685,7 +703,8 @@
     "R53",
     "R64",
     "R65",
-    "R68"
+    "R68",
+    "I1"
    ],
    "levitt": [
     {
@@ -716,12 +735,13 @@
    ]
   }
  ],
- "firstMove": "Interview the director of a US core that already runs ONT (Fred Hutch, MGH, Dartmouth or Iowa). Establish who approved its last new service, which expert-led long-read or methylation jobs recur, what users now send to mail-in (including Plasmidsaurus custom projects), who does the basecalling compute, and whether ONT's provider programme would matter to them. Three to five conversations are proposed, not yet conducted. A second conversation with a nanopore service provider would test the channel side of the call.",
+ "firstMove": "Interview 1 (an experienced ONT user) is done; notes are in final_package/interview_notes_anonymized.md. It covered usability, accuracy and reliability but not the buying decision. Next: a short recorded follow-up, or a second interview with a US core director (Fred Hutch, MGH, Dartmouth or Iowa), to establish who approved the core's last new service, which expert-led jobs recur, what users now send to mail-in, and whether ONT's provider programme would matter.",
  "killCriteria": [
   "Core directors can't name recurring expert-led jobs (difficult samples, ultra-long, methylation, AAV) that their users would keep on campus.",
   "Funding pressure means cores are cutting, not adding, services this year.",
   "End-user labs, not core directors, actually decide which platform and service get used.",
-  "Users are happy mailing out even the difficult jobs, or cores adding long reads keep choosing PacBio. Plasmidsaurus already sells custom long-read projects from $500; Emory and Miami chose Vega."
+  "Users are happy mailing out even the difficult jobs, or cores adding long reads keep choosing PacBio. Plasmidsaurus already sells custom long-read projects from $500; Emory and Miami chose Vega.",
+  "Accuracy objections reach consensus jobs too (construct, AAV and structural-variant genomes), not only per-read calls such as modified bases and homopolymers. Interview 1 raised accuracy as the main objection without making that distinction."
  ],
  "ignored": [
   "Clinical diagnosis and regulated GMP lot release: outside this research-use decision.",
@@ -813,13 +833,13 @@
   },
   {
    "id": "I1",
-   "label": "Customer interview (anonymized)",
+   "label": "Interview 1: experienced ONT user (anonymized; notes written from memory)",
    "url": "",
-   "date": "not yet conducted",
-   "type": "Interview pending",
-   "verification": "Not conducted",
-   "limitation": "A research lead is not an independently verified source or a market-wide finding.",
-   "supports": "Background research leads, not proof of the draft score.",
+   "date": "2026-11 (notes written 2026-11-23)",
+   "type": "Customer voice (interview)",
+   "verification": "Not recorded and no transcript recovered; seven key points written down by the interviewer from memory on 2026-11-23 (final_package/interview_notes_anonymized.md)",
+   "limitation": "One person, paraphrased from memory. Did not cover who approves purchases, mail-in competition or price.",
+   "supports": "Usability is good; accuracy (DNA and modified bases) is the main objection; model-dependent Q-scores; TB homopolymer worry; trade secrets; long reads as the strength; fragile flow cells and a short warranty window.",
    "segments": [
     "core",
     "biopharma",
@@ -2193,36 +2213,68 @@
     "methyl",
     "small"
    ]
+  },
+  {
+   "id": "R98",
+   "label": "How nanopore sequencing works (Oxford Nanopore)",
+   "url": "https://nanoporetech.com/platform/technology",
+   "date": "live, accessed 2026-11-18",
+   "type": "Vendor documentation",
+   "verification": "Fetched and read 2026-11-18 for the company introduction",
+   "limitation": "Describes the technology and product range, not comparative performance or buyer demand.",
+   "supports": "DNA/RNA pass through protein nanopores in consumable flow cells; software interprets current changes as sequence. Describes continuous reads, real-time analysis, preparation kits and devices from MinION to PromethION.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R99",
+   "label": "How Oxford Nanopore sequencing works (official one-minute film)",
+   "url": "https://www.youtube.com/watch?v=VxGliKyYuFQ",
+   "date": "2026-06-08",
+   "type": "Vendor video",
+   "verification": "Checked 2026-11-18: video ID matches ONT's technology page; YouTube oEmbed confirms the official channel and title; video page reports a 64-second runtime.",
+   "limitation": "Vendor introduction, not independent evidence of performance or demand. Watching requires internet access.",
+   "supports": "Background technology explainer; the Intro panel now uses the MinION product film in R100.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
+  },
+  {
+   "id": "R100",
+   "label": "MinION Mk1D product film (Oxford Nanopore)",
+   "url": "https://nanoporetech.com/products/sequence/minion",
+   "date": "product page accessed 2026-11-20; film uploaded 2024-12-04",
+   "type": "Vendor video",
+   "verification": "Fetched 2026-11-20: ONT's MinION page embeds Vimeo video 1035927800. Vimeo oEmbed and player metadata identify Oxford Nanopore, the title MinION Mk1D Web edit and a 33-second runtime.",
+   "limitation": "Product showcase, not independent evidence of performance or buyer demand. Playback requires internet access.",
+   "supports": "Official MinION product film used in the Intro panel; replaces the linked YouTube thumbnail.",
+   "segments": [
+    "core",
+    "biopharma",
+    "methyl",
+    "small"
+   ]
   }
  ],
  "meta": {
   "schemaVersion": 2,
-  "datasetId": "ONT-2026-11-20-framing-b",
+  "datasetId": "ONT-2026-11-23-interview-1",
   "status": "illustrative",
-  "evidenceDate": "2026-11-20"
+  "evidenceDate": "2026-11-23"
  },
  "adjacencies": [
   {
    "from": "core",
-   "to": "methyl",
-   "label": "1. Core service -> methylation labs it serves",
-   "leverage": "Word-of-mouth leverage: same core and instrument, new application; ONT's named research priority",
-   "extra": "ONT names research WGS with methylation as its priority (Nov 2026) and is publishing methylation protocols, so the whole product for this pin is being built. Needs model-version guidance and concordance with bisulfite or EM-seq; PacBio Vega now also calls 5hmC.",
-   "basis": [
-    "R3",
-    "R5",
-    "R7",
-    "R56",
-    "R57",
-    "R58"
-   ],
-   "order": 1
-  },
-  {
-   "from": "core",
    "to": "biopharma",
-   "label": "2. Core research service -> research construct teams",
-   "leverage": "Channel/reference hypothesis, not automatic whole-product transfer",
+   "label": "1. Core service -> research construct and AAV teams",
+   "leverage": "Whole-product leverage: the same consensus-based plasmid and AAV checks users already trust, sold to a new customer",
    "extra": "Demonstrate research-team demand and purchasing autonomy; an external core service competes with their in-house ownership. Mail-in providers (Eurofins, GENEWIZ, GenScript) already sell construct and AAV checks to these teams, so a core competes with them here too. Hospital cores already do this: Boston Children's built a PromethION service for local biopharma, and MGH sells AAV genome QC (R88, R89).",
    "basis": [
     "R2",
@@ -2232,13 +2284,30 @@
     "R88",
     "R89"
    ],
+   "order": 1
+  },
+  {
+   "from": "core",
+   "to": "methyl",
+   "label": "2. Core service -> methylation labs it serves (after accuracy is trusted)",
+   "leverage": "Word-of-mouth leverage: same core and instrument, new application; ONT's named research priority",
+   "extra": "ONT names research WGS with methylation as its priority (Nov 2026) and is publishing methylation protocols, so the whole product for this pin is being built. Needs model-version guidance and concordance with bisulfite or EM-seq; PacBio Vega now also calls 5hmC. Interview 1: an experienced user doesn't yet trust modified-base accuracy, so this pin waits for model-stable calling.",
+   "basis": [
+    "R3",
+    "R5",
+    "R7",
+    "R56",
+    "R57",
+    "R58",
+    "I1"
+   ],
    "order": 2
   }
  ],
  "presentation": {
   "core": {
    "short": "US cores, expert-led",
-   "job": "An on-campus, expert-led service for difficult long-read, methylation and AAV work, inside ONT's provider programme.",
+   "job": "An on-campus, expert-led service for ultra-long genomes, difficult samples, and construct and AAV checks, inside ONT's provider programme.",
    "question": "Do US cores have recurring expert-led demand that mail-in doesn't serve, a reachable approver and a reason to join ONT's provider programme?"
   },
   "biopharma": {
@@ -2843,7 +2912,8 @@
     "for": [
      "Plasmidsaurus (ONT-based) reports over 7 million plasmids sequenced at about $15 each (vendor claim), and does most of Addgene's QC sequencing.",
      "Cores keep launching ONT plasmid services (UNSW, Monash in Jan 2026, UC Riverside, Guelph).",
-     "ONT itself cites conversion from Sanger across all regions (H1 2026)."
+     "ONT itself cites conversion from Sanger across all regions (H1 2026).",
+     "Interview 1: an experienced ONT user broadly agreed with our crossed / not-crossed calls and named long reads as the reason ONT crossed."
     ],
     "against": [
      "The value sits with a few service providers and prices are commoditized at about $15.",
@@ -2855,7 +2925,8 @@
      "R37",
      "R44",
      "R29",
-     "R2"
+     "R2",
+     "I1"
     ]
    },
    {
@@ -2941,14 +3012,16 @@
     "against": [
      "A 2026 benchmark found newer default models miss more CpG calls than older ones.",
      "ONT's own H1 2026 deck lists productized bioinformatics pipelines as still needed.",
-     "Illumina 5-base and PacBio also offer methylation."
+     "Illumina 5-base and PacBio also offer methylation.",
+     "Interview 1: an experienced ONT user says modified-base accuracy still isn't good enough."
     ],
     "nextPin": "A natural add-on pin for cores: same instrument, same consumable, extra value.",
     "refs": [
      "R11",
      "R30",
      "R38",
-     "R9"
+     "R9",
+     "I1"
     ]
    },
    {
@@ -2972,13 +3045,15 @@
     "against": [
      "Deeplex Myc-TB on Illumina is a competing Illumina-based kit.",
      "WHO says targeted sequencing doesn't replace simpler rapid tests.",
-     "No deployment numbers yet."
+     "No deployment numbers yet.",
+     "Interview 1: an experienced ONT user's main worry about our crossing calls was TB, because the targets hold many homopolymer regions where nanopore errors concentrate."
     ],
     "nextPin": "A partner pin blocked by regulation; not a research-core beachhead.",
     "refs": [
      "R35",
      "R36",
-     "R31"
+     "R31",
+     "I1"
     ]
    },
    {
@@ -3531,6 +3606,19 @@
      "R75"
     ],
     "go": "compare"
+   },
+   {
+    "id": "intangible",
+    "concept": "Levitt: a tangible product can become intangible",
+    "moore": "Levitt argues buyers can't inspect an intangible before they buy it, so they look for tangible evidence, such as proof, reputation or a guarantee. Every product has intangible parts, and the seller's job is to make them feel concrete.",
+    "ont": "On fluorescence platforms the quality score is read from a physical signal. ONT's Q-score is a basecalling model's confidence, so a different model gives a different score for the same signal. Our interviewee put it in Levitt's terms: ONT turned something tangible into something intangible. Pore-count claims that don't match what users see make it worse.",
+    "changed": "'Accuracy users can see and compare' (model-pinned Q-scores, consensus accuracy on a reference standard) and flow-cell pore guarantees became named whole-product gaps. Trust has to be rebuilt with tangible proof, not better specs.",
+    "refs": [
+     "I1",
+     "R5",
+     "R11"
+    ],
+    "go": "product"
    }
   ],
   "thinking": [
@@ -3613,6 +3701,16 @@
      "R84",
      "R85",
      "R63"
+    ]
+   },
+   {
+    "when": "Nov 23",
+    "before": "Accuracy is mostly solved; the barrier is the whole product around it.",
+    "after": "Accuracy is still the first objection, but mostly for per-read jobs. ONT is trusted where the answer comes from consensus or read length.",
+    "why": "Interview 1 named DNA and modified-base accuracy as the main criticism, worried about TB homopolymers, and called long reads ONT's strength. We moved construct and AAV checks ahead of methylation in the next pins.",
+    "refs": [
+     "I1",
+     "R11"
     ]
    }
   ],
@@ -3729,6 +3827,14 @@
      "refs": [
       "R77",
       "R78"
+     ]
+    },
+    {
+     "title": "Trade secrets cut against pragmatist trust.",
+     "text": "Moore's pragmatists want standards they can check and references they can call. ONT keeps its pore structure and chemistry secret, which our interviewee called a negative for the researchers who use the platform, even if the public never notices. We would not say openness is part of Moore's checklist, but for scientists, understanding how errors happen is part of trusting the result.",
+     "response": "We added documented error profiles (homopolymers, modified bases) as a whole-product gap, so researchers can judge results without the trade secrets.",
+     "refs": [
+      "I1"
      ]
     }
    ]
