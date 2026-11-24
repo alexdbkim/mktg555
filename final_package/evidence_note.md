@@ -2,13 +2,21 @@
 
 > **Final package item 4.** Draft written Nov 23, 2026 from `interview_notes_anonymized.md`. Jayson leads; both interpret. Edit it into your own words before submitting.
 >
-> **Placeholders to fill:** the participant's role, the interview date and consent.
+> **Still to fill:** the interview date. Consent was given for use in this class project, identified by role only.
 >
 > **Labels:** everything below reflects **one person**, recalled from memory because the call wasn't recorded. Where we read more into it than they said, the line is marked *(our inference)*.
 
 ## Participant
 
-[Role], an experienced user of Oxford Nanopore's platform. The interview was on [date] over Zoom. It was not recorded, and the live transcript couldn't be recovered, so the notes were written down from memory afterward.
+An academic nanopore researcher who uses Oxford Nanopore's platform and also builds custom nanopores, so an expert in the field. They are also a classmate in MKTG 555. The interview was on [date] over Zoom. It was not recorded, and the live transcript couldn't be recovered, so the notes were written down from memory afterward.
+
+## How to weigh this interview
+
+In Moore's terms, this participant is closer to a technical expert than to a pragmatist buyer. *(Our inference throughout this section.)*
+- **Where their view counts most:** they know the technology from the inside, so their view on accuracy, Q-scores, error modes and flow-cell reliability is strong evidence about the **whole product**.
+- **Where it counts least:** they don't run a core or approve purchases, so it says little about the **target customer, channel or price**.
+- **A possible higher bar:** they build custom nanopores, so they may hold ONT to a higher technical standard than a typical pragmatist user, and value openness about pore design more. The trade-secrets point especially may matter more to them than to a core's users.
+- **Why the scores barely moved:** this is why the interview informs whole-product and competition scores, but not target or price.
 
 ## What surprised us
 
@@ -19,7 +27,7 @@
 ## Which assumptions changed
 
 1. **"Accuracy is solved" became "accuracy splits by job."** ONT is trusted where the answer comes from consensus or read length: plasmids, assemblies and structural variants. It is doubted for per-read calls such as modified bases and homopolymers. *(Our inference: the participant raised accuracy in general and TB homopolymers in particular. The split is how we reconcile that with their agreement that ONT crossed in plasmid work.)*
-2. **The order of the next pins.** We had methylation as the first follow-on pin from cores. An experienced user doesn't yet trust modified-base calls, so construct and AAV checks, which are consensus jobs, now come first and methylation second.
+2. **The order of the next pins.** We had methylation as the first follow-on pin from cores. A nanopore expert doesn't yet trust modified-base calls, so construct and AAV checks, which are consensus jobs, now come first and methylation second.
 3. **The whole product needs proof, not just features.** Two items moved into the core segment's whole-product gaps:
    - Accuracy users can see and compare: model-pinned Q-scores, and consensus accuracy on a reference standard.
    - Flow-cell reliability: pore counts that match what users actually get, and a replacement window long enough to use.

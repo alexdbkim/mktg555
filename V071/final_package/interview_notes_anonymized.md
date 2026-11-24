@@ -2,12 +2,11 @@
 
 > **Status: not a transcript.** The call was not recorded, and the live transcript could not be recovered. These are Jayson's notes of the main points, written down from memory on Nov 23, 2026. They paraphrase what the participant said; none of it is a verbatim quote. Treat every point as **one person's view**.
 >
-> **To fill before submission:**
-> - **[role]:** for example, "staff scientist at a US research university core". Name no institution if that would identify the person.
-> - **[date]:** the interview date.
-> - **[consent]:** confirm the participant agreed to be quoted anonymously in a class project.
+> **Still to fill:** **[date]**, the interview date, and **[length]**.
+>
+> **Anonymization:** the participant is identified by role only. Their lab is not named: a named nanopore lab plus "classmate" would identify them.
 
-**Participant:** [role], an experienced ONT user. **Interviewer:** Jayson. **Date:** [date]. **Format:** Zoom, about [length] minutes. **Consent:** [consent].
+**Participant:** An academic nanopore researcher who uses ONT's platform and also builds custom nanopores (an expert in the field), and a classmate in MKTG 555. **Interviewer:** Jayson. **Date:** [date]. **Format:** Zoom, about [length] minutes. **Consent:** given, for use in this class project, identified by role only.
 
 ## What the participant said (paraphrased)
 

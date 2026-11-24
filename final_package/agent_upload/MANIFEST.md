@@ -15,7 +15,7 @@ Regenerate with `python3 -I tools/build_agent_upload.py <V0xx>` before uploading
 | 07_service_providers.md | Nanopore service providers and ONT's directory. |
 | 08_customer_evidence.md | Published customer voice by segment and criterion (not our interview). |
 | source_register.md | Per-source documentation: what each R# says and how well it was checked. |
-| scan_2026-11-22.md | Latest daily scan. |
 | scan_2026-11-23.md | Latest daily scan. |
+| scan_2026-11-24.md | Latest daily scan. |
 | interview_notes_anonymized.md | Anonymized interview (notes from memory if no transcript). |
 | strategy_data.json | The beachhead map's STRATEGY data from V071: segments, scores (team judgments), notes, gaps, numbered sources R1-R99. |

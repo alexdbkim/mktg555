@@ -4,7 +4,7 @@
 
 ## What changed since V070
 
-Interview 1, with an experienced ONT user, is folded into the map. The source is Jayson's notes written from memory; the call wasn't recorded. See `final_package/interview_notes_anonymized.md` and the draft `final_package/evidence_note.md`.
+Interview 1, with an academic nanopore researcher (an expert user who also builds custom pores), is folded into the map. The source is Jayson's notes written from memory; the call wasn't recorded. See `final_package/interview_notes_anonymized.md` and the draft `final_package/evidence_note.md`.
 
 1. **Interview as evidence.**
    - Six scores now carry an "interview" basis. Their dialogs show a yellow label and cite [I1].
@@ -27,5 +27,5 @@ Interview 1, with an experienced ONT user, is folded into the map. The source is
 
 ## For the team
 
-- Fill in the interviewee's role, the date and consent in the notes and the evidence note.
+- Fill in the interview date in the notes and the evidence note.
 - The buyer question (who approves a new core service) is still open. Plan a follow-up.

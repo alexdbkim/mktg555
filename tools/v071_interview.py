@@ -17,12 +17,12 @@ app = {a["id"]: a for a in d["applications"]["items"]}
 
 # ---------- 1. The interview as a source ----------
 S["I1"].update(
-    label="Interview 1: experienced ONT user (anonymized; notes written from memory)",
+    label="Interview 1: nanopore researcher (anonymized; notes written from memory)",
     url="",
     date="2026-11 (notes written 2026-11-23)",
     type="Customer voice (interview)",
     verification="Not recorded and no transcript recovered; seven key points written down by the interviewer from memory on 2026-11-23 (final_package/interview_notes_anonymized.md)",
-    limitation="One person, paraphrased from memory. Did not cover who approves purchases, mail-in competition or price.",
+    limitation="One person, paraphrased from memory: an academic nanopore researcher who uses ONT and builds custom pores, and a classmate. An expert user, not a core buyer, who may hold ONT to a higher technical bar than a typical pragmatist. Did not cover who approves purchases, mail-in competition or price.",
     supports="Usability is good; accuracy (DNA and modified bases) is the main objection; model-dependent Q-scores; TB homopolymer worry; trade secrets; long reads as the strength; fragile flow cells and a short warranty window.",
 )
 
@@ -63,7 +63,7 @@ d["recommendation"]["call"] = d["recommendation"]["call"].replace(
 assert "add-on until modified-base accuracy" in d["recommendation"]["call"]
 d["recommendation"]["call"] = d["recommendation"]["call"].replace(
     "This stays a hypothesis until a core director confirms who approves a new service.",
-    "Our first interview (an experienced ONT user) backed the long-read strength and our crossed / not-crossed calls, but named accuracy as the main objection. It did not cover who approves a new service, so that stays the open question.")
+    "Our first interview (a nanopore researcher) backed the long-read strength and our crossed / not-crossed calls, but named accuracy as the main objection. It did not cover who approves a new service, so that stays the open question.")
 assert "first interview" in d["recommendation"]["call"]
 d["presentation"]["core"]["job"] = "An on-campus, expert-led service for ultra-long genomes, difficult samples, and construct and AAV checks, inside ONT's provider programme."
 c = seg["core"]
@@ -82,7 +82,7 @@ for sid in ("biopharma", "methyl", "small"):
     seg[sid]["evidenceRefs"] = seg[sid]["evidenceRefs"] + ["I1"]
 
 d["firstMove"] = (
-    "Interview 1 (an experienced ONT user) is done; notes are in final_package/interview_notes_anonymized.md. It covered usability, "
+    "Interview 1 (a nanopore researcher) is done; notes are in final_package/interview_notes_anonymized.md. It covered usability, "
     "accuracy and reliability but not the buying decision. Next: a short recorded follow-up, or a second interview with a US core "
     "director (Fred Hutch, MGH, Dartmouth or Iowa), to establish who approved the core's last new service, which expert-led jobs recur, "
     "what users now send to mail-in, and whether ONT's provider programme would matter."
@@ -97,16 +97,16 @@ adj["biopharma"]["order"], adj["methyl"]["order"] = 1, 2
 adj["biopharma"]["label"] = "1. Core service -> research construct and AAV teams"
 adj["biopharma"]["leverage"] = "Whole-product leverage: the same consensus-based plasmid and AAV checks users already trust, sold to a new customer"
 adj["methyl"]["label"] = "2. Core service -> methylation labs it serves (after accuracy is trusted)"
-adj["methyl"]["extra"] += " Interview 1: an experienced user doesn't yet trust modified-base accuracy, so this pin waits for model-stable calling."
+adj["methyl"]["extra"] += " Interview 1: a nanopore researcher doesn't yet trust modified-base accuracy, so this pin waits for model-stable calling."
 adj["methyl"]["basis"] = adj["methyl"]["basis"] + ["I1"]
 d["adjacencies"].sort(key=lambda a: a["order"])
 
 # Applications
-app["tb"]["against"].append("Interview 1: an experienced ONT user's main worry about our crossing calls was TB, because the targets hold many homopolymer regions where nanopore errors concentrate.")
+app["tb"]["against"].append("Interview 1: a nanopore researcher's main worry about our crossing calls was TB, because the targets hold many homopolymer regions where nanopore errors concentrate.")
 app["tb"]["refs"] = app["tb"]["refs"] + ["I1"]
-app["methyl"]["against"].append("Interview 1: an experienced ONT user says modified-base accuracy still isn't good enough.")
+app["methyl"]["against"].append("Interview 1: a nanopore researcher says modified-base accuracy still isn't good enough.")
 app["methyl"]["refs"] = app["methyl"]["refs"] + ["I1"]
-app["plasmid"]["for"].append("Interview 1: an experienced ONT user broadly agreed with our crossed / not-crossed calls and named long reads as the reason ONT crossed.")
+app["plasmid"]["for"].append("Interview 1: a nanopore researcher broadly agreed with our crossed / not-crossed calls and named long reads as the reason ONT crossed.")
 app["plasmid"]["refs"] = app["plasmid"]["refs"] + ["I1"]
 
 # ---------- 4. Learning page ----------
