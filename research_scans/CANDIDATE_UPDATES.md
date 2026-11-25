@@ -223,3 +223,24 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 - **Plasmid price table:** add {Virginia Tech core Sanger, $5.35/reaction, $350/plate, 48 h, eff. 2025-11-01, SCAN-02}; {UMMC core, Illumina DNA Prep plasmid, $50/sample, SCAN-03}.
 - **Core recharge table (new):** {NCI Frederick, ONT flow cell $1,092 internal / $2,184 external, SCAN-04}, to set against mail-in per-sample prices.
 - **Market signals:** add {Element v. Illumina antitrust claims proceed, 2026-11-20, SCAN-01}.
+
+## 2026-11-25
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].scores.whole.note | Core whole product for plasmids argued from Guelph/NC State/Michigan exits and mail-in benchmarks | Add a working example: "UBC CMMT keeps Sanger for single-primer checks and runs an in-house MinION whole-plasmid line at CAD $18–19 (<24 kb), results in a few business days: a core can match mail-in on price without dropping Sanger." | SCAN-20261125-01 | high on the facts (full read; one core, undated page) |
+| 2 | nextPins (order: constructs/AAV first, then methylation) | Plasmid/construct and AAV checks first (V071) | Add evidence note: "MGH CCIB walked this order inside one core: ONT plasmid 2022 → amplicon 2025 → AAV genome 2025 → full-length amplicon 2026." | SCAN-20261125-02 | medium-high (full read; launch years from the core's own page) |
+| 3 | segments[core].scores.reason.note | Compelling reason: Sanger volume draining to mail-in | Qualify further: "Not every core feels it: UChicago is still Sanger-only and reports high-demand delays (2026 guide v3.1)." Pairs with 11-24 item 1 (Virginia Tech). | SCAN-20261125-03 | medium (full read, no volume data) |
+| 4 | segments[core].gaps | (reference stories not listed as a gap) | Add: "Peer reference stories for US cores: PacBio publishes them (Miami/Vega); the scans have found none from ONT. ONT's directory also omits cores already selling ONT services (UBC CMMT, MGH CCIB)." | SCAN-20261125-05, -06, -07 | medium-high |
+| 5 | serviceProviders.directory | 44 listings, re-confirmed 2026-11-24 | Re-confirmed 2026-11-25: still 44, unchanged. Add note: directory under-counts ONT-running cores. | SCAN-20261125-07 | high |
+| 6 | positioning / segments[methyl].scores.whole.note | (accuracy doubts from I1) | Add: "ONT's own channel frames it as the cheaper, ~Q20 option vs PacBio Q30+ (Novogene AMEA promo, 2026)." | SCAN-20261125-08 | low-medium (expired regional promo; vendor claim) |
+| 7 | marketSignals (competitor health) | Element v. Illumina litigation (11-24) | Add: {Illumina Q3 FY2026 revenue $1.13B, +4.2%, FY guidance raised to $4.64–4.66B, NovaSeq X placements strong, 2026-10-29}. | SCAN-20261125-04 | medium (partial read) |
+| 8 | segments[core].gaps (vendor content mix) | ONT marketing skips cores (11-18, 11-22, 11-23, 11-24) | Add: newest newsroom items (NHS brain-tumour pilot, Health Summit survey) are clinical; no research-services content through Nov 25. | SCAN-20261125-06 | high on the fact; low weight |
+
+**Status note:** nothing earlier is superseded. Item 1 complements 11-24 item 1 (core Sanger cheaper for single-primer checks): UBC shows a core keeping both. Item 3 extends 11-24 item 1 rather than reversing the core hypothesis.
+
+### Proposed content blocks (data, not code)
+
+- **Plasmid price table:** add {UBC CMMT core, ONT MinION whole plasmid, CAD $18.00–19.00 (<24 kb), $25–27 (25–100 kb), $56–60 (>100 kb), few business days, SCAN-01}; {UBC CMMT core Sanger, CAD $8.50–11.50 standard, SCAN-01}.
+- **Core-adoption timeline:** add {MGH CCIB: ONT plasmid 2022, amplicon 2025, AAV genome 2025, full-length amplicon 2026; 16S dropped 2026, SCAN-02}; {UChicago: Sanger-only, 2026, SCAN-03}.
+- **Reference-gap callout:** {PacBio Miami Vega story vs no ONT US core story found; cores selling ONT services absent from ONT directory, SCAN-05, -07}.
