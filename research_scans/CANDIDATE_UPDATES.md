@@ -244,3 +244,22 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 - **Plasmid price table:** add {UBC CMMT core, ONT MinION whole plasmid, CAD $18.00–19.00 (<24 kb), $25–27 (25–100 kb), $56–60 (>100 kb), few business days, SCAN-01}; {UBC CMMT core Sanger, CAD $8.50–11.50 standard, SCAN-01}.
 - **Core-adoption timeline:** add {MGH CCIB: ONT plasmid 2022, amplicon 2025, AAV genome 2025, full-length amplicon 2026; 16S dropped 2026, SCAN-02}; {UChicago: Sanger-only, 2026, SCAN-03}.
 - **Reference-gap callout:** {PacBio Miami Vega story vs no ONT US core story found; cores selling ONT services absent from ONT directory, SCAN-05, -07}.
+
+## 2026-11-26
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].scores.compete.note | Cores multi-platform by default (11-24 item 2) | Add: "In US cores ONT is mostly sold as a PacBio alternative for genome-scale long reads, not as a plasmid/Sanger replacement: Northwestern prices a PromethION flow cell and a Revio SMRT Cell at the same $1,850 internal; Illinois prices a GridION flow cell at $1,470 vs Revio $2,200. Neither offers an ONT whole-plasmid line." | SCAN-20261126-01, -02 | high on the facts (full reads; two cores) |
+| 2 | segments[core].scores.reason.note | Compelling reason: Sanger volume draining to mail-in (qualified 11-24, 11-25) | Add Illinois to the "core Sanger still cheap for single-primer checks" qualifier: $6.70 per sample, $3.70 ready-to-load (eff. Aug 1, 2026). | SCAN-20261126-02 | high (full read) |
+| 3 | segments[core].scores.whole.note / segments[biopharma] channel note | UBC example of core at near mail-in price (11-25 item 1) | Add: "MGH CCIB sells rapid nanopore plasmid/amplicon sequencing to for-profit customers at $15.88 per sample, the same as mail-in, so a core can also serve research-stage biopharma." Flag: a sister rates page snippet shows $23.85; confirm before citing. | SCAN-20261126-03 | medium (full read of one page; conflicting snippet) |
+| 4 | positioning (ONT as the cheaper long read) | 11-25 item 6: channel frames ONT as cheaper ~Q20 option | Qualify: "Inside some US cores there is no price gap to sell on: Northwestern charges the same for a PromethION flow cell as a Revio SMRT Cell. Choice falls to accuracy, yield and application." | SCAN-20261126-01 | medium-high (one core) |
+| 5 | core-adoption timeline | (current list) | Add: {Northwestern NUSeq, ONT MinION + PromethION + Revio + NovaSeq X, no Sanger/plasmid, FY27, SCAN-01}; {Illinois Carver, ONT GridION + Revio, Sanger kept, eff. 2026-08-01, SCAN-02}; {Whitehead GTC, Illumina only, SCAN-04}; {EPFL GECF, ONT-only (MinION, P2), SCAN-05}; {UC Riverside IIGB, ONT whole-plasmid service announced ~June 2026, snippet-only, SCAN-10}; {Case Western, Sanger ended July 2024, snippet-only, SCAN-07}. | SCAN-20261126-01, -02, -04, -05, -07, -10 | medium (two snippet-only rows marked) |
+| 6 | serviceProviders.directory | 44 listings, re-confirmed 2026-11-25 | Re-confirmed 2026-11-26: still 44, unchanged (sixth check). | SCAN-20261126-06 | high |
+| 7 | segments[methyl].scores.whole.note | Accuracy doubts (I1); Kulkarni benchmark | Hold: a 2026 nanopore vs EM-seq vs EPIC comparison (Brooks et al.) reportedly favours nanopore on coverage evenness and 5mC/5hmC separation. Do not cite until read. | SCAN-20261126-08 | low (snippet-only) |
+
+**Status note:** nothing earlier is superseded. Item 1 extends 11-24 item 2 (multi-platform cores). Item 4 qualifies 11-25 item 6 (cheaper-long-read framing) rather than reversing it. Item 3 complements 11-25 item 1 (UBC).
+
+### Proposed content blocks (data, not code)
+
+- **Core recharge table:** add {Northwestern NUSeq FY27: ONT MinION $1,000 / PromethION $1,850 internal ($2,312.50 external); PacBio Revio $1,850 ($2,220 external), SCAN-01}; {Illinois Carver eff. 2026-08-01: ONT GridION flow cell $1,470; Revio $2,200; +30.8% external, SCAN-02}; alongside NCI Frederick ($1,092 / $2,184) and Dartmouth ($1,264).
+- **Plasmid price table:** add {Illinois core Sanger $6.70, ready-to-load $3.70, SCAN-02}; {MGH CCIB for-profit rapid nanopore plasmid $15.88 (conflicting $23.85 snippet), SCAN-03}.
