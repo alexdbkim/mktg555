@@ -392,6 +392,7 @@ One entry per map source, as of **V069 (2026-11-20)**. Follow `SOURCE_DOCUMENTAT
 - URL: https://www.sec.gov/Archives/edgar/data/0001299130/000129913026000133/earnings8-kxex991xq3x26.htm
 - Date / type: 2026-11-04 / Company filing (competitor)
 - Access: Fetched and checked 2026-11-14 (primary source)
+- Access: Full read 2026-11-27, daily scan (subagent fetch of the GlobeNewswire copy at https://finviz.com/news/415872/pacbio-announces-third-quarter-2026-financial-results): revenue $40.6M (Q3 2025 $38.4M); 15 Revio, 35 Vega; Revio pull-through ~$204k (was ~$236k); FY2026 guidance $155–160M; cash and investments $199.4M; GeneDx long-read WGS partnership; interim CFO. Release text does not mention academic funding constraints.
 - Supports: Scan evidence for a score note or market-signal row; not proof of a numerical score.
 - Limits: Company-reported results; Vega placements are not usage or share data.
 - Cited in map: 1
@@ -1197,6 +1198,7 @@ One entry per map source, as of **V069 (2026-11-20)**. Follow `SOURCE_DOCUMENTAT
 - Access: Full read 2026-11-24, daily scan (subagent fetch): still 44 listings (header "44 Results"); United States: Angstrom Innovation, Renew Biotechnologies, UCSD CMI; Americas: Plasmidsaurus; Canada: Flow Genomics, McGill, MPGI, Guelph, Alberta MBSU; no Latin American entry.
 - Access: Full read 2026-11-25, daily scan (subagent fetch): still 44 listings, same 3 United States, 1 Americas (Plasmidsaurus) and 5 Canada entries; SeqCoast Genomics not listed; cores already selling ONT services (e.g. UBC CMMT, MGH CCIB) absent.
 - Access: Full read 2026-11-26, daily scan (subagent fetch): still 44 listings ("44 Results"), unchanged for the sixth check; United States: Angstrom Innovation, Renew Biotechnologies, UCSD CMI; Americas: Plasmidsaurus; Canada: Flow Genomics, McGill, MPGI, Guelph, Alberta MBSU; no Central/South American entry.
+- Access: Full read 2026-11-27, daily scan (subagent fetch): still 44 listings ("44 Results"), unchanged for the seventh check; United States: Angstrom Innovation, Renew Biotechnologies, UCSD CMI; Plasmidsaurus cards for Americas, Europe and Asia Pacific; Canada: Flow Genomics, McGill, MPGI, Guelph, Alberta MBSU.
 - Supports: 44 listings: about half academic, hospital or public institutes; 4 in the US, one of them academic. Eurofins, GenScript and GENEWIZ are absent. Providers can buy workflow training and show a 'Workflow-Trained' badge.
 - Limits: Listing is opt-in; it is not a complete map of who sells ONT-based services.
 - Cited in map: 23

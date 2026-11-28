@@ -263,3 +263,23 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 
 - **Core recharge table:** add {Northwestern NUSeq FY27: ONT MinION $1,000 / PromethION $1,850 internal ($2,312.50 external); PacBio Revio $1,850 ($2,220 external), SCAN-01}; {Illinois Carver eff. 2026-08-01: ONT GridION flow cell $1,470; Revio $2,200; +30.8% external, SCAN-02}; alongside NCI Frederick ($1,092 / $2,184) and Dartmouth ($1,264).
 - **Plasmid price table:** add {Illinois core Sanger $6.70, ready-to-load $3.70, SCAN-02}; {MGH CCIB for-profit rapid nanopore plasmid $15.88 (conflicting $23.85 snippet), SCAN-03}.
+
+## 2026-11-27
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | marketSignals (competitor health) / segments[core].scores.compete.note | PacBio: 35 Vega placements, guidance cut, "academic capital constraints" (11-14, AI summary) | Replace with primary figures: "PacBio Q3 2026: revenue $40.6M; 15 Revio, 35 Vega; Revio pull-through ~$204k (from ~$236k); FY2026 guidance $155–160M (from $155–165M); cash $199.4M." Drop the "academic capital constraints" clause unless another source supports it. | SCAN-20261127-01 (R18) | high (full read of the release) |
+| 2 | plasmid price table / segments[biopharma] channel note | MGH for-profit $15.88 flagged with conflicting $23.85 snippet (11-26 item 3) | Confirm $15.88 for-profit rapid plasmid/amplicon; drop the $23.85 flag (not on the for-profit rate card). Add MGH ladder: $9.99 MGB / $14.39 external academic (R72) / $15.88 for-profit. | SCAN-20261127-02 | high (full read) |
+| 3 | nextPins (plasmid → AAV) | MGH launch sequence plasmid 2022 → AAV 2025 (11-25 item 2) | Add price point: "MGH sells AAV genome sequencing at $278.25 per sample to for-profit customers, full-length amplicon $47.70." | SCAN-20261127-02 | high (full read; one core) |
+| 4 | segments[core].gaps (vendor content mix) / positioning | ONT marketing skips cores (11-18 to 11-25) | Add: "ONT sells construct QC direct to biopharma (Basel 'What You're Missing Matters' day on plasmid/AAV/mRNA QC, Nov 10) and pitches benchtop PromethION 2 Integrated to small and translational labs (sponsored The Scientist piece). Neither routes through cores." | SCAN-20261127-03, -05 | medium (event snippet-only; sponsored piece full read) |
+| 5 | segments[methyl].scores.compete.note | Illumina 5-Base price listed as an open gap | Add: "UCLA TCGB lists Illumina 5-Base library prep at $144.61 per sample (prep only)." | SCAN-20261127-06 | low (snippet-only, undated) |
+| 6 | plasmid price table / core-adoption timeline | (current list) | Add {Université de Sherbrooke RNomics, plasmid sequencing CAD $15 (UdS rate), platform unverified, snippet-only}. | SCAN-20261127-04 | low (snippet-only) |
+| 7 | serviceProviders.directory | 44 listings, re-confirmed 2026-11-26 | Re-confirmed 2026-11-27: still 44, unchanged (seventh check). | SCAN-20261127-07 | high |
+
+**Status note:** item 1 supersedes the "academic capital constraints" wording in 11-14's PacBio item (SCAN-20261114-02) and refines the guidance figures; the Vega placement count (35) stands. Item 2 resolves the open flag in 11-26 item 3.
+
+### Proposed content blocks (data, not code)
+
+- **Plasmid price table:** add {MGH CCIB for-profit rapid plasmid/amplicon $15.88, SCAN-02}; {Sherbrooke RNomics CAD $15, snippet-only, SCAN-04}.
+- **Core service ladder (MGH, for-profit):** {plasmid/amplicon $15.88; full-length amplicon $47.70; AAV genome $278.25; SCAN-02}, shown next to the MGH launch years (2022 / 2026 / 2025).
+- **Competitor health row:** {PacBio Q3 2026: Revio 15, Vega 35, Revio pull-through ~$204k vs ~$236k, guidance $155–160M, SCAN-01}.
