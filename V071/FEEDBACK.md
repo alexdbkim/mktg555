@@ -29,3 +29,13 @@ Interview 1, with an academic nanopore researcher (an expert user who also build
 
 - Fill in the interview date in the notes and the evidence note.
 - The buyer question (who approves a new core service) is still open. Plan a follow-up.
+
+## Beachhead interface
+
+The selected chart tab shows only its matching supporting section: Adoption shows "What could block adoption?", By application shows the application assessment, and Next pins shows beachhead scouting. Other sections are hidden without losing their exploration state. Both HTML variants contain this behavior.
+
+By application numbers follow the chart from left to right, and top to bottom for applications stacked at the same position. The legend and application assessment use the same numbering and order; application IDs and evidence are unchanged.
+
+Next pins uses a responsive roadmap: already-crossed applications, the proposed beachhead, and numbered follow-on steps. Every candidate shows a labeled score out of 5, including small plasmid labs (no X). Its ownership-counterexample label remains, and outbreak surveillance remains a separate pathway rather than feeding the core. Cards select candidates; crossed applications and step arrows open their original reasoning and sources.
+
+The separate hypothesis panel is removed. Its summary, validation question, full reasoning, sources and caveat live in the four scouting cards; the selected card retains the dark-blue theme. Every chart tab uses the full width. Next pins restores connecting arrows from the plasmid reference to cores, then from cores to research biopharma and epigenetics. Arrows follow the saved relationships in both wide and stacked layouts, routed around the text; step controls open their reasoning. Intro product imagery is unchanged.

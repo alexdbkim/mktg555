@@ -229,7 +229,7 @@ function navigate(page, push = true, focus = true) {
   hideTooltip(); if ($("detail-dialog").open) $("detail-dialog").close();
   state.page = page;
   document.querySelectorAll(".page").forEach(el => { el.hidden = el.id !== `page-${page}`; });
-  if (page==="beachhead") {drawChart();renderCandidates();renderDecision();renderBarriers();renderCrossing();}
+  if (page==="beachhead") {drawChart();renderCandidates();renderBarriers();renderCrossing();}
   document.querySelectorAll("[data-page]").forEach(link => {
     if (link.dataset.page === page) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
   });
@@ -259,7 +259,7 @@ function selectSegment(id, updateURL = true) {
     state.compareB=previous!==id?previous:STRATEGY.segments.find(s=>s.id!==id).id;
     $("compare-b").value=state.compareB;
   }
-  preserveFocus(() => { renderDecision(); renderCandidates(); drawChart(); renderCompare(); renderProduct(); renderBuyer(); });
+  preserveFocus(() => { renderCandidates(); drawChart(); renderCompare(); renderProduct(); renderBuyer(); });
   updateContext();
   if (updateURL && enabled("shared-context")) history.replaceState(null, "", hashFor(state.page));
   status(`${shortName(id)} selected across the guide; compared with ${shortName(state.compareB)}. Saved hypothesis unchanged.`);
@@ -268,29 +268,22 @@ function icon(id) {
   const drawing = { core: '<path d="M3 19V6l9-4 9 4v13M7 9h2m6 0h2M7 13h2m6 0h2M10 19v-3h4v3"/>', biopharma: '<path d="M9 3v6L4 19h16L15 9V3M8 3h8M7 14h10"/>', methyl: '<path d="M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9M8 6h8M8 18h8"/>', small: '<path d="M4 8h16v12H4zM8 8V4h8v4M9 14h6"/>' };
   return `<span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">${drawing[id] || drawing.core}</svg></span>`;
 }
-function decisionContent(s) {
-  const p = presentation(s.id), baseline = s.id === STRATEGY.recommendation.segmentId;
-  return `
-    <p class="eyebrow">${baseline ? "Working beachhead hypothesis" : "Alternative under exploration"}</p>
-    <h2>${escapeHTML(p.short)}</h2>
-    <img src="assets/minion-showcase.webp" alt="ONT MinION with its lid open and flow cell visible; device availability is not evidence of demand" width="800" height="600">
-    <p>${escapeHTML(baseline ? STRATEGY.recommendation.short||STRATEGY.recommendation.call : p.job)}</p>
-    <p class="key-question"><strong>To validate</strong><br>${escapeHTML(p.question || s.scores.target.note)}</p>
-    <div class="decision-links">
-      ${baseline&&STRATEGY.recommendation.short?'<button type="button" class="text-button" data-full-call="1">Full reasoning</button>':""}
-      <button type="button" class="text-button" data-evidence-for="${escapeHTML(s.id)}">Sources (${s.evidenceRefs.length})</button>
-    </div>
-    <p class="caption">${baseline ? "A hypothesis, not a proven winner." : "Saved recommendation has not changed."}</p>`;
-}
-function renderDecision() {
-  $("decision-card").innerHTML = `
-    <div class="decision-content">${decisionContent(segment(state.selected))}</div>
-    <div class="decision-sizer" aria-hidden="true" inert>${STRATEGY.segments.map(s=>`<div class="decision-content">${decisionContent(s)}</div>`).join("")}</div>`;
-}
 function renderCandidates() {
   $("candidate-cards").innerHTML = STRATEGY.segments.map(s => {
     const value = scoreOf(s), assessment = assess(s);
-    return `<button type="button" id="candidate-${escapeHTML(s.id)}" class="candidate" data-segment="${escapeHTML(s.id)}" aria-pressed="${s.id === state.selected}" ${tip(`${s.name}. ${s.job} ${assessment.excluded ? "Screened out only under the illustrative project scores." : "Buyer roles and scores are unverified judgments."}`)}>${enabled("scout-cards") ? icon(s.id) : ""}<span class="candidate-name">${escapeHTML(shortName(s.id))}</span>${enabled("scout-cards") ? `<span class="candidate-score" aria-label="${value === null ? "No illustrative score" : "Illustrative score " + value.toFixed(2)}">${value === null ? "?" : value.toFixed(2)}</span>` : ""}<span class="candidate-job">${escapeHTML(presentation(s.id).job)}</span>${assessment.excluded ? '<span class="candidate-badge">Ownership counterexample</span>' : ""}</button>`;
+    const p = presentation(s.id), baseline = s.id === STRATEGY.recommendation.segmentId;
+    return `<article class="candidate${s.id===state.selected?" is-selected":""}" data-segment="${escapeHTML(s.id)}" aria-labelledby="candidate-name-${escapeHTML(s.id)}">
+      <button type="button" id="candidate-${escapeHTML(s.id)}" class="candidate-select" data-segment="${escapeHTML(s.id)}" aria-pressed="${s.id===state.selected}" aria-describedby="candidate-summary-${escapeHTML(s.id)}" ${tip(`${s.name}. ${s.job} ${assessment.excluded?"Screened out only under the illustrative project scores.":"Buyer roles and scores are unverified judgments."}`)}>
+        <span class="candidate-context">${baseline?"Working hypothesis":"Alternative candidate"}</span>
+        ${enabled("scout-cards")?icon(s.id):""}<span id="candidate-name-${escapeHTML(s.id)}" class="candidate-name">${escapeHTML(p.short)}</span>
+        ${enabled("scout-cards")?`<span class="candidate-score">${value===null?"Score not assessed":"Score "+value.toFixed(2)+" / 5"}</span>`:""}
+      </button>
+      <p id="candidate-summary-${escapeHTML(s.id)}" class="candidate-job">${escapeHTML(baseline?STRATEGY.recommendation.short||STRATEGY.recommendation.call:p.job)}</p>
+      <p class="candidate-question"><strong>To validate</strong><span>${escapeHTML(p.question||s.scores.target.note)}</span></p>
+      ${assessment.excluded?'<span class="candidate-badge">Ownership counterexample</span>':""}
+      <div class="candidate-links">${baseline?'<button type="button" class="text-button" data-full-call="1">Full reasoning</button>':""}<button type="button" class="text-button" data-evidence-for="${escapeHTML(s.id)}">Sources (${s.evidenceRefs.length})</button></div>
+      <p class="caption">${baseline?"A hypothesis, not a proven winner.":"Saved recommendation has not changed."}</p>
+    </article>`;
   }).join("");
 }
 function svgText(text, x, y, max = 24, color = "#315b6d", size = 12) {
@@ -301,23 +294,24 @@ function svgText(text, x, y, max = 24, color = "#315b6d", size = 12) {
 }
 const mapTabs = () => `<div class="segmented"><button data-map="curve" type="button" aria-pressed="${state.map==="curve"}">Adoption</button>${STRATEGY.applications?`<button data-map="apps" type="button" aria-pressed="${state.map==="apps"}">By application</button>`:""}<button data-map="pins" type="button" aria-pressed="${state.map==="pins"}">Next pins</button></div>`;
 const VERDICTS = { crossed: { label: "Crossed", cls: "v-crossed" }, crossing: { label: "In the chasm", cls: "v-crossing" }, early: { label: "Early market", cls: "v-early" }, unproven: { label: "Not established", cls: "v-unproven" } };
+const APPLICATION_BANDS = { unproven: [55, 150], early: [165, 285], crossing: [362, 362], crossed: [455, 600] };
 const MARKS = { yes: ["✓", "Met"], partial: ["◐", "Partly met"], no: ["✗", "Not met"], unknown: ["?", "Unknown"] };
 const appById = id => (STRATEGY.applications?.items || []).find(a => a.id === id);
+const orderedApplications = () => Object.keys(APPLICATION_BANDS).flatMap(verdict => (STRATEGY.applications?.items || []).filter(a => a.verdict === verdict));
 const curveY = x => 237 - 183 * Math.exp(-Math.pow((x - 520) / 190, 2) / 2);
 function drawApps() {
-  const svg = $("chasm-chart"), A = STRATEGY.applications;
+  const svg = $("chasm-chart"), applications = orderedApplications();
   svg.setAttribute("viewBox", "0 0 900 320");
   $("map-tabs").innerHTML = mapTabs();
   const path = (start, end) => { let d = ""; for (let x = start; x <= end; x += 5) d += `${x === start ? "M" : "L"}${x},${curveY(x).toFixed(1)} `; return d; };
-  const bands = { unproven: [55, 150], early: [165, 285], crossing: [362, 362], crossed: [455, 600] };
-  const groups = {}; A.items.forEach(a => (groups[a.verdict] ||= []).push(a));
+  const groups = {}; applications.forEach(a => (groups[a.verdict] ||= []).push(a));
   let g = `<path d="${path(340,875)} L875 245 L340 245Z" fill="#eaf7fb"/><path d="${path(35,300)}" fill="none" stroke="#80aeba" stroke-width="3"/><path d="${path(340,875)}" fill="none" stroke="#007fa8" stroke-width="3"/><line x1="35" y1="245" x2="875" y2="245" stroke="#d6e5eb"/><rect x="303" y="30" width="34" height="215" fill="#014366" rx="3"/><text x="321" y="139" fill="#fff" text-anchor="middle" font-size="11" letter-spacing="2" transform="rotate(-90 321 139)">THE CHASM</text><text x="165" y="20" fill="#526d79" text-anchor="middle" font-size="11">EARLY MARKET</text><text x="590" y="20" fill="#014366" text-anchor="middle" font-size="11">MAINSTREAM / PRAGMATISTS</text>`;
   Object.entries(groups).forEach(([verdict, items]) => {
-    const [x0, x1] = bands[verdict] || bands.unproven;
+    const [x0, x1] = APPLICATION_BANDS[verdict] || APPLICATION_BANDS.unproven;
     items.forEach((a, i) => {
       const x = items.length === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (items.length - 1);
       const top = verdict === "crossing" ? 70 + i * 52 : curveY(x) - 8 - (i % 2) * 30;
-      const n = A.items.indexOf(a) + 1, sel = state.app === a.id;
+      const n = applications.indexOf(a) + 1, sel = state.app === a.id;
       g += `<g class="chart-node" id="app-node-${a.id}" role="button" tabindex="0" data-app="${a.id}" aria-pressed="${sel}" aria-label="${escapeHTML(a.name)}: ${escapeHTML(VERDICTS[a.verdict].label)}"><circle cx="${x}" cy="${top}" r="${sel ? 15 : 12}" class="app-dot ${VERDICTS[a.verdict].cls}${a.inScope ? "" : " out-scope"}"/><text x="${x}" y="${top + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${n}</text></g>`;
     });
   });
@@ -326,14 +320,14 @@ function drawApps() {
 }
 function renderAppDetail() {
   const A = STRATEGY.applications, a = appById(state.app);
-  const legend = A.items.map((x, i) => `<button type="button" class="app-chip" data-app="${x.id}" aria-pressed="${state.app === x.id}"><span class="app-num ${VERDICTS[x.verdict].cls}">${i + 1}</span>${escapeHTML(x.short || x.name)}</button>`).join("");
+  const legend = orderedApplications().map((x, i) => `<button type="button" class="app-chip" data-app="${x.id}" aria-pressed="${state.app === x.id}"><span class="app-num ${VERDICTS[x.verdict].cls}">${i + 1}</span>${escapeHTML(x.short || x.name)}</button>`).join("");
   $("stage-detail").innerHTML = `<div class="app-legend">${legend}</div>` + (a ? `<p><strong>${escapeHTML(a.name)}.</strong> ${escapeHTML(a.summary)} ${citations(a.refs)}</p>` : `<p class="caption">${escapeHTML(A.chartNote)}</p>`);
 }
 function renderCrossing() {
   const A = STRATEGY.applications, box = $("app-crossing");
   if (!A || !box) return;
   const head = A.markers.map(m => `<th scope="col"><button type="button" class="th-help" data-marker="${m.id}" ${tip(m.help)}>${escapeHTML(m.label)}</button></th>`).join("");
-  const rows = A.items.map((a, i) => `<tr class="${state.app === a.id ? "row-selected" : ""}"><th scope="row"><button type="button" class="app-row" data-app-open="${a.id}"><span class="app-num ${VERDICTS[a.verdict].cls}">${i + 1}</span>${escapeHTML(a.name)}</button>${a.inScope ? "" : '<span class="scope-tag">outside project scope</span>'}</th><td><span class="verdict ${VERDICTS[a.verdict].cls}">${escapeHTML(VERDICTS[a.verdict].label)}</span></td>${A.markers.map(m => { const v = a.markers[m.id] || "unknown"; return `<td class="mark mark-${v}"><span aria-hidden="true">${MARKS[v][0]}</span><span class="sr-only">${MARKS[v][1]}</span></td>`; }).join("")}<td>${citations(a.refs.slice(0, 3))}</td></tr>`).join("");
+  const rows = orderedApplications().map((a, i) => `<tr class="${state.app === a.id ? "row-selected" : ""}"><th scope="row"><button type="button" class="app-row" data-app-open="${a.id}"><span class="app-num ${VERDICTS[a.verdict].cls}">${i + 1}</span>${escapeHTML(a.name)}</button>${a.inScope ? "" : '<span class="scope-tag">outside project scope</span>'}</th><td><span class="verdict ${VERDICTS[a.verdict].cls}">${escapeHTML(VERDICTS[a.verdict].label)}</span></td>${A.markers.map(m => { const v = a.markers[m.id] || "unknown"; return `<td class="mark mark-${v}"><span aria-hidden="true">${MARKS[v][0]}</span><span class="sr-only">${MARKS[v][1]}</span></td>`; }).join("")}<td>${citations(a.refs.slice(0, 3))}</td></tr>`).join("");
   box.innerHTML = `<div class="section-caption"><h2 id="heading-crossing">${escapeHTML(A.question)}</h2></div><p class="crossing-lede">${escapeHTML(A.framing)}</p><div class="table-wrap market-panel"><table class="signal-table crossing-table"><caption>Moore's markers of a crossed niche, by application (team judgments from cited evidence)</caption><thead><tr><th scope="col">Application</th><th scope="col">Verdict</th>${head}<th scope="col">Key sources</th></tr></thead><tbody>${rows}</tbody></table></div><div class="signal-grid so-what">${A.soWhat.map(s => `<article class="signal-card"><span class="lens-tag">${escapeHTML(s.lens)}</span><p>${escapeHTML(s.text)}</p><p class="caption">${citations(s.refs)}</p></article>`).join("")}</div>`;
 }
 function openApp(id, opener) {
@@ -346,8 +340,18 @@ function openApp(id, opener) {
 function drawChart() {
   stopStageAnimation();
   const svg = $("chasm-chart");
-  if (enabled("next-pin-map") && state.map === "pins") { drawPins(); return; }
-  if (state.map === "apps" && STRATEGY.applications) { drawApps(); return; }
+  const showPins = enabled("next-pin-map") && state.map === "pins";
+  const showApplications = state.map === "apps" && Boolean(STRATEGY.applications);
+  svg.toggleAttribute("hidden", showPins);
+  $("pin-roadmap").hidden = !showPins;
+  $("heading-chart").textContent = showPins ? "Build on trust. Choose the next pin." : showApplications ? "Where each application stands" : "The leap to routine use";
+  $("chart-caveat").textContent = showPins ? "Scores are weighted team judgments out of 5, not confidence or adoption rates. The steps show proposed expansion, not score order." : "Conceptual visualization. Not measured ONT market share or an adoption forecast.";
+  $("beachhead-scouting").hidden = !showPins;
+  $("beachhead-deepdives").hidden = showPins;
+  $("adoption-checklist").hidden = showPins || showApplications;
+  $("application-analysis").hidden = !showApplications;
+  if (showPins) { drawPins(); return; }
+  if (showApplications) { drawApps(); return; }
   svg.setAttribute("viewBox","0 0 900 320");
   $("map-tabs").innerHTML = enabled("next-pin-map") ? mapTabs() : "";
   if (!enabled("adoption-curve")) {
@@ -425,31 +429,68 @@ function selectStage(id) {
   };
   stageAnimationFrame=requestAnimationFrame(tick);
 }
-function knockedPins(positions) {
-  const K=STRATEGY.knockedDown||[]; if(!K.length) return svgText("Early research applications",105,115,18);
-  let g=svgText("Already knocked down (via partners)",107,42,20,"#014366",11);
-  K.forEach((k,i)=>{const x=107,y=105+i*110,to=k.feeds&&positions[k.feeds];
-    if(to) g+=`<line x1="${x+24}" y1="${y}" x2="${to[0]-32}" y2="${to[1]}" stroke="#8fb7c6" stroke-width="2" marker-end="url(#pin-arrow)"/>`;
-    g+=`<g class="chart-node knocked-pin" role="button" tabindex="0" data-knocked="${i}" aria-label="${escapeHTML(k.label)}, already crossed ${escapeHTML(k.via)}" ${tip(k.link)}><circle cx="${x}" cy="${y}" r="22" fill="#014366"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="15">✓</text>${svgText(k.label,x,y+38,18,"#014366",11)}</g>`;});
-  return g;
+function pinCard(s) {
+  const score = scoreOf(s), screened = assess(s).excluded;
+  const description = {
+    core: "Consultation, difficult samples and raw data.",
+    biopharma: "Research construct and AAV checks.",
+    methyl: "Expand after modified-base accuracy earns trust.",
+    small: "Buy a usable result without owning a sequencer."
+  }[s.id] || presentation(s.id).job;
+  return `<button type="button" id="pin-${escapeHTML(s.id)}" class="pin-node${s.id===STRATEGY.recommendation.segmentId?" is-beachhead":""}${screened?" is-screened":""}" data-segment="${escapeHTML(s.id)}" aria-pressed="${state.selected===s.id}" aria-label="${escapeHTML(s.name)}. ${score===null?"Score not assessed":"Score "+score.toFixed(2)+" out of 5"}. ${screened?"Ownership counterexample. ":""}Explore this candidate." ${tip(s.job)}>
+    <span class="pin-score"><span>Score</span><strong>${score===null?"?":score.toFixed(2)}</strong><span>${score===null?"Not assessed":"out of 5"}</span></span>
+    <span class="pin-node-copy"><strong>${escapeHTML(shortName(s.id))}</strong><span>${escapeHTML(description)}</span>${screened?'<span class="pin-screened-label">Ownership counterexample</span>':""}</span>
+  </button>`;
 }
 function drawPins() {
-  const svg = $("chasm-chart"), positions = { core:[370,130], biopharma:[710,85], methyl:[710,225], small:[355,275] };
-  const extra=STRATEGY.segments.filter(s=>!positions[s.id]);
-  extra.forEach((s,i)=>{positions[s.id]=[350+(i%2)*350,380+Math.floor(i/2)*120];});
-  svg.setAttribute("viewBox",`0 0 900 ${Math.max(380,extra.length?480+Math.floor((extra.length-1)/2)*120:380)}`);
+  const baseline = segment(STRATEGY.recommendation.segmentId);
+  const paths = (STRATEGY.adjacencies || []).map((edge,index)=>({edge,index})).sort((a,b)=>(a.edge.order||a.index+1)-(b.edge.order||b.index+1));
+  const followons = new Set(paths.map(({edge})=>edge.to));
+  const alternatives = STRATEGY.segments.filter(s=>s.id!==baseline.id&&!followons.has(s.id));
+  const crossed = (STRATEGY.knockedDown || []).map((k,i)=>`<button type="button" id="pin-crossed-${escapeHTML(k.id)}" class="pin-crossed" data-knocked="${i}" ${tip(k.link)}>
+    <span class="pin-crossed-icon" aria-hidden="true">&#10003;</span><strong>${escapeHTML(k.label)}</strong><span>${escapeHTML(k.via)}</span>
+    <span class="pin-reference">${k.feeds?"Trust carries to "+escapeHTML(shortName(k.feeds))+" &rarr;":"Separate pathway; no direct core link"}</span>
+  </button>`).join("");
+  const next = paths.map(({edge,index})=>{
+    const leverage = edge.leverage.split(":")[0];
+    const label = leverage==="Whole-product leverage" ? "Reuse the workflow" : leverage==="Word-of-mouth leverage" ? "Add an application" : leverage;
+    return `<article class="pin-followon">
+      <button type="button" class="pin-link" data-edge="${index}" aria-label="Explore proposed path: ${escapeHTML(edge.label)}" ${tip(edge.extra)}><span class="pin-step-number">${edge.order||index+1}</span><span class="pin-link-copy"><strong>${escapeHTML(label)}</strong><span>From ${escapeHTML(shortName(edge.from))}</span></span><span class="pin-link-arrow" aria-hidden="true">&rarr;</span></button>
+      ${pinCard(segment(edge.to))}
+    </article>`;
+  }).join("");
   $("map-tabs").innerHTML = mapTabs();
-  let graph = '<defs><marker id="pin-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#007fa8"/></marker></defs><rect x="25" y="22" width="165" height="265" rx="10" fill="#edf6f9"/><rect x="200" y="22" width="35" height="265" fill="#014366" rx="3"/><text x="220" y="155" text-anchor="middle" fill="#fff" font-size="11" transform="rotate(-90 220 155)">THE CHASM</text>'+knockedPins(positions);
-  (STRATEGY.adjacencies || []).forEach(edge => {
-    const from=positions[edge.from],to=positions[edge.to];
-    if (from && to) graph+=`<line x1="${from[0]+32}" y1="${from[1]}" x2="${to[0]-35}" y2="${to[1]}" stroke="#007fa8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#pin-arrow)"/>`+(edge.order&&from&&to?`<circle cx="${(from[0]+to[0])/2}" cy="${(from[1]+to[1])/2}" r="11" fill="#fff" stroke="#007fa8"/><text x="${(from[0]+to[0])/2}" y="${(from[1]+to[1])/2+4}" text-anchor="middle" font-size="11" fill="#007fa8">${edge.order}</text>`:"");
-  });
-  STRATEGY.segments.forEach(s => {
-    const [x,y] = positions[s.id], out=assess(s).excluded;
-    graph+=`<g class="chart-node" id="pin-${s.id}" role="button" tabindex="0" data-segment="${s.id}" ${tip(s.job+" Rank is not an expansion path.")} aria-label="${escapeHTML(s.name)}${out?", illustrative ownership counterexample":""}" aria-pressed="${state.selected===s.id}"><circle cx="${x}" cy="${y}" r="27" fill="${state.selected===s.id?"#007fa8":"#e5f4f9"}" stroke="${out?"#9a2737":"#007fa8"}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${state.selected===s.id?"#fff":"#014366"}" font-size="12">${out?"X":(scoreOf(s)?.toFixed(1)||"?")}</text>${svgText(shortName(s.id),x,y+46,24)}</g>`;
-  });
-  svg.innerHTML=graph;installChartButtons();$("stage-controls").innerHTML="";
-  $("stage-detail").innerHTML=`${(STRATEGY.knockedDown||[]).length?`<p><strong>Already knocked down, through partners:</strong> ${(STRATEGY.knockedDown).map((k,i)=>`<button type="button" class="text-button" data-knocked="${i}">${escapeHTML(k.label)}</button>`).join(" / ")}. <strong>Proposed path:</strong> the numbered arrows.</p>`:""}<strong>Proposed reuse—not proven expansion.</strong> ${(STRATEGY.adjacencies||[]).map((edge,i)=>`<button type="button" class="text-button" data-edge="${i}" ${tip(edge.extra)}>${escapeHTML(edge.label)}</button>`).join(" / ")}<p class="caption">Dashed arrows stay attached to segment IDs. Preference changes never invent new market-entry paths.</p>`;
+  $("chart-button-layer")?.remove();
+  $("pin-roadmap").innerHTML=`<svg id="pin-connections" class="pin-connections" aria-hidden="true"></svg><div class="pin-roadmap-grid">
+    <section class="pin-lane pin-history"><h3><span class="pin-lane-dot crossed" aria-hidden="true"></span>Already crossed</h3><p class="pin-lane-note">Partners delivered the whole product.</p><div class="pin-history-list">${crossed||'<p class="caption">No crossed applications recorded.</p>'}</div></section>
+    <section class="pin-lane pin-focus"><h3><span class="pin-lane-dot" aria-hidden="true"></span>Proposed beachhead</h3><p class="pin-lane-note">Focus the next market-entry effort.</p>${pinCard(baseline)}${alternatives.length?`<div class="pin-alternatives"><p class="pin-other-heading">Not the next ownership target</p>${alternatives.map(pinCard).join("")}</div>`:""}</section>
+    <section class="pin-lane pin-next"><h3><span class="pin-lane-dot conditional" aria-hidden="true"></span>Then expand</h3><p class="pin-lane-note">Proposed steps, not a ranking.</p><div class="pin-followon-list">${next||'<p class="caption">No follow-on path proposed.</p>'}</div></section>
+  </div>`;
+  $("stage-controls").innerHTML="";
+  $("stage-detail").innerHTML='<p class="pin-roadmap-help">Select a scored card to explore the segment. Select a step arrow or a crossed application to inspect its reasoning and sources.</p>';
+  drawPinConnections();
+}
+function drawPinConnections() {
+  const map = $("pin-roadmap"), svg = $("pin-connections");
+  if (!svg || map.hidden || state.page!=="beachhead") return;
+  const bounds = map.getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
+  let graph = '<defs><marker id="pin-connection-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#007fa8"/></marker></defs>';
+  const connect = (fromId,toId,order) => {
+    const from = $(fromId)?.getBoundingClientRect(), to = $(toId)?.getBoundingClientRect();
+    if (!from || !to) return;
+    const horizontal = to.left-from.right>=12;
+    if (!horizontal && to.top<from.bottom) return;
+    const y1=from.top-bounds.top+from.height/2, y2=to.top-bounds.top+to.height/2;
+    const x1=(horizontal||order?from.right+3:from.left-3)-bounds.left;
+    const x2=(horizontal?to.left-5:order?to.right+5:to.left-5)-bounds.left;
+    const track=horizontal?(x1+x2)/2:order?bounds.width-(order===1?8:22):10;
+    const labelX=(x1+6*track+x2)/8;
+    graph+=`<g class="pin-connection" data-from="${escapeHTML(fromId)}" data-to="${escapeHTML(toId)}"><path d="M${x1},${y1} C${track},${y1} ${track},${y2} ${x2},${y2}" marker-end="url(#pin-connection-arrow)"/>${order?`<circle cx="${labelX}" cy="${(y1+y2)/2}" r="9"/><text x="${labelX}" y="${(y1+y2)/2+4}" text-anchor="middle">${order}</text>`:""}</g>`;
+  };
+  (STRATEGY.knockedDown||[]).forEach(k=>{if(k.feeds)connect("pin-crossed-"+k.id,"pin-"+k.feeds);});
+  (STRATEGY.adjacencies||[]).forEach((edge,i)=>connect("pin-"+edge.from,"pin-"+edge.to,edge.order||i+1));
+  svg.innerHTML=graph;
 }
 function installChartButtons() {
   if (!fixed("chart-buttons")) return;
@@ -696,7 +737,7 @@ function playIntroVideo(autoplay = false) {
   if (!autoplay) frame.focus({preventScroll:true});
 }
 function renderAll() {
-  renderDecision();renderCandidates();drawChart();renderBarriers();renderCrossing();renderCompare();renderWeights();renderProduct();renderLayers();renderBuyer();renderSources();renderLearning();renderMarket();renderAction();renderChallenges();updateContext();
+  renderCandidates();drawChart();renderBarriers();renderCrossing();renderCompare();renderWeights();renderProduct();renderLayers();renderBuyer();renderSources();renderLearning();renderMarket();renderAction();renderChallenges();updateContext();
 }
 function resetExploration() {
   closeIntroVideo();
@@ -713,14 +754,14 @@ function resetExploration() {
 function events() {
   document.addEventListener("click",event=>{
     if (pinnedHelp && event.target instanceof Element && !event.target.closest("[data-help],#tooltip")) hideTooltip();
-    const target=event.target instanceof Element?event.target.closest("button,a,.chart-node"):null;
+    const target=event.target instanceof Element?event.target.closest("button,a,.chart-node,.candidate"):null;
     if (!target) return;
     if (target.dataset.playIntro) {event.preventDefault();playIntroVideo();return;}
     if (target.dataset.closeIntro) {closeIntroVideo();$("ont-video-poster").focus({preventScroll:true});return;}
     if(fixed("skip-link")&&target.classList.contains("skip")){event.preventDefault();hideTooltip();$("main").focus({preventScroll:true});$("main").scrollIntoView({block:"start"});return;}
     if (target.dataset.page) {event.preventDefault();navigate(target.dataset.page);return;}
     if (target.dataset.go) {navigate(target.dataset.go);return;}
-    if (target.dataset.segment) {selectSegment(target.dataset.segment);return;}
+    if (target.dataset.segment) {selectSegment(target.dataset.segment);if(target.classList.contains("candidate"))$(`candidate-${target.dataset.segment}`).focus({preventScroll:true});return;}
     if (target.dataset.stage) {selectStage(target.dataset.stage);return;}
     if (target.dataset.map) {state.map=target.dataset.map;preserveFocus(drawChart);return;}
     if (target.dataset.app) {state.app=state.app===target.dataset.app?null:target.dataset.app;preserveFocus(()=>{drawChart();renderCrossing();});return;}
@@ -830,6 +871,7 @@ function events() {
   window.addEventListener("beforeprint",printBrief);
   window.addEventListener("afterprint",()=>{$("print-content").replaceChildren();});
   window.addEventListener("resize",positionTooltip);
+  new ResizeObserver(drawPinConnections).observe($("pin-roadmap"));
   stageMotionPreference.addEventListener("change",()=>{
     if (stageMotionPreference.matches&&stageAnimationFrame!==null) preserveFocus(drawChart);
     if (stageMotionPreference.matches&&$("ont-video-player")?.dataset.autoplay==="true") closeIntroVideo();

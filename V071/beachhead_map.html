@@ -76,23 +76,24 @@
     <section id="page-beachhead" class="page" aria-labelledby="heading-beachhead" hidden>
       <header class="page-heading"><p class="eyebrow">The strategic decision</p><h1 id="heading-beachhead" tabindex="-1">Where should ONT cross the chasm?</h1></header>
       <div class="beachhead-grid">
-        <aside class="decision-card" id="decision-card"></aside>
         <article class="visual-card">
-          <div class="card-top"><h2>The leap to routine use</h2><div id="map-tabs"></div></div>
-          <div id="chart-wrap"><svg id="chasm-chart" viewBox="0 0 900 320" role="group" aria-label="Conceptual chasm and research-use beachhead candidates"></svg></div>
+          <div class="card-top"><h2 id="heading-chart">The leap to routine use</h2><div id="map-tabs"></div></div>
+          <div id="chart-wrap"><svg id="chasm-chart" viewBox="0 0 900 320" role="group" aria-label="Conceptual chasm and research-use beachhead candidates"></svg><div id="pin-roadmap" hidden></div></div>
           <div id="stage-controls"></div>
           <div id="stage-detail" class="stage-detail"></div>
           <p class="caption" id="chart-caveat">Conceptual visualization. Not measured ONT market share or an adoption forecast.</p>
         </article>
       </div>
-      <div class="section-caption"><h2>Scout the possible beachheads</h2><span>Click, focus or tap to explore.</span></div>
-      <div id="candidate-cards" class="candidate-grid"></div>
-      <div class="beachhead-deepdives">
+      <section id="beachhead-scouting" aria-labelledby="heading-beachhead-scouting" hidden>
+        <div class="section-caption"><h2 id="heading-beachhead-scouting">Scout the possible beachheads</h2><span>Click, focus or tap to explore.</span></div>
+        <div id="candidate-cards" class="candidate-grid"></div>
+      </section>
+      <div id="beachhead-deepdives" class="beachhead-deepdives">
         <section id="adoption-checklist" class="beachhead-analysis" aria-labelledby="heading-adoption-checklist">
           <header class="analysis-heading"><h2 id="heading-adoption-checklist">What could block adoption?</h2><p>Buyer, demand, workflow and alternatives</p></header>
           <div id="barrier-strip"></div>
         </section>
-        <section id="application-analysis" class="beachhead-analysis" aria-labelledby="heading-crossing">
+        <section id="application-analysis" class="beachhead-analysis" aria-labelledby="heading-crossing" hidden>
           <div id="app-crossing" class="app-crossing"></div>
         </section>
       </div>
