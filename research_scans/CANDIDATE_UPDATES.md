@@ -283,3 +283,21 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 - **Plasmid price table:** add {MGH CCIB for-profit rapid plasmid/amplicon $15.88, SCAN-02}; {Sherbrooke RNomics CAD $15, snippet-only, SCAN-04}.
 - **Core service ladder (MGH, for-profit):** {plasmid/amplicon $15.88; full-length amplicon $47.70; AAV genome $278.25; SCAN-02}, shown next to the MGH launch years (2022 / 2026 / 2025).
 - **Competitor health row:** {PacBio Q3 2026: Revio 15, Vega 35, Revio pull-through ~$204k vs ~$236k, guidance $155–160M, SCAN-01}.
+
+## 2026-11-28
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].scores.reason.note | Qualifier: core Sanger ($3.70–6.70) still beats $15 mail-in for single-primer checks (11-24 to 11-26) | Hold, then add if confirmed: "Mail-in nanopore amplicon checks now reach about $5 a sample with overnight turnaround (Quintara AmpValue, Apr 2026), so the core's price edge on amplicon checks is gone; it keeps only convenience and single-primer Sanger reads." | SCAN-20261128-01 | low (secondary write-up, no primary release) |
+| 2 | serviceProviders.providers | Quintara: price unverified (11-18 gap) | Add {Quintara Biosciences: nanopore full-length amplicon "AmpValue" $4.99/sample, overnight, Boston/SF/LA/San Diego/Houston, Apr 2026, secondary source}; {Macrogen Europe: ONT whole-plasmid alongside Sanger, 20% bundle promo, no list price}. | SCAN-20261128-01, -06 | low–medium (one full read of a secondary site; one snippet) |
+| 3 | segments[core].scores.compete.note | US cores sell ONT as a PacBio alternative (11-26 item 1: Northwestern, Illinois) | Add Salk: "Salk IGC (rates eff. July 2025) prices a PromethION flow cell at $2,850 vs a Revio SMRT Cell at $3,040 (external nonprofit) and offers no Sanger or plasmid line." | SCAN-20261128-02 | high on the facts (full read; rates 16 months old) |
+| 4 | segments[biopharma].scores.whole.note / scope note | ONT sells construct QC direct to biopharma (11-27 item 4) | Add caution: "ONT's Basel QC day was described as covering GMP-aligned QC processes; the biopharma segment's whole product may be judged against GMP expectations, which this project's research-use scope excludes." | SCAN-20261128-03 | low (snippet-only; page 404) |
+| 5 | plasmid price table (Guelph row) | Guelph $19.50 academic / $25 commercial | Verify; a snippet of the services page shows $22 commercial. Do not change until the page is read. | SCAN-20261128-04 | low (snippet-only) |
+| 6 | serviceProviders.directory | 44 listings, re-confirmed 2026-11-27 | Re-confirmed 2026-11-28: still 44, unchanged (eighth check). | SCAN-20261128-07 | high |
+
+**Status note:** nothing earlier is superseded. Item 1 would qualify the 11-24/11-26 "core Sanger still cheap" items only if Quintara's price is confirmed from a primary source. Item 3 extends 11-26 item 1. Item 4 extends 11-27 item 4.
+
+### Proposed content blocks (data, not code)
+
+- **Core recharge table:** add {Salk IGC eff. 2025-07-01, external nonprofit/for-profit: ONT GridION flow cell $1,710 / $2,138; PromethION flow cell $2,850 / $3,563; Revio SMRT Cell $3,040 / $3,800; no Sanger, SCAN-02}; {UCLA TCGB ONT DNA library prep $216.15 external eff. 2026-07-01, snippet}; {Iowa ONT rapid prep $220 (1 sample) / $45 per sample (2–24) eff. 2026-03-01, snippet, SCAN-05}.
+- **Amplicon/plasmid price table:** add {Quintara AmpValue nanopore amplicon $4.99, overnight, secondary source, SCAN-01}.
