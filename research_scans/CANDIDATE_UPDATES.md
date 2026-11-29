@@ -301,3 +301,24 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 
 - **Core recharge table:** add {Salk IGC eff. 2025-07-01, external nonprofit/for-profit: ONT GridION flow cell $1,710 / $2,138; PromethION flow cell $2,850 / $3,563; Revio SMRT Cell $3,040 / $3,800; no Sanger, SCAN-02}; {UCLA TCGB ONT DNA library prep $216.15 external eff. 2026-07-01, snippet}; {Iowa ONT rapid prep $220 (1 sample) / $45 per sample (2–24) eff. 2026-03-01, snippet, SCAN-05}.
 - **Amplicon/plasmid price table:** add {Quintara AmpValue nanopore amplicon $4.99, overnight, secondary source, SCAN-01}.
+
+## 2026-11-29
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].scores.reason.note | Qualifier: core Sanger ($3.70–6.70) beats $15 mail-in for single-primer checks; 11-28 item 1 held pending a primary source | Add: "Mail-in nanopore amplicon checks now cost $4.99 with overnight turnaround (Quintara AmpValue, Apr 2026), so cores lose their price edge on amplicon checks. Whole-plasmid mail-in is still about $15, where core prices ($15–25) match it." | SCAN-20261129-01 | medium (primary release, full read; vendor claim; sites offering it unclear) |
+| 2 | serviceProviders.providers (Quintara) | 11-28 item 2: AmpValue $4.99, secondary source | Replace the source with Quintara's release (PR Newswire, Apr 16, 2026) and add the qualifier "linear amplicons only; plasmids not mentioned; platform not named". | SCAN-20261129-01 | high (on what the release says) |
+| 3 | plasmid price table (Guelph row) | $19.50 academic / $25 commercial; 11-28 item 5 flagged a $22 snippet | Keep $25 (confirmed on both Guelph pages); add "$17 each for 48+ batched; next-day; currency presumably CAD, undated". | SCAN-20261129-02 | high (full read of both pages) |
+| 4 | core-adoption timeline / plasmid price table | (current list) | Add {CHU de Québec–Université Laval: ONT whole-plasmid $20, runs every 1–2 weeks, 1–2 week turnaround, EPI2ME clone-validation report, Sanger kept, launched ~late 2025}. | SCAN-20261129-03 | high on facts (full read); launch date inferred |
+| 5 | segments[core].gaps | Whole-product gaps list | Add: "Turnaround depends on core volume: a low-volume core batches runs (Laval: every 1–2 weeks), so it can match mail-in on price but not on speed." | SCAN-20261129-03, -02 | medium (two cores) |
+| 6 | core-adoption timeline (Sanger exits) | NC State, UC Davis, Michigan exits | Add {Tufts University Core Facility: Sanger shut down, page updated June 9, 2026; no nanopore line shown}. Optional, low: {UCSF Genomics Core: Sanger reportedly discontinued, third-party listing, verify}. | SCAN-20261129-04, -05 | high (Tufts, full read) / low (UCSF) |
+| 7 | positioning / segments[core].gaps (ONT partner model) | ONT marketing goes around cores (11-27 item 4) | Add: "In November investor talks ONT called its plan partner-led, partnering where others bring validation, regulatory or market access, and said it will own research workflows itself. Named partners: Lonza, MyOme/Natera, a diagnostics licensee. No core or service provider was named." | SCAN-20261129-06, -07 | medium (one full read, one partial and likely AI-assisted) |
+| 8 | segments[biopharma].scores.whole.note / marketSignals | Biopharma QC pitch (11-27, 11-28) | Add: "ONT puts biopharma at about 8% of revenue, prices QC tests at about $1,000–2,000, and says biopharma could be its largest segment by 2030." | SCAN-20261129-06 | low (partial read of an AI-assisted transcript summary; verify against an RNS or results deck) |
+| 9 | serviceProviders.directory | 44 listings, re-confirmed 2026-11-28 | Re-confirmed 2026-11-29: still 44, unchanged (ninth check). | SCAN-20261129-08 | high |
+
+**Status note:** item 1 supersedes 11-28 item 1 (now backed by a primary source, and narrowed to amplicons). Item 2 supersedes 11-28 item 2's Quintara source. Item 3 resolves 11-28 item 5 (no change to the Guelph price; drop the $22 flag). Items 7–8 extend 11-27 item 4 and 11-28 item 4.
+
+### Proposed content blocks (data, not code)
+
+- **Mail-in vs core price ladder:** {amplicon: Quintara nanopore $4.99 overnight (SCAN-01) vs core Sanger $3.70–6.70}; {whole plasmid: Eurofins/Plasmidsaurus ~$15, 1–2 days vs Guelph $19.50/$25 next-day ($17 at 48+), Laval $20 at 1–2 weeks, MGH $9.99–15.88}.
+- **Sanger exits row:** add {Tufts, June 2026, no nanopore replacement, SCAN-04}.
