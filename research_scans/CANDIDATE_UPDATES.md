@@ -322,3 +322,19 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 
 - **Mail-in vs core price ladder:** {amplicon: Quintara nanopore $4.99 overnight (SCAN-01) vs core Sanger $3.70–6.70}; {whole plasmid: Eurofins/Plasmidsaurus ~$15, 1–2 days vs Guelph $19.50/$25 next-day ($17 at 48+), Laval $20 at 1–2 weeks, MGH $9.99–15.88}.
 - **Sanger exits row:** add {Tufts, June 2026, no nanopore replacement, SCAN-04}.
+
+## 2026-11-30
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].scores.reason.note / core-adoption timeline | Sanger exits row (NC State, UC Davis, Michigan, Tufts) | Add a "cores that skip long-read and plasmid work" row: "UT Austin GSAF (rates eff. July 2026) sells Illumina, single-cell and spatial services to internal users only, with no ONT, PacBio or Sanger line." Use as a counterexample: not every large core wants routine construct work back. | SCAN-20261130-01 | medium (full read of one page; a second GSAF page did not load) |
+| 2 | segments[core].gaps (turnaround bar) | 11-29 item 5: low-volume cores batch runs, can't match mail-in speed | Extend: "The mail-in bar is same-day: Eurofins claims over 90% of plasmid results by 5 pm ET on the day of receipt (vendor claim, via its Blue Heron storefront)." | SCAN-20261130-02 | medium (full read; vendor claim, not measured) |
+| 3 | serviceProviders.providers (Eurofins) | Eurofins $15 / $30 / $60, 1–2 business days (R10, R64) | Add: "Sells through a second storefront (Blue Heron Biotech) and prepaid 'Nanocoins' (1 / 2 / 4 per tier); advertises a free-plasmid trial. Not in ONT's provider directory." | SCAN-20261130-02, -03, -04 | medium (one full read, one partial; promo terms not read) |
+| 4 | serviceProviders.directory | 44 listings, re-confirmed 2026-11-29 | Re-confirmed 2026-11-30: still 44, unchanged (tenth check). | SCAN-20261130-04 | high |
+
+**Status note:** nothing earlier is superseded. Item 1 extends 11-29 item 6; item 2 extends 11-29 item 5. Item 3 partly answers the open "Eurofins tier prices" gap for the US site (tiers match R64; EU per-tier euro prices are still open).
+
+### Proposed content blocks (data, not code)
+
+- **Core landscape row "Cores without ONT or Sanger":** {UT Austin GSAF, rates eff. 2026-07-01, internal-only Illumina/single-cell/spatial, SCAN-01}.
+- **Turnaround ladder:** {Eurofins mail-in: >90% same day by 5 pm ET (vendor claim, SCAN-02)} → {Guelph / MGH core: next day} → {Laval core: 1–2 weeks (SCAN-20261129-03)}.
