@@ -338,3 +338,22 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 
 - **Core landscape row "Cores without ONT or Sanger":** {UT Austin GSAF, rates eff. 2026-07-01, internal-only Illumina/single-cell/spatial, SCAN-01}.
 - **Turnaround ladder:** {Eurofins mail-in: >90% same day by 5 pm ET (vendor claim, SCAN-02)} → {Guelph / MGH core: next day} → {Laval core: 1–2 weeks (SCAN-20261129-03)}.
+
+## 2026-12-01
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | serviceProviders.providers[Angstrom Innovation].price / .services | "Not checked; same-day drop-box pickup" / "Nanopore DNA, microbial" | price: "Whole plasmid and amplicon from $7; no-miniprep culture $15; bacterial genome from $75; results by 8 am next day (vendor page, © 2026)". services: "Whole plasmid, amplicon, bacterial and yeast genomes, microbial detection; drop box Bay Area and San Diego, mail-in elsewhere". | SCAN-20261201-01 | high on what the page lists (full read); "from" conditions unknown |
+| 2 | plasmid price table / segments[core].scores.reason.note | Mail-in whole plasmid ~$15 (Eurofins, Plasmidsaurus); core near parity (11-29) | Add a low anchor: "Cheapest ONT-listed US mail-in: $7 (Angstrom). Cores at $15.88–25 are 2–3× the floor, so core price parity holds only against the $15 tier." | SCAN-20261201-01; SCAN-20261129-02, -03 | medium (vendor claim, "from" price) |
+| 3 | segments[small] ownership note ("Owning loses to per-sample outsourcing at low volume; a MinION starter kit and flow cells only pay off at steady volume") | as quoted | Add a counterpoint: "A Sept 2026 preprint (PICARD-seq) describes a same-day in-house MinION workflow for pooled plasmids, aimed at individual labs; its claimed per-sample cost is a few US dollars (unverified, excludes labour)." Don't change the score until the full text is verified. | SCAN-20261201-02 | low (partial read; cost from summary; preprint) |
+| 4 | serviceProviders.providers (Eurofins) | 11-30 item 3: "advertises a free-plasmid trial" | Specify: "$30 one-time promo code ('2 free plasmids') open to every customer; no end date shown." | SCAN-20261201-03 | medium (terms from model summary of page) |
+| 5 | serviceProviders.providers (Microsynth) | (in directory list; no service detail) | Add: "Full PlasmidSeq accepts E. coli liquid cultures without miniprep from Oct 5, 2026." | SCAN-20261201-05 | medium (newsletter landing page; no price) |
+| 6 | segments[methyl] evidence (accuracy doubt from interview I1) | Interviewee doubts methylation accuracy | Add an independent counterweight: "MethylBench (Saarland/Tübingen preprint, 2026) found ONT concordant with short-read methods once coverage is filtered, though it needs higher, more uniform coverage; authors favour ONT for phasing/multimodal work, not genome-wide discovery." Keep the next-pin order unchanged. | SCAN-20261201-04 | low–medium (abstract only; preprint) |
+| 7 | serviceProviders.directory | 44 listings, re-confirmed 2026-11-30 | Re-confirmed 2026-12-01: still 44, unchanged (eleventh check). | SCAN-20261201-06 | high |
+
+**Status note:** item 2 qualifies 11-29's claim that "the core's whole-plasmid price parity holds" (parity holds against $15 providers only, not the $7 floor). Item 4 refines 11-30 item 3. Nothing else is superseded.
+
+### Proposed content blocks (data, not code)
+
+- **Mail-in vs core price ladder (update of 11-29 block):** {whole plasmid: Angstrom $7 next-morning (SCAN-01) → Eurofins/Plasmidsaurus ~$15 → MGH $15.88 for-profit → Laval $20 (1–2 wk) → Guelph $19.50/$25}; add an "in-house MinION (PICARD-seq preprint, claimed, unverified)" marker below the ladder.
+- **No-miniprep options row:** {Angstrom CulturePrep $15; Microsynth culture submission from Oct 2026; Plasmidsaurus ZeroPrep (price not checked)}. That's an augmented-product feature no core page in the register offers.
