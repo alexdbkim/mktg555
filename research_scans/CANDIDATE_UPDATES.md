@@ -357,3 +357,22 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 
 - **Mail-in vs core price ladder (update of 11-29 block):** {whole plasmid: Angstrom $7 next-morning (SCAN-01) → Eurofins/Plasmidsaurus ~$15 → MGH $15.88 for-profit → Laval $20 (1–2 wk) → Guelph $19.50/$25}; add an "in-house MinION (PICARD-seq preprint, claimed, unverified)" marker below the ladder.
 - **No-miniprep options row:** {Angstrom CulturePrep $15; Microsynth culture submission from Oct 2026; Plasmidsaurus ZeroPrep (price not checked)}. That's an augmented-product feature no core page in the register offers.
+
+## 2026-12-02
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | marketSignals (new entry) | (none on DZNE) | "Dec 2, 2026: DZNE picked ONT for a 25,000-genome neurodegeneration study (structural variants, repeats, DNA modifications incl. 5hmC) after weighing PacBio. A contested long-read win in research, at institute scale." | SCAN-20261202-01, -02 | high on the announcement (full read); medium on "contested" (GenomeWeb snippet) |
+| 2 | segments[methyl].scores.compete.note / references | Methylation is an add-on after interview I1's accuracy doubt (V071) | Add as a reference, not a score change: "Large research programmes now buy ONT partly for modifications in the same run (DZNE, Dec 2026). This is an institute flagship, not proof that pragmatist methylation labs will switch." Keep methylation as next-pin #2. | SCAN-20261202-01, -05; SCAN-20261201-04 | medium |
+| 3 | segments[biopharma].scores.reason.note | (construct/AAV verification) | Add: "A May 2026 NEJM case of AAV integration in a tumour, with authors calling for multiple integration-detection methods, raises the stakes for research-stage vector characterisation. One case; platform not named; post-dosing analysis is out of scope." | SCAN-20261202-06 | medium (release full read; paper not read) |
+| 4 | recommendation.call (risk note) or segments[core].partners note | "ONT should bring US cores that already run its platform into its service-provider programme" | Add a risk: "ONT's newsroom since October features only population-scale programmes (DZNE, NIRBA), not providers, cores or construct QC, so the provider-programme push for US cores is our proposal, not a visible ONT priority." | SCAN-20261202-03, -04; SCAN-20261202-10 | medium (emphasis inferred from four releases) |
+| 5 | segments[core].scores.target.note; marketSignals (NIH funding) | 11-14 item 5: FY27 request proposes NIH cuts; CR to Dec 11 | Update: "As of Dec 1, no stopgap agreed for Dec 11. A Senate FY27 Labor-HHS draft (Nov 16) reportedly adds ~$274M for NIH but caps upfront multi-year funding (snippet)." Replace after Dec 11 with the outcome. | SCAN-20261202-07a, -07b | medium (Fortune full) / low (Senate draft snippet-only) |
+| 6 | segments[small] ownership note / gaps | 12-01 item 3 (PICARD-seq counterpoint) | Add "R2C2/Chopper (bioRxiv 2025) is a second published in-house plasmid workflow" as supporting context only. | SCAN-20261202-11 | low (snippet-only) |
+| 7 | serviceProviders.providers[Plasmidsaurus] | ZeroPrep listed as separate service | Re-confirmed 2026-12-02: $15/$30/$60 tiers, ZeroPrep culture $20, "1,300+" drop boxes. | SCAN-20261202-08 | high |
+| 8 | serviceProviders.directory | 44 listings, re-confirmed 2026-12-01 | Re-confirmed 2026-12-02: still 44 (twelfth check). | SCAN-20261202-10 | high |
+
+**Status note:** nothing earlier is superseded. Item 5 updates 11-14 item 5 (still pending the Dec 11 outcome). Item 6 supports 12-01 item 3. Item 2 pairs with 12-01 item 6 (MethylBench) as a second counterweight to the I1 methylation doubt.
+
+### Proposed content blocks (data, not code)
+
+- **"Where ONT is winning now" strip (marketSignals):** {DZNE 25,000 genomes, Dec 2 2026, research, beat PacBio for the bid (SCAN-01/02)}; {NIRBA 2,200 direct-RNA samples, Nov 30 2026 (SCAN-03)}. Caption: flagships in population-scale research; none are cores or plasmid users.

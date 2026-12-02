@@ -82,6 +82,7 @@ One entry per map source, as of **V069 (2026-11-20)**. Follow `SOURCE_DOCUMENTAT
 - URL: https://plasmidsaurus.com/plasmid
 - Date / type: live, checked 2026-11-18 / Vendor offering
 - Access: Fetched 2026-11-18 by a research agent: $15 for standard whole plasmid (<25 kb), under one day
+- Access: Full read 2026-12-02, daily scan (subagent fetch): unchanged at $15 standard (<25 kb), $30 Big, $60 Huge, <1 day; ZeroPrep liquid culture $20; "1,300+" drop boxes; /pricing URL now 404.
 - Supports: Research context and questions only; not validation of a numerical score or buyer role.
 - Limits: Service availability does not establish current local cost or that every customer should outsource.
 - Cited in map: 13
@@ -1203,6 +1204,7 @@ One entry per map source, as of **V069 (2026-11-20)**. Follow `SOURCE_DOCUMENTAT
 - Access: Full read 2026-11-29, daily scan (subagent fetch): still 44 listings ("44 Results"), unchanged for the ninth check; United States: Angstrom Innovation, Renew Biotechnologies, UCSD CMI; Plasmidsaurus cards for Americas, Europe and Asia Pacific; Canada: Flow Genomics, McGill, MPGI, Guelph, Alberta MBSU. CHU de Québec–Laval (new ONT plasmid service) not listed.
 - Access: Full read 2026-11-30, daily scan (subagent fetch): still 44 listings ("44 Results", all 44 cards read), unchanged for the tenth check; United States: Angstrom Innovation, Renew Biotechnologies, UCSD CMI; Plasmidsaurus cards for Americas, Europe and Asia Pacific; Canada: Flow Genomics, McGill, MPGI, Guelph, Alberta MBSU. Eurofins (incl. its Blue Heron storefront), GenScript and GENEWIZ still absent.
 - Access: Full read 2026-12-01, daily scan (subagent fetch): still 44 listings ("44 Results", all 44 cards read), unchanged for the eleventh check; United States: Angstrom Innovation, Renew Biotechnologies, UCSD CMI; Plasmidsaurus cards for Americas, Europe and Asia Pacific; Canada: Flow Genomics, McGill, MPGI, Guelph, Alberta MBSU. Eurofins, GenScript and GENEWIZ/Azenta still absent.
+- Access: Full read 2026-12-02, daily scan (subagent fetch): still 44 listings ("44 Results", all cards read), unchanged for the twelfth check; United States: Angstrom Innovation, Renew Biotechnologies, UCSD CMI; Americas: Plasmidsaurus; Canada: Flow Genomics, McGill, MPGI, Guelph, Alberta MBSU; Eurofins, GenScript, GENEWIZ absent.
 - Supports: 44 listings: about half academic, hospital or public institutes; 4 in the US, one of them academic. Eurofins, GenScript and GENEWIZ are absent. Providers can buy workflow training and show a 'Workflow-Trained' badge.
 - Limits: Listing is opt-in; it is not a complete map of who sells ONT-based services.
 - Cited in map: 23
@@ -1273,6 +1275,7 @@ One entry per map source, as of **V069 (2026-11-20)**. Follow `SOURCE_DOCUMENTAT
 - URL: https://www.genewiz.com/public/services/whole-plasmid-sequencing
 - Publisher / page date / type label: GENEWIZ / Azenta / live, undated / Vendor claim (service provider)
 - Access on 2026-11-20: full read.
+- Access: Full read 2026-12-02, daily scan (subagent fetch): unchanged; Plasmid-EZ/Colony-EZ on ONT, same-day in designated areas or 8 AM next day near 6 overnight labs, one price regardless of size, no dollar price.
 - What the page says:
   - Colony-EZ, Plasmid-EZ, PCR-EZ and PCR-EZ Max all run on Oxford Nanopore (<25 kb). Amplicon-EZ runs on Illumina. Sanger services include AAV-ITR Sanger.
   - Results are same-day near the New Jersey facility or by 8 AM next day, from 6 overnight labs and 1,800+ drop boxes.
