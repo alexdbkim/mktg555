@@ -376,3 +376,21 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 ### Proposed content blocks (data, not code)
 
 - **"Where ONT is winning now" strip (marketSignals):** {DZNE 25,000 genomes, Dec 2 2026, research, beat PacBio for the bid (SCAN-01/02)}; {NIRBA 2,200 direct-RNA samples, Nov 30 2026 (SCAN-03)}. Caption: flagships in population-scale research; none are cores or plasmid users.
+
+## 2026-12-03
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].scores.reason.note / core-adoption timeline (Sanger exits row) | Sanger exits (NC State, UC Davis, Michigan, Tufts…); 11-30 "cores that skip long-read and plasmid work" row | Add a third pattern, "core as broker": "NYU Biology GenCore outsources Sanger to GENEWIZ ('primary and sole provider') and offers whole-plasmid sequencing only through a Plasmidsaurus drop box, paid by card or university PO (iBuy)." Treat as kill-criterion evidence (cores outsource rather than produce). | SCAN-20261203-01, -02 | high on what the pages say (full reads); one core |
+| 2 | serviceProviders (role note) / STRATEGY.serviceProviders | Providers = ONT's won customer, its channel and a rival to cores (V065) | Add: "Some cores already act as the providers' channel: they host drop boxes and set the provider up as a vendor on the university purchasing system (NYU: Plasmidsaurus listed as 'SNPsaurus' in iBuy)." | SCAN-20261203-01 | medium (one example) |
+| 3 | recommendation.call (alternative framing) or segments[core].alternative | Core facilities as the beachhead that wins back plasmid/Sanger volume with in-house ONT | Consider a variant for the team to weigh: "Cores may be the *whole-product integrator* (drop-off, billing, local support) rather than the sequencer; ONT wins either way when the provider runs ONT." Do not change scores on one example; look for more cores hosting provider drop boxes. | SCAN-20261203-01, -02; SCAN-20261130-01 | low–medium |
+| 4 | core Sanger price anchor (plasmid price table) | Core Sanger ~$3.70–6.70 per reaction | Add UAB: "$6 internal / $7 external per reaction, $408/$475 per plate, 1–2 days; no whole-plasmid service (© 2026)." | SCAN-20261203-03 | high (full read) |
+| 5 | core long-read price table | Salk PromethION flow cell $2,850 (external nonprofit) | Add UGA GGBC: "MinION $1,020 / $1,204 / $1,275; PromethION $1,410 / $1,663 / $1,762 per flow cell (UGA / non-UGA / commercial), library prep on inquiry." | SCAN-20261203-04 | high (full read) |
+| 6 | segments[core].scores.target.note; marketSignals (NIH funding) | 12-02 item 5: no stopgap agreed as of Dec 1 | Update: "Dec 3: Senate cloture filed on H.R.2913 as the CR vehicle; talks aim to extend into 2027 (end date not confirmed)." Replace after Dec 11 with the outcome. | SCAN-20261203-06a, -06b | medium (floor log full; end date snippet-only) |
+| 7 | serviceProviders.directory | 44 listings, re-confirmed 2026-12-02 | Re-confirmed 2026-12-03: still 44 (thirteenth check). | SCAN-20261203-07 | high |
+
+**Status note:** item 6 updates 12-02 item 5. Item 1 extends 11-30 item 1. Nothing earlier is superseded.
+
+### Proposed content blocks (data, not code)
+
+- **"Three things cores do with routine sequencing" strip:** {produce in-house on ONT: Guelph, Laval, MGH (existing rows)}; {keep Sanger: UAB $6–7/reaction (SCAN-03)}; {broker to mail-in providers: NYU GenCore → GENEWIZ for Sanger, Plasmidsaurus drop box for plasmids (SCAN-01/02)}. Caption: only the first makes the core ONT's direct customer; the third still feeds ONT via the provider.
