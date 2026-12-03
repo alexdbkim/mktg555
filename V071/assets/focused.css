@@ -501,12 +501,12 @@ body.polished .candidate:hover{border-color:#68a8bf;box-shadow:0 6px 16px #01436
 #page-compare #ranking-status{margin:8px 0 0;padding:0;line-height:1.5}
 #page-compare .weight-caveat{margin:8px 0 0;line-height:1.5}
 #comparison-guidance{margin:12px 0 0}
-#page-compare .compare-summary{grid-template-columns:minmax(0,1fr) minmax(200px,.95fr) minmax(0,1fr);gap:14px;align-items:start}
-#compare-left,#compare-right{min-width:0}
+#page-compare .compare-summary{grid-template-columns:minmax(0,1fr) minmax(260px,1.15fr) minmax(0,1fr);gap:14px;align-items:stretch}
+#compare-left,#compare-right{display:flex;min-width:0}
 #compare-left{grid-column:1}
 #comparison-radar{grid-column:2}
 #compare-right{grid-column:3}
-#page-compare .comparison-card{padding:14px;border:1px solid var(--line);border-top:4px solid var(--candidate-color)}
+#page-compare .comparison-card{flex:1;padding:14px;border:1px solid var(--line);border-top:4px solid var(--candidate-color)}
 .comparison-left{--candidate-color:#007fa8;--candidate-wash:#edf6f9}
 .comparison-right{--candidate-color:#a6550a;--candidate-wash:#fff6ec}
 #page-compare .comparison-right{border-top-style:dashed}
@@ -527,28 +527,30 @@ body.polished .candidate:hover{border-color:#68a8bf;box-shadow:0 6px 16px #01436
 .comparison-result.is-leading{border-radius:5px;padding:3px 9px;background:var(--mint);color:#fff}
 #page-compare .comparison-card .caption{font-size:14px}
 #page-compare .comparison-card h3{margin:0 0 8px;font-size:18px}
-.comparison-criteria{margin:8px 0 0}
-.comparison-criterion{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:6px;align-items:center;min-height:64px;padding:6px 0;border-top:1px solid var(--line)}
-.comparison-criterion:last-child{border-bottom:1px solid var(--line)}
-.comparison-criterion dt{min-width:0}
-.comparison-criterion dd{margin:0}
-#page-compare .comparison-criterion .text-button{display:flex;align-items:center;gap:6px;width:100%;padding:2px 0;text-align:left;line-height:1.4}
-#page-compare .comparison-criterion .text-button>span:last-child{min-width:0;overflow-wrap:anywhere}
-.criterion-number{display:grid;place-items:center;flex-shrink:0;width:18px;height:18px;border-radius:50%;background:var(--candidate-wash);color:var(--candidate-color);font-size:12px;font-weight:700}
+.comparison-score-table{width:100%;margin-top:14px;border-collapse:collapse;table-layout:fixed}
+.comparison-score-table .score-column{width:58px}
+.comparison-score-table th,.comparison-score-table td{padding:7px 3px;border-bottom:1px solid var(--line);vertical-align:middle}
+.comparison-score-table thead th{font-size:14px}
+.comparison-score-table tbody th{font-weight:400}
+#page-compare .comparison-criterion .text-button{display:block;width:100%;padding:2px 0;line-height:1.4;text-align:center;overflow-wrap:anywhere}
+.criterion-number{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--wash);color:var(--muted);font-size:12px;font-weight:700}
 .comparison-criterion .gate-badge{display:inline-block;margin-left:6px}
-.comparison-context{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
-.comparison-context>summary{min-height:44px;font-size:14px;color:var(--muted)}
-#page-compare .score-button{display:flex;flex-direction:column;align-items:center;gap:2px;width:70px;min-height:48px;padding:5px;font-size:18px;font-weight:700;line-height:1.3}
+.comparison-context{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#page-compare .score-button{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:48px;padding:5px 2px;font-size:18px;font-weight:700;line-height:1.3}
+.comparison-score-table td:first-child .score-button{background:#edf6f9;color:#014366}
+.comparison-score-table td:last-child .score-button{background:#fff6ec;color:#874108}
 #page-compare .score-value{white-space:nowrap}
 #page-compare .score-button small{font-size:14px;font-weight:400}
 #page-compare .score-button.is-higher{background:var(--mint);color:#fff;box-shadow:inset 0 0 0 2px var(--mint)}
+#page-compare .score-button.unknown{background:#fff3de;color:var(--warn)}
+#page-compare .score-button.fail{background:#fff0f1;color:var(--danger)}
 #page-compare .score-comparison{font-size:14px;font-weight:700;overflow-wrap:anywhere}
 #page-compare .gate-badge{font-size:12px}
 #page-compare .segmented button,#page-compare .text-button,#page-compare .path-controls button{min-height:44px}
 body:has(#page-compare:not([hidden])) #detail-dialog{font-size:16px}
 body:has(#page-compare:not([hidden])) #detail-dialog p{font-size:16px}
 body:has(#page-compare:not([hidden])) #detail-dialog :is(.caption,.citation,.basis,.dialog-close),body:has(#page-compare:not([hidden])) #tooltip{font-size:14px}
-@media(max-width:699px){#page-compare .compare-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#comparison-radar{grid-column:1/-1;grid-row:1}#compare-left{grid-column:1}#compare-right{grid-column:2}}
+@media(max-width:759px){#page-compare .compare-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#comparison-radar{grid-column:1/-1;grid-row:1}#compare-left{grid-column:1}#compare-right{grid-column:2}}
 @media(max-width:539px){#page-compare .compare-summary{display:flex;flex-direction:column}#compare-left,#compare-right,#comparison-radar{width:100%}}
 @media(min-width:1200px){#page-compare .weight-row{grid-template-rows:minmax(24px,auto) 25px}}
 @media(max-width:759px){#page-compare #weight-controls,#page-compare #ranking{grid-template-columns:repeat(2,minmax(0,1fr))}#page-compare .comparison-tools .preference-lab{max-height:min(55vh,360px);overflow-y:auto;overscroll-behavior:contain}}
