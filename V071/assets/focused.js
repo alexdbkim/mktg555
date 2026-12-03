@@ -16,6 +16,11 @@ const STAGE_X = [80, 225, 480, 655, 825];
 const adoptionY = x => 317 - 263 * Math.exp(-Math.pow((x - 520) / 190, 2) / 2);
 const stageMotionPreference = matchMedia("(prefers-reduced-motion:reduce)");
 let stageAnimationFrame = null;
+let radarAnimationFrame = null;
+let radarVisual = [];
+let radarTotalVisual = [];
+let radarSettle = null;
+let radarCriteria = "";
 let introVideoMessageHandler = null;
 const PARTS = [
   { id: "intake", name: "Sample intake & prep", owner: "Customer / service operator", note: "Validate sample requirements, SOPs, staff time and repeat work.", refs: ["R3", "R6"] },
@@ -225,6 +230,7 @@ function restoreSelection(route) {
 function navigate(page, push = true, focus = true) {
   if (!PAGES.includes(page)) return;
   if (page!=="beachhead") stopStageAnimation();
+  if (page!=="compare") finishRadarAnimation();
   if (page!=="intro") closeIntroVideo();
   hideTooltip(); if ($("detail-dialog").open) $("detail-dialog").close();
   state.page = page;
@@ -534,18 +540,98 @@ function renderBarriers() {
   };
   $("barrier-strip").innerHTML = `<div class="barrier-strip" aria-label="Questions needed to bridge the adoption gap">${barriers.map(([id,name,question]) => `<button id="barrier-${id}" type="button" class="barrier-button" data-barrier="${id}" aria-pressed="${state.barrier===id}" ${tip(question)}><span class="barrier-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg></span><strong>${escapeHTML(name)}</strong><small>Evidence still needed</small></button>`).join("")}</div>${state.barrier ? `<div class="barrier-explanation"><strong>${escapeHTML(barriers.find(b=>b[0]===state.barrier)[2])}</strong><p>${escapeHTML(segment(state.selected).scores[state.barrier].note)} ${citations(segment(state.selected).evidenceRefs)}</p></div>` : ""}`;
 }
+function finishRadarAnimation() {
+  if (radarAnimationFrame!==null) cancelAnimationFrame(radarAnimationFrame);
+  radarAnimationFrame=null;
+  const settle=radarSettle;
+  radarSettle=null;
+  if (settle) settle();
+}
+function radarValues(s,criteria) {
+  return criteria.map(c=>validScore(s.scores[c.id].s)?s.scores[c.id].s*state.weights[c.id]/5:null);
+}
+function renderRadar(rows,criteria) {
+  if (radarAnimationFrame!==null) cancelAnimationFrame(radarAnimationFrame);
+  radarAnimationFrame=null;
+  radarSettle=null;
+  const section=$("comparison-radar"),svg=$("radar-chart");
+  section.hidden=rows[0].s.id===rows[1].s.id;
+  if (section.hidden) {radarVisual=[];radarTotalVisual=[];return;}
+  const targets=rows.map(r=>radarValues(r.s,criteria));
+  const totals=rows.map(r=>r.score),fromTotals=totals.map((value,i)=>value===null?null:radarTotalVisual[i]??value);
+  const signature=criteria.map(c=>c.id).join(",");
+  const previous=signature===radarCriteria?radarVisual:[];
+  radarCriteria=signature;
+  const from=targets.map((values,i)=>values.map((value,j)=>value===null?null:previous[i]?.[j]??0));
+  const point=(i,value)=> {
+    const angle=i*Math.PI*2/criteria.length-Math.PI/2,radius=value*24;
+    return [180+Math.cos(angle)*radius,160+Math.sin(angle)*radius];
+  };
+  const points=values=>values.map((v,i)=>point(i,v).join(",")).join(" ");
+  const seriesStatus=(r,i)=>r.excluded?"Screened out":targets[i].includes(null)?"Incomplete scores":"";
+  $("radar-legend").innerHTML=rows.map((r,i)=>`<span class="radar-series-${i}" aria-label="${escapeHTML(shortName(r.s.id))}"><i aria-hidden="true"></i>${i?"Right":"Left"}${seriesStatus(r,i)?` <small>(${seriesStatus(r,i)})</small>`:""}</span>`).join("");
+  const description=rows.map((r,i)=>`${shortName(r.s.id)}${seriesStatus(r,i)?", "+seriesStatus(r,i):""}: ${criteria.map((c,j)=>`${c.label} ${targets[i][j]===null?"unassessed":targets[i][j].toFixed(2)}`).join(", ")}`).join(". ");
+  svg.innerHTML=`<desc id="radar-description">${escapeHTML(description)}. Values are score times weight divided by five, not weighted averages.</desc>
+    ${[1,2,3,4,5].map(level=>`<polygon class="radar-ring" points="${points(criteria.map(()=>level))}"/>`).join("")}
+    ${criteria.map((c,i)=>{const end=point(i,5),label=point(i,6);return `<line class="radar-spoke" x1="180" y1="160" x2="${end[0]}" y2="${end[1]}"/><text class="radar-axis-number" x="${label[0]}" y="${label[1]}" dy=".35em" text-anchor="middle">${i+1}</text>`;}).join("")}
+    ${targets.map((values,i)=>`<g class="radar-series-${i}">${values.includes(null)?"":'<polygon class="radar-shape"/>'}${values.map((value,j)=>value===null?"":`<circle class="radar-dot" data-axis="${j}" r="${i?4.5:6}"><title>${escapeHTML(shortName(rows[i].s.id)+", "+criteria[j].label+": "+value.toFixed(2))}</title></circle>`).join("")}</g>`).join("")}`;
+  $("radar-axes").innerHTML=criteria.map((c,j)=>`<li><span class="radar-axis-name"><b>${j+1}</b><span>${escapeHTML(c.label)}<small>Weight ${state.weights[c.id]} / 5</small></span></span><span class="radar-axis-values">${targets.map((values,i)=>`<span class="radar-series-${i}" data-radar-value="${i}-${j}" aria-label="${escapeHTML(shortName(rows[i].s.id))}">${values[j]===null?"?":values[j].toFixed(2)}</span>`).join("")}</span></li>`).join("");
+  const shapes=[...svg.querySelectorAll("g")].map(g=>({polygon:g.querySelector("polygon"),dots:[...g.querySelectorAll("circle")]}));
+  const valueLabels=targets.map((values,i)=>values.map((_,j)=>$("radar-axes").querySelector(`[data-radar-value="${i}-${j}"]`)));
+  const totalLabels=rows.map((_,i)=>document.querySelector(`[data-comparison-total="${i}"]`));
+  const draw=(values,currentTotals)=>{
+    radarVisual=values;
+    radarTotalVisual=currentTotals;
+    currentTotals.forEach((value,i)=>{totalLabels[i].textContent=value===null?"Unassessed":value.toFixed(2);});
+    shapes.forEach((shape,i)=>{
+      if (shape.polygon) shape.polygon.setAttribute("points",points(values[i]));
+      shape.dots.forEach(dot=>{
+        const j=Number(dot.dataset.axis),[x,y]=point(j,values[i][j]);
+        dot.setAttribute("cx",x);dot.setAttribute("cy",y);
+      });
+      values[i].forEach((value,j)=>{valueLabels[i][j].textContent=value===null?"?":value.toFixed(2);});
+    });
+  };
+  const changed=targets.some((values,i)=>values.some((value,j)=>value!==from[i][j]))||totals.some((value,i)=>value!==fromTotals[i]);
+  if (!changed||stageMotionPreference.matches||state.page!=="compare"||document.hidden) {draw(targets,totals);return;}
+  draw(from,fromTotals);
+  radarSettle=()=>draw(targets,totals);
+  const started=performance.now();
+  const tick=now=>{
+    const progress=Math.min((now-started)/420,1),eased=1-Math.pow(1-progress,3);
+    draw(targets.map((values,i)=>values.map((value,j)=>value===null?null:from[i][j]+(value-from[i][j])*eased)),totals.map((value,i)=>value===null?null:fromTotals[i]+(value-fromTotals[i])*eased));
+    if (progress<1) radarAnimationFrame=requestAnimationFrame(tick);
+    else {radarAnimationFrame=null;radarSettle=null;}
+  };
+  radarAnimationFrame=requestAnimationFrame(tick);
+}
 function renderCompare() {
   const a=segment(state.selected),b=segment(state.compareB);
-  if (a.id===b.id) {
-    $("compare-summary").innerHTML='<p class="notice">Choose two different candidates. A candidate cannot be its own alternative.</p>';$("comparison-matrix").innerHTML="";return;
-  }
-  $("compare-summary").innerHTML=`<div class="compare-summary">${[a,b].map(s=>`<article class="comparison-card"><h2>${escapeHTML(shortName(s.id))}</h2><p class="job">${escapeHTML(presentation(s.id).job)}</p><p class="mini-label">Does today</p><p class="compact-copy">${escapeHTML(s.alternative)}</p>${enabled("compact-matrix") ? `<button type="button" class="text-button" data-position="${s.id}" ${tip("Inspect the proposed position and whether competitors can credibly claim it.")}>Proposed positioning &amp; competitive challenge</button>` : `<p class="mini-label">Switching question</p><p>${escapeHTML(s.scores.reason.note)}</p>`}<p class="caption">Research context ${citations(s.evidenceRefs)} · Draft judgment</p></article>`).join("")}</div>`;
+  const rows=[a,b].map(assess),comparable=a.id!==b.id&&rows.every(r=>!r.excluded&&!r.unknown.length&&r.score!==null);
+  const tied=comparable&&Math.abs(rows[0].score-rows[1].score)<1e-9;
+  const leader=comparable&&!tied?(rows[0].score>rows[1].score?a.id:b.id):null;
+  const totalLabel=r=>r.excluded?"Screened out":r.score===null||r.unknown.length?"Unassessed":tied?"Tied total":leader===r.s.id?"Higher total":leader?"Lower total":"No comparable total";
   const criteria=state.allCriteria?STRATEGY.criteria:STRATEGY.criteria.filter(c=>c.showstopper);
+  const criterionScores=(s,other)=>{
+    if (s.id===other.id) return '<p class="notice">Choose two different candidates. A candidate cannot be its own alternative.</p>';
+    return `<section class="comparison-scores" aria-label="${escapeHTML(shortName(s.id))} criterion scores" aria-describedby="comparison-guidance"><h3 class="sr-only">Criterion scores</h3><dl class="comparison-criteria">${criteria.map((c,j)=>{
+      const sc=s.scores[c.id],peer=other.scores[c.id].s,known=validScore(sc.s)&&validScore(peer),value=validScore(sc.s)?sc.s:"?";
+      const failed=c.showstopper&&validScore(sc.s)&&sc.s<=STRATEGY.showstopperFloor;
+      const higher=known&&sc.s>peer,label=failed?"Gate failed":!known?"Not comparable":sc.s===peer?"Tied":higher?"Higher":"Lower";
+      return `<div class="comparison-criterion"><dt><button id="criterion-${s.id}-${c.id}" type="button" class="text-button" data-help="${c.id}" ${tip(c.help)}><span class="criterion-number" aria-hidden="true">${j+1}</span><span>${escapeHTML(c.label)}${state.allCriteria&&c.showstopper?'<span class="gate-badge">gate</span>':""}</span></button></dt><dd><button id="score-${s.id}-${c.id}" type="button" class="score-button${value==="?"?" unknown":failed?" fail":higher?" is-higher":""}" data-score="${s.id}" data-criterion="${c.id}" ${tip(`${s.name}: ${sc.note} Score is a judgment, not a measured probability.`)} aria-label="${escapeHTML(shortName(s.id)+", "+c.label+": "+(value==="?"?"unknown":value+" of 5")+". "+label+". Inspect reasoning.")}"><span class="score-value">${value}<small>${value==="?"?"":" / 5"}</small></span><span class="score-comparison">${label}</span></button></dd></div>`;
+    }).join("")}</dl></section>`;
+  };
+  const openContexts=new Set([...document.querySelectorAll(".comparison-context[open]")].map(el=>el.parentElement.querySelector("select").value));
+  const cards=rows.map((r,i)=>{const s=r.s,id=i?"compare-b":"compare-a";return `<article class="comparison-card comparison-${i?"right":"left"}${leader===s.id?" is-leading":""}"><p class="comparison-side"><i aria-hidden="true"></i>${i?"Right / dashed amber":"Left / solid blue"}</p><h2 class="comparison-title"><label class="sr-only" for="${id}">${i?"Alternative":"Explore"} candidate</label><span class="comparison-title-text" aria-hidden="true">${escapeHTML(shortName(s.id))}</span><select id="${id}"></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h2><div class="comparison-total"><span class="mini-label" title="All eight criteria, using your current weights">Weighted total</span><strong><span data-comparison-total="${i}">${r.score===null?"Unassessed":r.score.toFixed(2)}</span>${r.score===null?"":'<small> / 5</small>'}</strong><span class="comparison-result${leader===s.id?" is-leading":""}">${totalLabel(r)}</span></div>${criterionScores(s,rows[1-i].s)}<details class="comparison-context"${openContexts.has(s.id)?" open":""}><summary>Context &amp; sources</summary><p class="job">${escapeHTML(presentation(s.id).job)}</p><p class="mini-label">Does today</p><p class="compact-copy">${escapeHTML(s.alternative)}</p>${enabled("compact-matrix") ? `<button type="button" class="text-button" data-position="${s.id}" ${tip("Inspect the proposed position and whether competitors can credibly claim it.")}>Proposed positioning &amp; competitive challenge</button>` : `<p class="mini-label">Switching question</p><p>${escapeHTML(s.scores.reason.note)}</p>`}<p class="caption">Sources ${citations(s.evidenceRefs)} · Draft judgment</p></details></article>`;});
+  $("compare-left").innerHTML=cards[0];$("compare-right").innerHTML=cards[1];
+  fillSelect("compare-a",a.id);fillSelect("compare-b",b.id);
+  [...$("compare-a").options].forEach(option=>{option.disabled=option.value===b.id;});
+  [...$("compare-b").options].forEach(option=>{option.disabled=option.value===a.id;});
   $("compare-options").innerHTML=enabled("compact-matrix")?`<div class="segmented"><button type="button" data-criteria="gates" aria-pressed="${!state.allCriteria}">Four gates</button><button type="button" data-criteria="all" aria-pressed="${state.allCriteria}">All eight</button></div>`:"";
-  $("comparison-matrix").innerHTML=`<div class="matrix" role="table" aria-label="Illustrative judgments and reasons"><div class="matrix-row header" role="row"><span role="columnheader">Criterion / click a score for its reason</span><span role="columnheader">${escapeHTML(shortName(a.id))}</span><span role="columnheader">${escapeHTML(shortName(b.id))}</span></div>${criteria.map(c=>`<div class="matrix-row" role="row"><span class="matrix-label" role="rowheader"><button type="button" class="text-button" data-help="${c.id}" ${tip(c.help)}>${escapeHTML(c.label)}</button>${c.showstopper?'<span class="gate-badge">gate</span>':""}</span>${[a,b].map(s=>{const sc=s.scores[c.id],value=validScore(sc.s)?sc.s:"?";return `<div role="cell"><button id="score-${s.id}-${c.id}" type="button" class="score-button ${value==="?"?"unknown":c.showstopper&&sc.s<=STRATEGY.showstopperFloor?"fail":""}" data-score="${s.id}" data-criterion="${c.id}" ${tip(`${s.name}: ${sc.note} Score is a judgment, not a measured probability.`)} aria-label="${escapeHTML(shortName(s.id)+", "+c.label+": "+(value==="?"?"unknown":value+" of 5")+". Inspect reasoning.")}"><span class="matrix-names">${escapeHTML(shortName(s.id))}</span><span>${value}<small>${value==="?"?"":" / 5"}</small></span></button></div>`;}).join("")}</div>`).join("")}</div><p class="caption">1-5 judgment scale; null = unassessed. Four gate criteria use a project convention, not a measured Moore threshold. Preference-weighted totals do not measure market confidence.</p>`;
+  renderRadar(rows,criteria);
 }
 function renderWeights() {
-  $("weight-controls").innerHTML=STRATEGY.criteria.map(c=>`<label class="weight-row" ${tip(c.help)}>${escapeHTML(c.label)}<output id="weight-value-${c.id}">${state.weights[c.id]}</output><input id="weight-${c.id}" type="range" min="0" max="5" step="1" value="${state.weights[c.id]}" data-weight="${c.id}" aria-label="Weight for ${escapeHTML(c.label)}" ${tip(c.help)}></label>`).join("");
+  $("weight-controls").innerHTML=STRATEGY.criteria.map(c=>`<label class="weight-row" ${tip(c.help)}><span>${escapeHTML(c.label)}</span><output id="weight-value-${c.id}">${state.weights[c.id]}</output><input id="weight-${c.id}" type="range" min="0" max="5" step="1" value="${state.weights[c.id]}" data-weight="${c.id}" aria-label="Weight for ${escapeHTML(c.label)}" ${tip(c.help)}></label>`).join("");
   $("preset-buttons").innerHTML=enabled("preference-presets")?'<div class="path-controls"><button type="button" data-preset="baseline">Baseline</button><button type="button" data-preset="buyer">Buyer first</button><button type="button" data-preset="workflow">Workflow first</button></div>':"";
   $("gate-toggle").checked=state.gates;renderRanking();
 }
@@ -741,7 +827,7 @@ function renderAll() {
 }
 function resetExploration() {
   closeIntroVideo();
-  if(fixed("reset-complete")){hideTooltip();dismissedAnchor=null;document.querySelectorAll("details").forEach(d=>d.open=false);if($("detail-dialog").open)$("detail-dialog").close();}
+  if(fixed("reset-complete")){hideTooltip();dismissedAnchor=null;document.querySelectorAll("details").forEach(d=>d.open=false);$("preference-lab").hidden=true;$("toggle-weights").setAttribute("aria-expanded","false");if($("detail-dialog").open)$("detail-dialog").close();}
   state.selected=STRATEGY.recommendation.segmentId;
   state.compareB=STRATEGY.segments.find(s=>s.id!==state.selected).id;
   STRATEGY.criteria.forEach(c=>state.weights[c.id]=c.weight);
@@ -756,6 +842,10 @@ function events() {
     if (pinnedHelp && event.target instanceof Element && !event.target.closest("[data-help],#tooltip")) hideTooltip();
     const target=event.target instanceof Element?event.target.closest("button,a,.chart-node,.candidate"):null;
     if (!target) return;
+    if (target.id==="toggle-weights") {
+      const expanded=target.getAttribute("aria-expanded")==="true";
+      target.setAttribute("aria-expanded",String(!expanded));$("preference-lab").hidden=expanded;return;
+    }
     if (target.dataset.playIntro) {event.preventDefault();playIntroVideo();return;}
     if (target.dataset.closeIntro) {closeIntroVideo();$("ont-video-poster").focus({preventScroll:true});return;}
     if(fixed("skip-link")&&target.classList.contains("skip")){event.preventDefault();hideTooltip();$("main").focus({preventScroll:true});$("main").scrollIntoView({block:"start"});return;}
@@ -816,8 +906,8 @@ function events() {
   document.addEventListener("change",event=>{
     const target=event.target;
     if (["compare-a","product-segment"].includes(target.id)) selectSegment(target.value);
-    if (target.id==="compare-b") {state.compareB=target.value;renderCompare();if(fixed("comparison-link")){updateContext();history.replaceState(null,"",hashFor(state.page));}}
-    if (target.id==="gate-toggle") {state.gates=target.checked;renderRanking();renderCandidates();}
+    if (target.id==="compare-b") {state.compareB=target.value;preserveFocus(renderCompare);if(fixed("comparison-link")){updateContext();history.replaceState(null,"",hashFor(state.page));}}
+    if (target.id==="gate-toggle") {state.gates=target.checked;renderRanking();renderCandidates();renderCompare();}
     if (target.id==="source-type"||target.id==="source-segment") {
       state[target.id==="source-type"?"sourceType":"sourceSegment"]=target.value;state.sourcePage=0;renderSources();
     }
@@ -873,6 +963,7 @@ function events() {
   window.addEventListener("resize",positionTooltip);
   new ResizeObserver(drawPinConnections).observe($("pin-roadmap"));
   stageMotionPreference.addEventListener("change",()=>{
+    if (stageMotionPreference.matches) finishRadarAnimation();
     if (stageMotionPreference.matches&&stageAnimationFrame!==null) preserveFocus(drawChart);
     if (stageMotionPreference.matches&&$("ont-video-player")?.dataset.autoplay==="true") closeIntroVideo();
   });
@@ -889,7 +980,7 @@ function boot() {
   if (enabled("final-polish")) document.body.classList.add("polished");
   if (enabled("keyboard-polish")) document.body.classList.add("touch-polish");
   if (fixed("sticky-nav")) document.body.classList.add("fixed-nav");
-  fillSelect("compare-a",state.selected);fillSelect("compare-b",state.compareB);fillSelect("product-segment",state.selected);fillSelect("source-segment","",true);
+  fillSelect("product-segment",state.selected);fillSelect("source-segment","",true);
   const types=[...new Set(STRATEGY.sources.filter(s=>s.id.startsWith("R")||s.id==="I1").map(s=>s.type))];
   $("source-type").innerHTML='<option value="">All types</option>'+types.map(type=>`<option>${escapeHTML(type)}</option>`).join("");
   $("source-type-label").hidden=!enabled("evidence-filters");$("source-segment-label").hidden=!enabled("evidence-filters");

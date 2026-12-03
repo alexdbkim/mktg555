@@ -104,18 +104,30 @@
     </section>
     <section id="page-compare" class="page" aria-labelledby="heading-compare" hidden>
       <header class="page-heading"><p class="eyebrow">Why this recommendation?</p><h1 id="heading-compare" tabindex="-1">Put the alternatives side by side.</h1><p>Compare the job and switching barriers before trusting a score.</p></header>
-      <div class="compare-toolbar">
-        <label>Explore<select id="compare-a"></select></label>
-        <span class="versus" aria-hidden="true">vs</span>
-        <label>Alternative<select id="compare-b"></select></label>
-        <div id="compare-options"></div>
+      <section class="comparison-tools" aria-label="Comparison adjustments">
+        <div class="compare-toolbar">
+          <button id="toggle-weights" class="weight-toggle" type="button" aria-expanded="false" aria-controls="preference-lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Challenge the weights</button>
+          <div id="compare-options"></div>
+        </div>
+        <div id="preference-lab" class="preference-lab" role="region" aria-labelledby="toggle-weights" tabindex="0" hidden>
+          <div class="lab-body">
+            <div class="weight-toolbar"><div id="preset-buttons"></div><label class="gate-label"><input type="checkbox" id="gate-toggle" checked aria-label="Apply the project's showstopper convention">Apply gates</label><button type="button" class="button secondary" id="reset-weights" aria-label="Reset weights and gates">Reset</button></div>
+            <div id="weight-controls"></div>
+            <div class="lab-results"><div id="ranking" aria-label="Scenario ranking"></div><p id="ranking-status" class="caption"></p></div>
+            <p class="caption weight-caveat">Preferences, not new evidence. Totals use all eight criteria; gates are team conventions.</p>
+          </div>
+        </div>
+        <p id="comparison-guidance" class="caption">Green = higher; Tied = equal. Click a score for its reasoning. Scores are 1-5 team judgments; ? = unassessed.</p>
+      </section>
+      <div id="compare-summary" class="compare-summary">
+        <div id="compare-left"></div>
+        <section id="comparison-radar" class="comparison-radar" aria-labelledby="radar-heading">
+          <div class="radar-heading"><h2 id="radar-heading">Head to head</h2><div id="radar-legend" class="radar-legend"></div></div>
+          <div class="radar-layout"><svg id="radar-chart" viewBox="0 0 360 320" role="img" aria-labelledby="radar-heading radar-description" aria-describedby="radar-caption"></svg><ol id="radar-axes" class="radar-axes"></ol></div>
+          <p id="radar-caption" class="caption">Weighted shape: score &times; weight &divide; 5.<br>Center 0 / outer ring 5. Numbers match each card's criteria.</p>
+        </section>
+        <div id="compare-right"></div>
       </div>
-      <div id="compare-summary"></div>
-      <div id="comparison-matrix"></div>
-      <details id="preference-lab" class="preference-lab">
-        <summary>Challenge the weights <span>Preferences, not new evidence</span></summary>
-        <div class="lab-body"><div id="preset-buttons"></div><label class="gate-label"><input type="checkbox" id="gate-toggle" checked> Apply the project's showstopper convention</label><div id="weight-controls"></div><div class="lab-results"><div id="ranking"></div><p id="ranking-status" class="notice"></p></div><button type="button" class="button secondary" id="reset-weights">Reset weights and gates</button></div>
-      </details>
     </section>
     <section id="page-market" class="page" aria-labelledby="heading-market" hidden>
       <header class="page-heading"><p class="eyebrow">What the market is doing now</p><h1 id="heading-market" tabindex="-1">Market signals</h1><p id="market-headline" class="market-headline"></p><p id="market-date" class="caption"></p></header>

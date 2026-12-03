@@ -472,3 +472,116 @@ body.polished .candidate:hover{border-color:#68a8bf;box-shadow:0 6px 16px #01436
 
 /* V071: interview basis */
 .basis-interview{background:#fff3d6;color:#6b4a00}
+
+#page-compare{font-size:16px}
+#page-compare .page-heading>p:last-child,#page-compare .comparison-card p,#page-compare .text-button,#page-compare select,#page-compare .segmented button,#page-compare .weight-row,#page-compare .gate-label,#page-compare .notice,#page-compare .path-controls button{font-size:16px}
+#page-compare label,#page-compare .caption,#page-compare .citation,#page-compare .mini-label,#page-compare .versus,#page-compare .rank-row,#page-compare .button,#page-compare .preference-lab>summary span{font-size:14px}
+#page-compare .comparison-card h2{font-size:22px;font-weight:700}
+.comparison-tools{margin-bottom:20px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+#page-compare .compare-toolbar{justify-content:space-between;align-items:center;margin:0;gap:12px;min-width:0}
+#compare-options{margin-left:auto}
+.weight-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--wash);color:var(--ink);font-size:16px;font-weight:700;line-height:1.5;white-space:nowrap}
+.weight-toggle svg{width:16px;height:16px}
+.weight-toggle[aria-expanded=true] svg{transform:rotate(90deg)}
+#page-compare .comparison-tools .preference-lab{margin:14px 0 0;padding-top:14px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.comparison-tools .lab-body{padding:0}
+.weight-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.weight-toolbar #preset-buttons{margin-right:auto;min-width:0}
+#page-compare .weight-toolbar .path-controls button{flex:none;min-height:44px;padding:7px 10px;font-size:14px}
+#page-compare .weight-toolbar .gate-label{margin:0;min-height:44px;white-space:nowrap}
+#page-compare #reset-weights{min-height:44px;padding:7px 12px}
+#page-compare #weight-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px}
+#page-compare .weight-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(42px,auto) 25px;gap:0 6px;line-height:1.3}
+.comparison-tools .weight-row output{align-self:start;float:none;min-width:22px;border-radius:4px;background:var(--wash);text-align:center}
+.comparison-tools .weight-row input{grid-column:1/-1;min-width:0;margin:0}
+#page-compare .lab-results{display:block;margin-top:12px}
+#page-compare #ranking{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#page-compare .rank-row{align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;margin:0;padding:8px;border:1px solid var(--line);border-radius:7px;line-height:1.4}
+#page-compare .rank-track{height:3px}
+#page-compare #ranking-status{margin:8px 0 0;padding:0;line-height:1.5}
+#page-compare .weight-caveat{margin:8px 0 0;line-height:1.5}
+#comparison-guidance{margin:12px 0 0}
+#page-compare .compare-summary{grid-template-columns:minmax(0,1fr) minmax(200px,.95fr) minmax(0,1fr);gap:14px;align-items:start}
+#compare-left,#compare-right{min-width:0}
+#compare-left{grid-column:1}
+#comparison-radar{grid-column:2}
+#compare-right{grid-column:3}
+#page-compare .comparison-card{padding:14px;border:1px solid var(--line);border-top:4px solid var(--candidate-color)}
+.comparison-left{--candidate-color:#007fa8;--candidate-wash:#edf6f9}
+.comparison-right{--candidate-color:#a6550a;--candidate-wash:#fff6ec}
+#page-compare .comparison-right{border-top-style:dashed}
+#page-compare .comparison-card .comparison-side{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--candidate-color);font-size:14px;font-weight:700}
+.comparison-side i{width:20px;border-top:3px solid currentColor}
+.comparison-right .comparison-side i{border-top-style:dashed}
+.comparison-title{position:relative;display:flex;align-items:center;min-height:68px;padding:10px 32px 10px 10px;border:1px solid var(--line);border-radius:7px;background:var(--candidate-wash)}
+#page-compare .comparison-title .comparison-title-text{font-size:18px;line-height:1.3;color:var(--candidate-color);overflow-wrap:anywhere}
+#page-compare .comparison-title select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.comparison-title:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.comparison-title:has(select:hover){border-color:var(--candidate-color)}
+.comparison-title svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none;color:var(--candidate-color)}
+.comparison-total{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:12px 0;padding:12px;border-radius:8px;background:var(--candidate-wash)}
+#page-compare .comparison-total .mini-label{font-size:12px}
+.comparison-total>strong{max-width:100%;font-size:28px;line-height:1.2;color:var(--candidate-color);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.comparison-total small{font-size:16px;font-weight:400;color:var(--muted)}
+.comparison-result{font-size:14px;font-weight:700;color:var(--muted);padding:3px 9px}
+.comparison-result.is-leading{border-radius:5px;padding:3px 9px;background:var(--mint);color:#fff}
+#page-compare .comparison-card .caption{font-size:14px}
+#page-compare .comparison-card h3{margin:0 0 8px;font-size:18px}
+.comparison-criteria{margin:8px 0 0}
+.comparison-criterion{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:6px;align-items:center;min-height:64px;padding:6px 0;border-top:1px solid var(--line)}
+.comparison-criterion:last-child{border-bottom:1px solid var(--line)}
+.comparison-criterion dt{min-width:0}
+.comparison-criterion dd{margin:0}
+#page-compare .comparison-criterion .text-button{display:flex;align-items:center;gap:6px;width:100%;padding:2px 0;text-align:left;line-height:1.4}
+#page-compare .comparison-criterion .text-button>span:last-child{min-width:0;overflow-wrap:anywhere}
+.criterion-number{display:grid;place-items:center;flex-shrink:0;width:18px;height:18px;border-radius:50%;background:var(--candidate-wash);color:var(--candidate-color);font-size:12px;font-weight:700}
+.comparison-criterion .gate-badge{display:inline-block;margin-left:6px}
+.comparison-context{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.comparison-context>summary{min-height:44px;font-size:14px;color:var(--muted)}
+#page-compare .score-button{display:flex;flex-direction:column;align-items:center;gap:2px;width:70px;min-height:48px;padding:5px;font-size:18px;font-weight:700;line-height:1.3}
+#page-compare .score-value{white-space:nowrap}
+#page-compare .score-button small{font-size:14px;font-weight:400}
+#page-compare .score-button.is-higher{background:var(--mint);color:#fff;box-shadow:inset 0 0 0 2px var(--mint)}
+#page-compare .score-comparison{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+#page-compare .gate-badge{font-size:12px}
+#page-compare .segmented button,#page-compare .text-button,#page-compare .path-controls button{min-height:44px}
+body:has(#page-compare:not([hidden])) #detail-dialog{font-size:16px}
+body:has(#page-compare:not([hidden])) #detail-dialog p{font-size:16px}
+body:has(#page-compare:not([hidden])) #detail-dialog :is(.caption,.citation,.basis,.dialog-close),body:has(#page-compare:not([hidden])) #tooltip{font-size:14px}
+@media(max-width:699px){#page-compare .compare-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#comparison-radar{grid-column:1/-1;grid-row:1}#compare-left{grid-column:1}#compare-right{grid-column:2}}
+@media(max-width:539px){#page-compare .compare-summary{display:flex;flex-direction:column}#compare-left,#compare-right,#comparison-radar{width:100%}}
+@media(min-width:1200px){#page-compare .weight-row{grid-template-rows:minmax(24px,auto) 25px}}
+@media(max-width:759px){#page-compare #weight-controls,#page-compare #ranking{grid-template-columns:repeat(2,minmax(0,1fr))}#page-compare .comparison-tools .preference-lab{max-height:min(55vh,360px);overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:399px){#page-compare #weight-controls{column-gap:12px}#page-compare .weight-row{column-gap:4px}.comparison-tools .weight-row output{min-width:18px}}
+@media(max-width:359px){#page-compare #weight-controls{grid-template-columns:1fr}#page-compare .weight-row{grid-template-rows:minmax(24px,auto) 25px}}
+@media(max-width:700px){
+  .comparison-tools{padding:12px}
+}
+
+.comparison-radar{min-width:0;padding:14px 10px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;text-align:center}
+.radar-heading{display:flex;flex-direction:column;align-items:center;gap:10px}
+.radar-heading h2{margin:0;font-size:18px;font-weight:700}
+.radar-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.radar-legend>span{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.radar-legend small{font-size:13px}
+.radar-legend i{width:22px;border-top:3px solid currentColor}
+.radar-series-0{color:#007fa8}
+.radar-series-1{color:#a6550a}
+.radar-legend .radar-series-1 i{border-top-style:dashed}
+#radar-caption{margin:8px 0 0;font-size:14px;line-height:1.5}
+.radar-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+#radar-chart{max-width:360px;justify-self:center;overflow:visible}
+.radar-ring{fill:none;stroke:var(--line);stroke-width:1}
+.radar-spoke{stroke:var(--line);stroke-width:1}
+.radar-axis-number{font:700 20px Noto,Arial,sans-serif;fill:var(--muted)}
+.radar-shape{stroke:currentColor;stroke-width:2.5;fill:currentColor;fill-opacity:.12;stroke-linejoin:round}
+.radar-series-1 .radar-shape{stroke-dasharray:6 4}
+.radar-dot{fill:#fff;stroke:currentColor;stroke-width:2}
+.radar-series-1 .radar-dot{fill:currentColor}
+.radar-axes{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;list-style:none;font-size:14px}
+.radar-axes li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.radar-axis-name{display:flex;align-items:center;gap:8px;min-width:0}
+.radar-axis-name b{display:grid;place-items:center;flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--wash);font-size:13px}
+.radar-axis-name small{display:block;color:var(--muted);font-size:12px}
+.radar-axis-values{display:flex;flex-shrink:0;gap:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.radar-axis-values>span{min-width:32px;text-align:right}
