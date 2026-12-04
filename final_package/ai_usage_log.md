@@ -21,13 +21,6 @@
 
 Recovered on Dec 4 from the local Claude Code session files, so these are **verbatim**, typos included. Dates are Seattle time. Housekeeping prompts ("Commit and push", "push to main") are listed but not annotated.
 
-**Nov 3: precis**
-- a. "read throughthe documentation in mktg555 and help me write an update precis. i think our idea is to focus on dna sequencing as the main topic and crossing the chasm be the focus for our project. if you need more details let me know"
-  - **Produced:** the first precis draft (ONT, with Moore as the lens).
-- b. "make it sound more personable and dont use our names. Write a precis of 100–200 words naming your company, product, or service and the marketing challenge you think you see. [...assignment text pasted...] here is the instructions again. as a reminder. go ahead and make edits"
-  - **Produced:** the revised precis that was approved.
-- c. "great i think this reads better, can you push your changes to github since its SSH based" / "no just send it through main and good dont track DS_Store put it in a git ignore"
-
 **Nov 4: choosing the format and starting research**
 - d. "can you help me get started on this project now that the precis you helped us right got approved? what do you think would be a good format for the assignment? if you need the assignment again let me know"
   - **Produced:** format options, starting with a memo.
