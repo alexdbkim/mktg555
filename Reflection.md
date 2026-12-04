@@ -119,9 +119,3 @@ This led to the service-provider research and, later, to cores as the recommende
 > okay the main thing is the following then [seven paraphrased interview points] [...] can you make v71 with this feedback in mind. if there is any other concepts you think are missing let me know. make a document with this information in mind
 
 This produced the anonymized interview notes, the draft evidence note and V071. Claude was told the notes came from memory, and labeled them as paraphrase rather than quotes.
-
-### Limits of this disclosure and draft
-
-This statement reflects the available records, not a verified exhaustive account of every project session. Jayson's early-November Claude Code prompts were later recovered from session files and added to `final_package/ai_usage_log.md`. That log still has incomplete records of which outputs were retained or changed. Those gaps and any additional tools need team verification before submission; missing prompts have not been reconstructed and presented as exact quotations.
-
-The reflection draws on documented project developments and Alex's recorded visual revisions. It does not claim that Alex conducted Jayson's interview, that interview notes are a verbatim transcript, or that the planned before-and-after agent exchanges and stranger testing have been completed. Personal interpretations and proposed future uses remain draft language for Alex to confirm.
