@@ -2,6 +2,13 @@
 
 ## Reflection (Jayson R. Sumabat)
 
+I really enjoyed this project! Crossing the chasm was one of my favorite frameworks from class so being able to work on an AI driven project where I could focus on this framework was great! I ended up taking the lead and choosing Oxford Nanopore Technologies (ONT) as the company for me and my partner Alex to work on since I have a lot of experience with ONT's platform and some expertise in their market. I started the project a bit worried because I know a sequencing company isn't the easiest thing to have a person jump into but Alex was an extremely helpful partner throughout this project! He helped with HTML design, market research, and visual handling which really helped the tool we built standout and look professional. 
+
+This project forced me to think more critically about ONT's market. While I previously took time to look at their market as a whole, having the frameworks from class really help me investigate specific successes and limitations of them as a company. As an example, the crossing the chasm framework helped me identify where their platform will succeed best (long read genomic or plasmid sequencing) as highlighted by different partners I did further research on (e.g., Plasmidsaurus). 
+
+We went through over 70 iterations of the tool we work worked on and will be submitting our 71st draft as final version of the tool and I'm hoping people in the class will appreciate the time and effort Alex and I put into this project. We thought very critically about interactivity and how to best highlight the framework within ONT and the wider sequencing market. 
+
+Overall, I am very happy with this project as an alternative way to view market and I am very grateful to have Alex as a partner to work on this project with. 
 
 ## Reflection (Alex Kim)
 
