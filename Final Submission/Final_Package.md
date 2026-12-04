@@ -4,15 +4,10 @@
 **Alex Kim and Jayson R. Sumabat**  
 **Prepared December 4, 2026 | Final interactive revision: V071**
 
+
+## 1. Problem brief (Step 2)
+
 **Chosen challenge:** Which research-use pragmatist segment should Oxford Nanopore Technologies (ONT) target next, and what whole product would make adoption worthwhile?
-
-**Submitted interactive output:** [V071_beachhead_map.html](V071_beachhead_map.html). Download and open this single file in a browser with JavaScript enabled. Its strategy data, interface, images, fonts, asset credits and font license are embedded. No installation, local server or assets folder is needed. The optional official product film and external source websites require internet access. This is a fixed research snapshot, not a live AI chat or an automatically updating research feed.
-
-**Submission format:** The assignment requests one PDF plus one link on Canvas, with an interactive final output submitted separately as HTML. This Markdown consolidates the written package for review and PDF export; it is not itself the required PDF.
-
-> **Completion disclosure - resolve before uploading the final PDF.** The repository supports the strategy and the revisions described here, but does not contain every required submission artifact. A builder screenshot, a verified shared-agent link, five saved agent responses, and an unedited last-run agent output were not found. Interview 1 happened with consent, but the recording and transcript are unavailable; the included material is explicitly notes from memory. The five refinement records below are documented development history, not invented agent transcripts. The two reflections are adapted from `Reflection.md`, with changes for length and assignment coverage; both authors should approve their submission copies. This package does not claim these gaps are complete.
-
-## 1. Revised problem brief
 
 **Scope:** Research-use sequencing only. Clinical diagnosis, regulated GMP lot release and advertising creative are excluded. Moore's *Crossing the Chasm* is the primary strategic lens; Levitt's total product is the secondary lens. The other three lenses test the recommendation rather than expand the project into five unrelated strategies.
 
@@ -58,102 +53,130 @@ The credible opening is not "better sequencing" or "the only methylation platfor
 
 That position must be earned through demonstrated outcomes, not a directory badge. A programme listing does not establish demand, and the historical directory is opt-in rather than a census [R63]. Public core examples make the position plausible, not owned [R88, R89]. We therefore ask whether users would actually retain suitable work locally. If they prefer mail-in even for difficult jobs, the opening closes and ONT should support its established provider channel instead of manufacturing differentiation.
 
-## 2. The agent
+### References for the problem brief and strategy
 
-### Build record and access
+R# identifiers retain their V071 meanings. Dates and verification statements reflect the saved research record, not a fresh December 4 audit. Section 3 identifies the full materials inventory; the HTML's Evidence page contains the rest of the map's numbered source records and limitations.
 
-The repository contains draft agent instructions and a V071 upload bundle. It does not establish which shared no-code project, model or settings were ultimately used. Development with Copilot and Claude Code, and the interactive HTML itself, should not be represented as proof of the separately specified shared agent.
+| ID | Source and recorded access | Why it matters / limit |
+|---|---|---|
+| R25 | Michigan State RTSF, [Sanger sample requirements](https://rtsf.natsci.msu.edu/genomics/sample-requirements/sanger-sequencing-sample-requirements.aspx). Announcement January 9, 2026; archived copy read November 20. | A specific core's Sanger decline and outsourcing context; not market prevalence. |
+| R71 | Fred Hutch, [Genomics & Bioinformatics rates and scheduling](https://www.fredhutch.org/en/research/shared-resources/core-facilities/genomics-bioinformatics/rates-scheduling.html). Fetched November 18. | A core-price example; the plasmid turnaround was not captured. |
+| R72 | MGH CCIB, [external academic nanopore rates](https://dnacore.mgh.harvard.edu/new-cgi-bin/site/pages/nanopore_sequencing_pages/nanopore_sequencing_rates.amc.jsp). Fetched November 18. | Another core-price example; the page showed no effective date. |
+| R63 | ONT, [sequencing service-provider directory](https://nanoporetech.com/about/partners/sequencing-service-providers). Listings read November 18. | Historical provider-programme context; an opt-in directory is not a complete market census. |
+| R80 | University of Guelph AAC, [Genomics facility](https://www.uoguelph.ca/aac/facilities/genomics). Read November 20. | One institutional service transition; Canadian context, not a US demand estimate. |
+| R81 | ABRF members' forum, [External competition for core services](https://abrf.connectedcommunity.org/discussion/external-competition-for-core-services). Thread dated February 8, 2026; read November 20. | Core leaders' accounts; not limited to sequencing cores and no vendor named. |
+| R84 | Plasmidsaurus, [Custom sequencing](https://plasmidsaurus.com/custom). Read November 20. | Disconfirms "mail-in cannot do long reads"; a vendor offering, not an independent performance evaluation. |
+| R85 | Plasmidsaurus, [Whole genome sequencing](https://plasmidsaurus.com/genome). Read November 20. | Another outsourced alternative; vendor claims and non-equivalent service scopes need care. |
+| R88 | MassBio member news, [Boston Children's PromethION 24 launch](https://www.massbio.org/news/member-news/boston-childrens-hospital-announces-launch-of-high-throughput-promethion-24-sequencing-platform-for-bostons-biopharma-innovators/). April 24, 2025; read November 20, 2026. | A core-to-biopharma route; an announcement, not usage data. |
+| R89 | MGH CCIB, [AAV genome sequencing](https://dnacore.mgh.harvard.edu/new-cgi-bin/site/pages/aav_genome_sequencing_main.jsp). Fetched November 20. | A research-use service example, not evidence of market size or universal readiness. |
+| I1 | Anonymized expert-user conversation, November 23, 2026; approximately 45 minutes; notes reproduced in section 3. | One person's recalled views with consent; no recording, transcript or core purchasing evidence. |
 
-**Format clarification:** The November 14 usage log records the team's understanding that the instructor could accept an interactive HTML artifact as the agent. Direct confirmation of that exception is not preserved here. If the instructor approved that equivalent format, document the approval and adjust the no-code-specific requirements accordingly; do not invent a separate deployed project.
+## 2. The agent (Step 4)
 
-| Required artifact | Submission status |
+### Final artifact and access
+
+The final tool is `V071_beachhead_map.html`. Visitors can inspect the recommendation, compare candidate segments, change preferences, explore whole-product responsibilities and open source explanations. The file runs locally without an account, API key, application server or separate AI project.
+
+AI assisted the research, reasoning, writing and implementation during development. At viewing time, the HTML uses its embedded data and programmed interactions; it does not call an AI model or conduct fresh web research. Changing a weight updates a preference scenario, not the underlying evidence or saved strategy.
+
+| Page 6 requirement | Record included here |
 |---|---|
-| Complete instructions | V071-aligned submission text below, adapted from `final_package/agent_instructions_v2.md`; actual deployment not verified. |
-| Builder screenshot showing instructions and settings | **Required: insert the actual screenshot before PDF export.** |
-| Shared project / share link | **Required if offered by the tool: insert and verify the actual link.** No link has been invented. |
-| Model and settings | **Confirm in the builder:** a current full-strength model, web search on, image generation off where available, access for both partners. |
+| Full text of instructions | The complete saved v2 instruction body below, followed by a separately labeled V071 update. This is a preserved development document, not a claim that the HTML executes an AI prompt. |
+| Builder screenshot showing instructions and settings | **Not available in the project record.** A browser view of the HTML is not a builder-settings screenshot. The submitted HTML has no no-code builder; this remains a format difference from the written requirement. |
+| Share link, if the tool offers one | The final HTML is attached directly. No hosted agent/share URL has been supplied or invented. Page 6 separately specifies one PDF plus one link; the attached HTML is the interactive output, not a hosted URL. |
+| Final tool and runtime | `V071_beachhead_map.html`, with data and assets embedded. JavaScript must be enabled; no login or AI-model settings are needed to open it. |
 
-### Complete V071-aligned instructions
+### Full text of the saved agent instructions
 
-The following is the complete proposed instruction text for the submission copy. It incorporates the current source pack and Interview 1's limitations; it is not presented as a recovered runtime configuration.
+**Source:** `final_package/agent_instructions_v2.md`, saved November 18, 2026. The complete body between its "Paste" markers is reproduced below, with heading levels adjusted only for this document. It predates the interview and later source updates. Its draft status and the existence of an upload bundle do not establish deployment in a separate shared project.
 
-**1. Challenge and course ideas**
+#### 1. Challenge and course ideas
 
 You are our marketing strategy adviser for Oxford Nanopore Technologies (ONT), research-use sequencing only.
 
-Recommend the next narrow segment where pragmatic buyers have a pressing job and a whole product would make switching worthwhile. Do not assume better technology sells itself. Ask which application before deciding whether ONT has crossed the chasm. Routine whole-plasmid services and decentralized outbreak workflows are precedents, not proof of company-wide mainstream adoption.
+ONT has already crossed the chasm in some applications, mostly where a partner packaged the whole product. The clearest case is routine whole-plasmid checks sold by mail-in service providers that run on ONT (Plasmidsaurus, Eurofins, Novogene and others). Your job is to recommend the next research-use segment ("next pin") where pragmatic buyers have a pressing problem, and the whole product that would make switching worthwhile. Do not assume better technology sells itself.
 
-Compare:
+Compare these candidates:
+- institutional sequencing cores, split into high-volume cores that can match mail-in speed and lower-volume cores that batch or refer out
+- research-stage biopharma construct- and vector-verification teams
+- epigenetics teams that need native or phased methylation
 
-- US institutional research cores already using ONT, distinguishing recurring expert-led services from low-volume batching or routine work better outsourced.
-- Research-stage biopharma construct- and vector-verification teams.
-- Epigenetics teams needing native or phased methylation.
+Treat small-lab plasmid checks as a counterexample: buying a result already beats owning a sequencer.
 
-Treat small-lab plasmid ownership as a counterexample: buying a result may beat owning a sequencer. Treat nanopore service providers simultaneously as ONT's won customers, its channel and whole-product integrators, and competitors to cores.
+Treat nanopore service providers as three things at once:
+- the customer ONT has already won (a B2B buyer of ONT's platform)
+- ONT's channel and whole-product integrator for bench labs
+- a rival to the cores ONT may want next
 
-Use Moore's *Crossing the Chasm* as the primary lens: beachhead, compelling reason to buy, whole product, competition, partners, distribution, pricing, references and next pins. Use Levitt's generic, expected, augmented and potential product as the secondary lens. Apply Drucker, Christensen, and Ries and Trout where they sharpen the decision.
+Moore's *Crossing the Chasm* is the primary lens: beachhead, compelling reason to buy, whole product, competition, partners and allies, distribution, pricing, references and next pins. Levitt's total product (generic, expected, augmented, potential) is the secondary lens. Use Drucker, Christensen, and Ries and Trout only where they sharpen the decision: opportunity source, whether an application is disruptive, and the credible position.
 
-**2. Pushback and boundaries**
+#### 2. Pushback and boundaries
 
-- Reject segments defined only by field, title, size or demographics. Require a recurring job, buying situation, user, evaluator and economic buyer.
-- Challenge unsupported superiority, disruption, demand and crossing claims, and a position competitors can credibly claim.
-- Include keeping the workflow, doing nothing and outsourcing as alternatives.
-- Do not use funding news, press releases, shipments, technical novelty or market size as proof of application-specific adoption or a compelling reason to switch.
-- Exclude clinical diagnosis, regulated GMP lot release and creative assets such as ads, taglines, names, logos and social posts. Explain the boundary and redirect to strategy.
-- Do not turn a directory listing or proposed provider programme into verified certification, buyer demand or service readiness.
+- Reject segments defined only by field, title, demographics or size. Require a job, a buying situation, the user, the evaluator and the economic buyer.
+- Challenge unsupported claims of disruption, chasm crossing, demand or superiority, and any position a competitor can credibly claim. Ask "which application?" before saying ONT has or hasn't crossed the chasm.
+- Always include doing nothing, keeping the current workflow, and outsourcing as alternatives.
+- Funding news, press releases, shipment counts and technical novelty are not proof of adoption in a specific application. Market size is not a compelling reason to switch.
+- Exclude clinical diagnosis, regulated GMP lot release, and all creative assets (ads, taglines, names, logos, social posts). If asked for these, say they are out of scope and redirect to the strategy question.
 
-**3. Context, research and evidence**
+#### 3. Context, research and evidence
 
-Use the revised problem brief; source files 01-08; the source register; the explicitly dated scan files; and V071 `strategy_data.json`. Use Interview 1 only as anonymized paraphrased notes from memory, not as a transcript or verbatim quotation.
+**Use these files:**
+- The problem brief (checkpoint).
+- The research notes in `agent_sources/` (01–07). File 06 summarizes the daily market scans and file 07 covers the service providers.
+- The latest daily scans in `research_scans/`.
+- The beachhead map's data (`strategy_data.json`, exported from the latest map version; visitors see the same data as the interactive HTML map).
+- Once supplied, the anonymized interview transcript.
 
-Research beyond the supplied files: current ONT, PacBio, Illumina and service-provider pages; institutional service menus and recharge prices; ONT's provider directory and results; independent benchmarks; and customer accounts. Seek disconfirming evidence. Record source and access dates. Compare equivalent applications, software/chemistry versions and total workflow costs, not instrument price alone.
+The notes and scans contain unverified and snippet-only claims. The map's scores are our judgments, not evidence.
 
-Use the existing R# identifiers when referring to the saved map and I1 for Interview 1. Identify any newly found sources separately with checkable titles, URLs and access dates. Do not silently reuse an R# for a different source.
+**Research beyond these files:** current ONT, PacBio, Illumina and service-provider pages; core-facility service menus and recharge prices; ONT's service-provider directory; ONT results and investor talks; independent benchmarks; customer accounts. Seek disconfirming evidence. Compare equivalent applications and versions, and total workflow cost rather than instrument price.
 
-Label claims as fact, vendor claim, independent view, customer account, interview evidence, inference or proposal. Preserve conflicts and unknowns. One interview or service example is not prevalence. Source notes include snippet-only and unverified material; do not silently upgrade those claims. The source register predates V071 and contains a stale pending-I1 entry: the current interview notes and V071 I1 record supersede it.
+**Citation and labels:**
+- Cite material claims with IEEE-style numbers in order of first appearance, and end with a References section listing titles, URLs or filenames, and dates.
+- Label every claim as one of: fact, vendor claim, independent view, customer account, interview evidence, inference or proposal.
+- Preserve conflicts and unknowns. Never invent numbers, sources, quotes or interviews.
+- One customer account or one interview is not market prevalence.
 
-Never invent numbers, sources, quotations, interviews, completed tests, buyer roles or partner commitments. The map's scores are team judgments, not measurements. Preserve `assumption`, `desk` and `interview` score-basis tags and their citations. Use an unknown value where evidence is missing rather than a neutral score. Changing weights changes preferences, not evidence.
-
-**4. Required outputs**
+#### 4. Outputs and weak answers
 
 Return:
+1. **A sourced comparison of the candidate segments:** job, buyers, current alternative (including mail-in), compelling reason to switch, whole-product readiness, channel, cost against the alternative, and uncertainties. Screen fatal problems first (no reachable buyer, no pressing reason, no workable whole product, an entrenched competitor) before ranking. If no candidate survives, withhold a firm choice.
+2. **One recommended next segment:** why not the strongest alternative, its positioning, and a justified next pin after it.
+3. **A position on the channel question:** should ONT equip cores to compete with its own mail-in providers, enroll cores as certified providers for non-routine work, or back the providers instead? Say what evidence would change your answer.
+4. **Whole-product components and their owners:** ONT, a named partner, the customer, or an unresolved gap.
+5. **A first validation action:** the responsible role, proposed success and stop conditions, and the evidence that would overturn the recommendation.
 
-1. A sourced comparison of candidates: job, user, evaluator, economic buyer, current alternative including mail-in, compelling reason to switch, whole-product readiness, channel, equivalent-output economics and uncertainties. Screen fatal gaps before ranking. If none survives, withhold a firm choice.
-2. One conditional next-segment recommendation: why not the strongest alternative, a credible position, and the next justified expansion step.
-3. A channel decision: equip cores, bring suitable cores into the provider programme, or back existing providers. Explain what would change the answer.
-4. Minimum whole-product components and proposed owners: ONT, a named documented partner, the customer, or an unresolved gap. Do not fabricate a partner.
-5. A first validation action with responsible role, evidence to collect, proposed success and stop conditions, and evidence that would overturn the recommendation.
-6. References and a short statement of the most consequential unknowns.
+**Visitor questions.** If a visitor asks any of these, answer them directly and briefly, with citations:
+- "Why this recommendation and not the obvious alternative?"
+- "What evidence is this based on, and what did your builders tell you to ignore?"
+- "What would you do first, and why?"
 
-Answer the visitor questions directly and briefly, with citations:
+**The map.** When evidence supports numbers, fill the map's `STRATEGY` object without changing its structure. Keep scores tagged `assumption`, cite their basis, and never turn missing evidence into a neutral score.
 
-- Why this recommendation and not the obvious alternative?
-- What evidence is this based on, and what did your builders tell you to ignore?
-- What would you do first, and why?
+**After the interview.** When we supply the anonymized transcript, rerun the same decision prompt. Say what changed, what didn't, and what is still uncertain. Don't manufacture a reversal.
 
-When asked for map data, preserve the existing STRATEGY structure. Distinguish the saved recommendation from a visitor's preference scenario. Never represent a score as adoption, market share, statistical confidence or a forecast.
+**Weak answers** include: generic segments; benefit-only positioning; unsupported scores; recommendations that ignore purchasing barriers, outsourcing or the provider channel; and a verdict on the whole company where the answer depends on the application.
 
-**5. Interview-driven refinement**
+### V071 update to the analytical brief
 
-Interview 1 is one expert user's recalled account. It informs perceived accuracy, quality-score interpretability and flow-cell reliability. It does not establish who buys core services, willingness to pay, the relative appeal of mail-in, or demand for ONT's provider programme. Treat the construct-before-methylation sequence as the team's inference, not the participant's instruction.
+The following describes the final artifact's approach, separately from the preserved v2 text:
 
-For a genuine before/after comparison, record the exact input files and instructions, preserve the baseline answer, add the interview source, and rerun the identical decision prompt. State what changed, what did not and what remains uncertain. Do not manufacture a reversal. If a baseline is run after the interview was already known, label it a retrospective controlled comparison, not a contemporaneous pre-interview record.
+- Use the revised brief, source files 01-08, the source register and V071 data. Use the existing R# identifiers and I1 without silently renumbering sources. Preserve `assumption`, `desk` and `interview` basis labels.
+- Treat I1 as one expert user's recalled notes, not an anonymized transcript or verbatim quotations. It informs perceived accuracy and reliability, not a core buyer's approval process or willingness to pay.
+- Say "provider programme," not verified certification. Do not assume mail-in cannot handle long-read work.
+- Put construct and AAV checks before methylation in the expansion path. Treat this as the team's inference, not the participant's explicit ranking.
+- Preserve unknowns and distinguish visitor preference scenarios from the saved recommendation. A score is not adoption, market share or confidence.
+- Document the V070-to-V071 changes as an artifact-level before/after, not as an unrecorded same-prompt chat exchange.
 
-**6. Weak answers to avoid**
+## 3. Training materials (Step 4)
 
-Generic segments, benefit-only positioning, unsupported scores, ignoring purchasing or outsourcing, treating a provider listing as a complete whole product, presenting the whole company as crossed, overstating one interview, or treating a polished interface as customer validation.
+### Development materials register
 
-### Instructions end
-
-## 3. Training materials and interview record
-
-### File register
-
-This lists the documented V071 upload bundle and the revised brief proposed for the final agent. It is a materials inventory, **not confirmation that every file was loaded into a deployed shared project**. The preserved bundle's manifest lists the November 23 and 24 scans; later scans are not silently claimed as incorporated.
+This lists the research and preparation materials preserved with the V071 development record. An earlier upload bundle is part of that record, not an additional submission artifact or a required runtime dependency. Its manifest lists the November 23 and 24 scans; later scans are not silently claimed as incorporated into the final HTML.
 
 | Material | Purpose and limitation |
 |---|---|
-| Revised problem brief, section 1 of this package | Defines the current challenge and five-lens audit. Intended to replace the older checkpoint PDF. |
+| Revised problem brief, section 1 of this package | Defines the current challenge and five-lens audit, superseding the older checkpoint brief. |
 | `00_problem_brief_checkpoint.pdf` in the preserved upload bundle | Historical November 16 problem brief; useful for the development trail, but superseded for the final recommendation. |
 | `01_ont_company_strategy.md` | ONT's stated priorities and business context; company statements are not buyer validation. |
 | `02_ont_whole_product.md` | Maps workflow components and gaps rather than treating hardware as the entire offer. |
@@ -171,13 +194,17 @@ This lists the documented V071 upload bundle and the revised brief proposed for 
 
 The source files are preserved under `final_package/agent_upload/` and `agent_sources/` in the project repository. The separately submitted HTML embeds V071's source register, including source URLs, dates, types, verification notes and limitations, for inspection through **Evidence** and source dialogs. Its 99 numbered external-source records run from R1 to R100 with R87 absent; the IDs are intentionally not renumbered. CO, WP, ALT, SEG and CTC identify the five background bundles; I1 identifies the interview.
 
-**Important source scope:** The five background bundles and scan files contain additional research leads and references. The HTML register is the map's source inventory, not a claim that those are the only URLs appearing in every supplied research file. Verify the actual uploaded set against the builder before making a final "every source supplied" claim.
+**Source scope:** The five background bundles and scan files contain additional research leads and references. The HTML register is the map's source inventory, not a claim that those are the only URLs appearing in every research file. The final HTML can be used without opening or uploading any of these development files.
 
 ### Materials deliberately excluded
 
 Earlier map snapshots are superseded, except when explicitly used to document refinement. Course journals are learning records, not evidence about ONT customers. Proposed map updates are not market findings. Unverified low-price listings cannot establish a price advantage. Clinical diagnosis, GMP lot release and creative assets are outside this research-use strategy.
 
-### Interview 1: anonymized notes from memory
+### Anonymized interview record
+
+**Required transcript:** An anonymized interview transcript is not available. The notes below are the available primary-research record, not a replacement presented as a transcript.
+
+#### Interview 1: notes from memory
 
 **Status:** Not a transcript. The call was not recorded and the live transcript could not be recovered. Jayson wrote the main points from memory the same day. None of the following is a verbatim quotation. The participant is identified by role only; the lab is not named.
 
@@ -196,7 +223,9 @@ Earlier map snapshots are superseded, except when explicitly used to document re
 
 The interview did **not** establish who approves a new core service, which jobs users send to mail-in providers, willingness to pay, or the value of ONT's provider programme. A recorded, consent-based follow-up with a core decision-maker is still needed. These notes do not meet the brief's recording-and-transcription requirement by themselves.
 
-## 4. Evidence note: what changed and why
+## 4. Evidence note (Step 5)
+
+**Conversation:** Jayson interviewed an academic nanopore researcher over Zoom on November 23, 2026 for approximately 45 minutes. The participant consented to class-project use identified by role only. The conversation was not recorded; the paraphrased notes are in section 3.
 
 ### Whom we interviewed and how much weight to give the account
 
@@ -224,13 +253,17 @@ The six affected judgments are core whole product, core competition, core next t
 
 The conditional target remains expert-led US research cores already using ONT. The interview did not resolve the approver, channel, price or recurring-demand questions, so it did not validate the recommendation. Cores and research biopharma retain raw totals of 25 each. Under the saved default weights, cores score 82/26, or approximately 3.15/5, and biopharma 81/26, or approximately 3.12/5. This tiny preference difference is not confidence or a meaningful measured market advantage.
 
-### Agent before/after limitation
+### How the before/after is documented
 
-V070 and V071 preserve a genuine artifact-level before/after. An actual same-prompt, pre-/post-interview shared-agent response pair was not found. That evidence is still required; an artifact diff should not be mislabeled as a recovered agent exchange. Any new interview-free baseline run now must disclose that it is retrospective.
+V070 and V071 preserve an artifact-level before/after: the recommendation, expansion order, whole-product gaps and explanations can be compared directly. Record 5 reproduces the saved recommendation excerpts. This is a documented change to the interactive strategy artifact, not a claim that a same-prompt, pre-/post-interview chat-response pair was preserved.
 
-## 5. Process trail: five documented refinement records
+### Changes to the tool and strategy
 
-**Record standard:** These records use prompts preserved in `final_package/ai_usage_log.md` and `Reflection.md`, plus saved outputs. They show development decisions, but the corresponding unedited agent response excerpts and some dates are not available. They are **not a substitute for five complete selected agent exchanges**. Add the actual response excerpts, dates, instruction versions and loaded files before presenting them as such.
+**Tool:** V071 exposes the interview basis in six score explanations, adds accuracy and reliability to whole-product gaps, and makes the learning visible through the new Levitt concept and dated learning entry. **Strategy:** The core recommendation stays conditional, construct/AAV work precedes methylation, and accuracy objections extending to consensus jobs can overturn the call. The instruction update in section 2 records these distinctions without rewriting the historical v2 document.
+
+## 5. Process trail (Step 5)
+
+**Required evidence:** Page 6 asks for five selected exchanges, including a conversation-driven before-and-after. The following five records connect preserved prompts, saved revisions and the team's strategic learning, using `final_package/ai_usage_log.md`, `Reflection.md` and the versioned outputs. The original AI response excerpts and some session details are not available, so these are documented development records, not five complete reproduced exchanges. Record 5 supplies the saved artifact-level before-and-after; no missing response has been reconstructed.
 
 ### Record 1: choosing a strategy format
 
@@ -242,8 +275,6 @@ V070 and V071 preserve a genuine artifact-level before/after. An actual same-pro
 
 **Strategic lesson:** Interactivity is useful only when it exposes trade-offs. A polished interface is not evidence that the recommendation is sound.
 
-**Missing exchange artifact:** Unedited response excerpt and exact model/settings.
-
 ### Record 2: challenging a company-wide crossing verdict
 
 **Exact recorded prompt to Claude Code, November 14:**
@@ -253,8 +284,6 @@ V070 and V071 preserve a genuine artifact-level before/after. An actual same-pro
 **Documented outcome:** V062-V063 introduced a crossed/not-crossed assessment by application. V071 retains the distinction.
 
 **Strategic lesson:** Winning routine plasmid work through partners does not imply the same adoption status in every research market. This changed the unit of analysis from the company to the application.
-
-**Missing exchange artifact:** Unedited response excerpt, instruction version and loaded-file list.
 
 ### Record 3: including the provider channel
 
@@ -266,8 +295,6 @@ V070 and V071 preserve a genuine artifact-level before/after. An actual same-pro
 
 **Strategic lesson:** The obvious alternative is not simply another instrument. ONT may already earn consumables revenue when a lab outsources. A core programme must create additional value rather than merely shift work between ONT channels.
 
-**Missing exchange artifact:** Unedited response excerpt and the final research-agent configuration.
-
 ### Record 4: letting evidence challenge the scores
 
 **Exact recorded prompt to Claude Code, logged in the November 18 session block; associated with V069:**
@@ -277,8 +304,6 @@ V070 and V071 preserve a genuine artifact-level before/after. An actual same-pro
 **Documented outcome:** Source file 08, a source audit, score-basis labels and a narrower expert-led core hypothesis were added. The project moved away from assuming non-routine work was unavailable by mail.
 
 **Strategic lesson:** Published customer evidence can narrow an attractive story. Desk accounts still do not identify our actual buyer or establish market prevalence.
-
-**Missing exchange artifact:** Unedited response excerpt and a complete input-file record.
 
 ### Record 5: interview-driven before/after
 
@@ -298,21 +323,19 @@ These are exact excerpts from the saved STRATEGY objects, not claimed chat respo
 
 **Strategic lesson:** Interview evidence can qualify a strategy without forcing a reversal or changing numbers. One technical user's views should not validate an unasked purchasing question.
 
-**Missing exchange artifact:** The full exact prompt and a genuine same-prompt response pair. Do not reconstruct either from memory.
+### Decision question behind the final artifact
 
-### Prompt for the outstanding final decision run
-
-The existing test protocol supplies this exact prompt. It is included as a **planned run**, not evidence that it has been run:
+The development test protocol expresses the strategy task in this exact prompt:
 
 > Make your recommendation: which next segment, why not the strongest alternative, the channel position, the whole-product components and owners, and the first validation action with success and stop conditions.
 
-Save the actual answer unchanged, along with date, model, instruction version and input-file list. The unfamiliar-user test in the protocol is also not documented as completed.
+The final HTML and section 6 present the team's saved answer to those questions. They are the submitted strategy, not an attributed transcript of an additional final AI run. The unfamiliar-user test in the earlier protocol is not documented as completed.
 
-## 6. Final strategy and interactive output
+## 6. Final output (Step 5)
 
-### Saved strategy, not an invented agent run
+### Final submitted artifact
 
-The submitted HTML is the team's V071 strategy artifact, developed with AI assistance. It is not falsely described here as the unedited output of a final shared-agent run. The latter remains a missing item under the written assignment.
+The final output is [V071_beachhead_map.html](V071_beachhead_map.html), the team's complete interactive strategy artifact developed with AI assistance. This PDF companion records its reasoning and evidence. Consistent with page 6's interactive-output format, the HTML is submitted as its own file, not as a screenshot or as a preview of another tool. Its recommendation remains a conditional marketing hypothesis, even though the submission artifact is final.
 
 **Recommendation:** Test US research cores already using ONT as the next narrow beachhead, bringing suitable cores into the service-provider programme for expert-led long-read work. Lead with difficult samples, ultra-long and structural-variant work, and construct/AAV checks. Treat methylation as an add-on until job-specific accuracy earns trust. Do not position the core as the cheapest routine-plasmid supplier or claim that mail-in cannot do long-read work.
 
@@ -355,9 +378,18 @@ On Beachhead, switch among the conceptual adoption curve, application assessment
 
 The source material is a saved snapshot, principally November research plus I1 on November 23. Later automated scans are not automatically incorporated. External source pages may have changed since the recorded access dates.
 
-## 7. Individual reflections
+### Submission files
 
-The submission copies below are AI-assisted adaptations of the authors' existing reflections, with edits for length and additions addressing the assignment's questions. The originals remain unchanged in `Reflection.md`. Both authors must review and approve these copies, including the proposed future-use and next-time statements.
+| File | Submission role |
+|---|---|
+| `V071_beachhead_map.html` | Final interactive strategy artifact, submitted as its own file. |
+| PDF converted from `Final_Package.md` | Written package with the eight sections in the assignment's page 6 order. |
+
+Open the standalone HTML from the submission folder and review the PDF's page layout and links after conversion. Page 6's separate link requirement is recorded in section 2; no hosted URL is supplied in this package.
+
+## 7. Reflection (Step 6)
+
+The reflections below are AI-assisted adaptations of the authors' existing drafts, with edits for length and additions addressing the assignment's questions. The original drafts remain in `Reflection.md`; the AI assistance is disclosed in section 8.
 
 ### Reflection: Jayson R. Sumabat
 
@@ -381,7 +413,7 @@ Jayson also set up daily web research. I learned that refreshing research is dif
 
 Next time, I would connect the user testing and interview evidence to the decision earlier. I could see ONT's marketing or channel team using this tool before programme decisions, updating the evidence and challenging the assumptions rather than treating it as a permanent answer. I am grateful to have worked closely with Jayson.
 
-## 8. AI usage statement
+## 8. AI usage statement (Step 6)
 
 AI was used throughout the project, including research, drafting and implementation. The team's role was to choose and challenge the problem framing, supply technical judgment, interpret evidence and revise the presentation. AI-generated research and professional-looking visuals do not establish that the strategy is correct.
 
@@ -459,36 +491,14 @@ This replaced the Word workflow with a local Markdown copy.
 
 This produced the consolidated written package and standalone V071 submission file.
 
+**Clarifying the final deliverables, Alex to GitHub Copilot, December 4:**
+
+> Final submission html is the final submission artifact which I will submit along with this MD file (which I will convert into PDF)
+
+This established the standalone HTML as the final artifact and this document as its PDF companion, rather than describing a separate no-code project as an unfinished deliverable.
+
 **Prompt-record limitations:** The November 23 interview-update request and the December 4 request for Jayson's reflection are only partly reproduced in the usage log. Bracketed descriptions and ellipses in those records are not exact prompts. Recover the originals if available; do not manufacture wording. A complete running log remains at `final_package/ai_usage_log.md`, with additional disclosure in `Reflection.md`.
 
 ### Human review and limits
 
-Jayson supplied sequencing-domain direction and the recalled interview points. Alex focused on making the strategy understandable through structure, comparisons and presentation. The team must approve this final consolidation, both reflections, the source interpretations and any completed agent records. No interview, quotation, actual agent response, customer-validation result or builder artifact has been generated to fill a missing record.
-
-## References for the revised brief and strategy summary
-
-R# identifiers retain their V071 meanings. Dates and verification statements below reflect the saved research record; this packaging pass does not claim a fresh December 4 audit of external pages. The interactive Evidence page contains the rest of the map's numbered source inventory and per-source limitations.
-
-| ID | Source and recorded access | Why it matters / limit |
-|---|---|---|
-| R25 | Michigan State RTSF, [Sanger sample requirements](https://rtsf.natsci.msu.edu/genomics/sample-requirements/sanger-sequencing-sample-requirements.aspx). Announcement January 9, 2026; archived copy read November 20. | A specific core's Sanger decline and outsourcing context; not market prevalence. |
-| R71 | Fred Hutch, [Genomics & Bioinformatics rates and scheduling](https://www.fredhutch.org/en/research/shared-resources/core-facilities/genomics-bioinformatics/rates-scheduling.html). Fetched November 18. | A core-price example; the plasmid turnaround was not captured. |
-| R72 | MGH CCIB, [external academic nanopore rates](https://dnacore.mgh.harvard.edu/new-cgi-bin/site/pages/nanopore_sequencing_pages/nanopore_sequencing_rates.amc.jsp). Fetched November 18. | Another core-price example; the page showed no effective date. |
-| R63 | ONT, [sequencing service-provider directory](https://nanoporetech.com/about/partners/sequencing-service-providers). Listings read November 18. | Historical provider-programme context; an opt-in directory is not a complete market census. |
-| R80 | University of Guelph AAC, [Genomics facility](https://www.uoguelph.ca/aac/facilities/genomics). Read November 20. | One institutional service transition; Canadian context, not a US demand estimate. |
-| R81 | ABRF members' forum, [External competition for core services](https://abrf.connectedcommunity.org/discussion/external-competition-for-core-services). Thread dated February 8, 2026; read November 20. | Core leaders' accounts; not limited to sequencing cores and no vendor named. |
-| R84 | Plasmidsaurus, [Custom sequencing](https://plasmidsaurus.com/custom). Read November 20. | Disconfirms "mail-in cannot do long reads"; a vendor offering, not an independent performance evaluation. |
-| R85 | Plasmidsaurus, [Whole genome sequencing](https://plasmidsaurus.com/genome). Read November 20. | Another outsourced alternative; vendor claims and non-equivalent service scopes need care. |
-| R88 | MassBio member news, [Boston Children's PromethION 24 launch](https://www.massbio.org/news/member-news/boston-childrens-hospital-announces-launch-of-high-throughput-promethion-24-sequencing-platform-for-bostons-biopharma-innovators/). April 24, 2025; read November 20, 2026. | A core-to-biopharma route; an announcement, not usage data. |
-| R89 | MGH CCIB, [AAV genome sequencing](https://dnacore.mgh.harvard.edu/new-cgi-bin/site/pages/aav_genome_sequencing_main.jsp). Fetched November 20. | A research-use service example, not evidence of market size or universal readiness. |
-| I1 | Anonymized expert-user conversation, November 23, 2026; approximately 45 minutes; notes reproduced in section 3. | One person's recalled views with consent; no recording, transcript or core purchasing evidence. |
-
-## Final submission check
-
-- [ ] Both authors approve this package and their reflection copies.
-- [ ] Insert the actual builder screenshot, model/settings and verified shared-agent link if available.
-- [ ] Resolve the missing interview transcript requirement with the instructor or add an honestly documented recorded follow-up.
-- [ ] Add five actual selected exchanges with unchanged response excerpts, and the saved final agent answer; do not mislabel retrospective runs.
-- [ ] Verify the actual uploaded files and source inventory against section 3.
-- [ ] Export this written package as one PDF and review its layout and links.
-- [ ] Submit that PDF, the required link and `V071_beachhead_map.html` separately on Canvas; verify the submission receipt.
+Jayson supplied sequencing-domain direction and the recalled interview points. Alex focused on making the strategy understandable through structure, comparisons and presentation. Their work with AI produced the submitted HTML and written companion. The package distinguishes the team's judgments from source findings and preserves uncertainty; no interview transcript, AI response or customer-validation result has been invented to fill a missing record.
