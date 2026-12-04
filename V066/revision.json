@@ -1,8 +1,0 @@
-{
-  "version": "V066",
-  "previous": "V065",
-  "added": "next-pin-map-and-source-pack-06-07",
-  "title": "Next-pin map shows pins already knocked down via partners and a numbered path; agent source pack 06-07",
-  "evidence": "STRATEGY.knockedDown adds routine plasmid checks (via mail-in providers, feeding the core pin) and outbreak surveillance (via partner workflows). Adjacencies are numbered: 1 core -> methylation-enabled WGS (ONT's named research priority, R56-R58), 2 core -> research construct teams (mail-in providers compete there too, R64, R66). agent_sources/06 (scan digest) and 07 (service providers) added to the bundled source pack.",
-  "scope": "No scores changed. Path order is the team's working hypothesis."
-}

@@ -1,8 +1,0 @@
-{
-  "version": "V061",
-  "previous": "V060",
-  "added": "scan-1-market-signals",
-  "title": "Nov 14 market scan: updated evidence, sharper call, Market signals page",
-  "evidence": "Applied research_scans/CANDIDATE_UPDATES.md items 1-9, 11-12 (item 10 skipped: low confidence). Added 17 sources (R10-R26) and a Market signals page with the channel conflict, plasmid price benchmark, core-facility moves and competitor moves.",
-  "scope": "Data from the first automated scan; snippet-only sources are labeled. No interview or agent output is claimed."
-}

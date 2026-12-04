@@ -1,8 +1,0 @@
-{
-  "version": "V065",
-  "previous": "V064",
-  "added": "nanopore-service-providers",
-  "title": "Nanopore service providers as customer, channel and rival; proposed provider outreach",
-  "evidence": "Research of 2026-11-18: ONT's service-provider directory read in full (44 listings, 21 academic/hospital/public, 4 in the US, 1 US academic; Eurofins, GenScript, GENEWIZ absent). Adds R63-R70 (directory, Eurofins, GenScript, GENEWIZ, Source BioScience, ASeq on Plasmidsaurus, GenomeWeb snippet, ONT FY2025 results). New Market signals section with directory figures, four roles, a provider table, risks and proposed outreach; core partners note and gaps updated; first move adds a provider conversation; print brief includes the section.",
-  "scope": "No scores changed. Outreach items are team proposals."
-}

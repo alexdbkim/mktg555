@@ -1,1 +1,0 @@
-const REFINEMENTS = ["pagination", "compact-masthead", "shared-context", "hover-help"];
