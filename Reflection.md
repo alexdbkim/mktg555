@@ -87,8 +87,6 @@ This requested the local Markdown deliverable instead of continuing with Word.
 
 ### Jayson's prompts to Claude Code (added Dec 4, recovered from session history)
 
-Jayson's prompts were recovered from the local Claude Code session files, so they are exact, typos included. The full list, with what each produced, is in `final_package/ai_usage_log.md`. These are the ones that shaped the project:
-
 **Choosing the company and lens (Nov 3)**
 
 > read throughthe documentation in mktg555 and help me write an update precis. i think our idea is to focus on dna sequencing as the main topic and crossing the chasm be the focus for our project. if you need more details let me know
