@@ -1,0 +1,86 @@
+{
+  "version": "V044",
+  "previous": "V043",
+  "addedRefinement": "challenge-the-call",
+  "title": "Challenge the recommendation",
+  "cumulativeRefinements": [
+    "pagination",
+    "compact-masthead",
+    "shared-context",
+    "hover-help",
+    "adoption-curve",
+    "stage-explorer",
+    "scout-cards",
+    "barrier-bridge",
+    "compact-matrix",
+    "score-reasons",
+    "preference-presets",
+    "mobile-comparison",
+    "trial-builder",
+    "levitt-layers",
+    "buyer-stepper",
+    "next-pin-map",
+    "evidence-pagination",
+    "evidence-filters",
+    "challenge-the-call"
+  ],
+  "pages": [
+    "Beachhead",
+    "Compare",
+    "Whole product",
+    "Evidence",
+    "First move"
+  ],
+  "removedFromMainExperience": [
+    "Cost calculator",
+    "Interview/trail JSON import forms",
+    "Manual agent-link editor",
+    "Duplicated source registers",
+    "Product catalogue",
+    "Long course glossary",
+    "Scenario file import/export"
+  ],
+  "evidenceStatus": "Saved draft; interview and actual agent runs still pending",
+  "audit": [
+    {
+      "bug": "Overload",
+      "reproduction": "V025 measured 9,805 desktop pixels and contained 16 workbench sections, versus 2,741 pixels in the original.",
+      "resolution": "Replace the page dump with five focused pages; remove repeated notices and secondary tools."
+    },
+    {
+      "bug": "Missing hover explanations",
+      "reproduction": "All four SVG pins and inspected criterion cells had no title/help text.",
+      "resolution": "Add visible hover/focus help and explicit click/tap explanations; test visibility and viewport placement."
+    },
+    {
+      "bug": "Selection drift",
+      "reproduction": "Selecting biopharma left the workflow and buyer journey set to cores.",
+      "resolution": "Use one candidate state; comparison, workflow, buyer roles and route context update together."
+    },
+    {
+      "bug": "Malformed-import crash",
+      "reproduction": "Five null trail entries produced Cannot read properties of null (reading 'stage').",
+      "resolution": "Remove unnecessary importer forms from the strategy page; validate the actual data object before rendering."
+    },
+    {
+      "bug": "Lost focus / re-render coupling",
+      "reproduction": "The old renderer repeatedly replaced full detail/graph nodes during changes.",
+      "resolution": "Preserve stable control IDs, restore focused controls and restrict redraws to the affected components."
+    },
+    {
+      "bug": "Conceptual chasm lost",
+      "reproduction": "A flat gutter and ranking bubbles no longer explained the change in buyer expectations.",
+      "resolution": "Restore an explicitly schematic adoption curve and a separate data-linked next-pin map."
+    },
+    {
+      "bug": "Evidence clutter and false precision risk",
+      "reproduction": "Repeated source registers, numerical judgments and unavailable data forms overwhelmed the decision.",
+      "resolution": "One paged source view, context-specific dialogs and explicit judgment/unknown states."
+    },
+    {
+      "bug": "Print overload",
+      "reproduction": "The previous print path opened every section, including builder-facing material.",
+      "resolution": "Generate a focused decision brief separately from the screen's navigation and exploratory controls."
+    }
+  ]
+}

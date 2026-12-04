@@ -1,0 +1,61 @@
+# V065 review: nanopore service providers
+
+**Written:** November 18, 2026. Replaces `V064/FEEDBACK.md`; V064's open problems still apply (restated below).
+
+## What changed since V064
+
+The research asked who sells nanopore-based sequencing services and how they fit Moore's model. A research agent did the first pass, and I re-checked ONT's provider directory by hand (all 44 listings).
+
+- **New section on Market signals: "Nanopore service providers: customer, channel and rival".**
+  - **Directory figures:** 44 listings. 21 are academic, hospital or public institutes. 4 are in the US, and only one of those is academic (UCSD microbiome). Eurofins, GenScript and GENEWIZ aren't listed, though all three sell nanopore plasmid sequencing.
+  - **Four roles:**
+    - A customer ONT has already won: Industrial revenue £27.5m, +27.2% in FY2025; Plasmidsaurus claims $40M ARR (early 2025).
+    - The channel that delivers the whole product.
+    - A rival to cores, moving into RNA-seq and bacterial genomes.
+    - A maturing pin: Industrial growth was 6.2% in H1 2026.
+  - **Provider table:** nine providers, with services, price, other platforms and directory status.
+  - **Risks:** multi-platform providers, PacBio Vega, MGI blocked only in Europe, thin margins.
+  - **Proposed outreach:** labelled as a team proposal, not a finding.
+- **Sources:** R63–R70 added (76 records).
+  - The ONT directory was read in full by me.
+  - Eurofins, GenScript, GENEWIZ, Source BioScience, ASeq and the FY2025 results were fetched by the agent.
+  - GenomeWeb is snippet-only.
+- **Core segment:**
+  - The partners note adds the directory finding.
+  - A new missing gap: US cores enrolled in ONT's programme.
+- **First move:** now suggests a second conversation with a service provider.
+- **Print brief:** includes the section.
+- **Tested:**
+  - The section renders.
+  - No horizontal overflow on any of the six pages at 375px.
+  - The print brief includes the new section and sources.
+  - The only console error comes from the preview pane loading the file, not from the page.
+
+## Why it matters for the call
+
+ONT's routine-plasmid crossing happened by selling to service providers. That fits the existing verdict ("crossed where partners package the whole product"), but it sharpens two things:
+1. **ONT's own programme already treats cores as service providers**, mostly outside the US. The "cores as next pin" idea could be framed as: *enroll US cores as certified providers for non-routine work* (methylation, ultra-long reads, full-length RNA). That would mean not fighting mail-in on $15 plasmids. This is a team decision; it would change the positioning and First move text.
+2. **Provider concentration is a risk.** The biggest outsourcers run several platforms and aren't in ONT's directory.
+
+## Open problems (carried from V064, plus new)
+
+1. **Scores vs evidence.** A team decision, still open.
+2. **"High-volume cores" vs "cores as certified providers for non-routine work":** pick a framing for the segment.
+3. **Should service providers become a scored candidate segment, or stay as context?** They're currently context only (no scores), because scoring them is a team judgment.
+4. **Crossing verdicts** need team sign-off.
+5. **Next-pin map:** still only core→methylation and core→biopharma.
+6. **Unresolved research:**
+   - What was said at the Jefferies talk (the transcript's speaker names are wrong).
+   - Certification prices.
+   - Plasmidsaurus sample volume.
+   - Quintara, Macrogen and SeqCenter pricing.
+
+## Still blocking the grade
+
+- **Agent and interview:** the no-code agent and the recorded interview. A provider interview is now a useful second conversation.
+- **Five exchanges:** the five exchanges, including the before/after.
+
+## How to rebuild
+
+- **Data script:** `tools/v065_service_providers.py`, run once on a fresh copy of V064. It's a record: don't rerun it.
+- **Single file:** `python3 -I tools/bundle_single_html.py V065 V065/beachhead_map_single.html`.

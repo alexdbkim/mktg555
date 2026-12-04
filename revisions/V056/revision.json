@@ -1,0 +1,21 @@
+{
+  "version": "V056",
+  "previous": "V055",
+  "addedFix": "sticky-nav",
+  "title": "Navigation remains accessible after page changes",
+  "cumulativeFixes": [
+    "skip-link",
+    "help-switch",
+    "help-dismissal",
+    "modal-help",
+    "dialog-back",
+    "sticky-nav"
+  ],
+  "evidence": "Computer Use screenshot: navigation was clipped above the viewport after entering Compare.",
+  "manualReview": {
+    "computerUse": "Microsoft Edge, existing ONT tab; navigation, candidate selection, pinned help, score/source dialog, keyboard focus, source paging",
+    "browser": "App live Browser panel; page navigation, skip link, SVG activation",
+    "pluginLimitation": "Browser Use plugin activation failed: node unavailable on PATH. No plugin Task Group was opened."
+  },
+  "scope": "Targeted UI fixes only; no new strategy sections or invented market/interview data."
+}

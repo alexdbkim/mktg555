@@ -1,0 +1,8 @@
+{
+  "version": "V062",
+  "previous": "V061",
+  "added": "chasm-by-application",
+  "title": "Has ONT already crossed? Verdicts by application, plus primary-source corrections",
+  "evidence": "Primary-source checks corrected PacBio (>90% new customers), UC Davis (2023 facility closure) and NC State (users sent to Sanger vendors); added Guelph commercial price, Eurofins size tiers, ONT list prices. New applications data (9 applications x 5 Moore markers) from ONT's FY25 and H1 2026 results, an Africa scoping review, the APHL survey, WHO TB guidance and others (R29-R44).",
+  "scope": "Verdicts and marker ratings are team judgments from cited evidence. The Stifel '47 to 15 markets' claim was not verified and is not used."
+}

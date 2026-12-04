@@ -1,0 +1,8 @@
+{
+  "version": "V067",
+  "previous": "V066",
+  "added": "core-price-parity-and-seattle-cores",
+  "title": "High-volume cores price at or below mail-in; Seattle-area cores; Plasmidsaurus official price",
+  "evidence": "Fetched and spot-checked 2026-11-18: MGH rapid plasmid sequencing $14.39 per sample (external academic, R72); Fred Hutch ONT whole-plasmid $15 internal / $26.35 external (R71). Research-agent fetches: Plasmidsaurus $15 (<25 kb), under one day (R2 updated); UW Long Read Sequencing Center is PacBio Revio only (R73); UW Nanopore Sequencing Core has no plasmid service (R74). New pricing takeaway, price-table and parity-table updates, two timeline rows and a 'Chose PacBio' timeline kind.",
+  "scope": "No scores changed. The price note now argues the core price score can hold for high-volume cores."
+}

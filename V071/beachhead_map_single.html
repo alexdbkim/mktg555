@@ -620,7 +620,7 @@ body:has(#page-compare:not([hidden])) #detail-dialog :is(.caption,.citation,.bas
   <div id="context-ribbon" hidden></div>
   <main id="main" tabindex="-1">
     <p id="app-error" class="notice error" role="alert" hidden></p>
-    <noscript><p class="notice">This saved draft needs JavaScript for page navigation and comparisons. The research notes and asset credits are included locally. No interview or final agent result is claimed.</p></noscript>
+    <noscript><p class="notice">This saved strategy needs JavaScript for page navigation and comparisons. Interview 1 is represented by paraphrased notes from memory, not a transcript. No completed live-agent run is claimed.</p></noscript>
     <section id="page-intro" class="page" aria-labelledby="heading-intro">
       <section id="ont-intro" class="ont-intro" aria-label="About Oxford Nanopore Technologies">
         <div class="ont-intro-copy">
@@ -742,11 +742,202 @@ body:has(#page-compare:not([hidden])) #detail-dialog :is(.caption,.citation,.bas
       <header class="page-heading"><p class="eyebrow">What would you do first?</p><h1 id="heading-action" tabindex="-1">Validate a real purchasing episode.</h1><p>The next move is a conversation, not a commitment to buy hardware.</p></header>
       <div id="first-action"></div>
       <div id="challenge-cards"></div>
-      <div class="agent-boundary"><span class="status-dot"></span><p><strong>Interview and real agent runs: pending.</strong> This HTML explores a saved hypothesis. The assignment still requires the shared no-code agent, a permission-based anonymized conversation, and actual before/after refinement.</p></div>
+      <div class="agent-boundary"><span class="status-dot"></span><p><strong>Interview notes included; live-agent runs not documented.</strong> Interview 1 took place on November 23, 2026 with consent, but was not recorded. This HTML explores the team's saved hypothesis, informed by paraphrased notes from memory. It is not a live AI agent or a saved transcript of before/after agent runs.</p></div>
     </section>
     <nav class="pagination" aria-label="Previous and next strategy page"><button id="page-previous" type="button" class="button secondary">Previous</button><span id="page-position"></span><button id="page-next" type="button" class="button">Next</button></nav>
   </main>
-  <footer><span>Alex Kim &amp; Jayson R. Sumabat / Independent academic work; not ONT endorsement.</span><div><button type="button" id="reset-exploration" class="text-button">Reset exploration</button><button type="button" id="print-brief" class="text-button" hidden>Print decision brief</button><span>Asset credits: assets/attribution.json in the project folder</span></div></footer>
+  <footer><span>Alex Kim &amp; Jayson R. Sumabat / Independent academic work; not ONT endorsement.</span><div><button type="button" id="reset-exploration" class="text-button">Reset exploration</button><button type="button" id="print-brief" class="text-button" hidden>Print decision brief</button><details style="max-width:100%;min-width:0"><summary>Asset credits and font license</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">[
+  {
+    &quot;file&quot;: &quot;assets/minion-showcase.webp&quot;,
+    &quot;source&quot;: &quot;https://nanoporetech.com/api/assets/f/196663/3840x2160/f47374fc2e/minion-mk1d_left-45_elevated_halfopen.png/m/800x0/filters:format(webp):quality(85)&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-18&quot;,
+    &quot;bytes&quot;: 42648,
+    &quot;sha256&quot;: &quot;a48eb40820f723039d3aff6bcf6525e3218f52b8893e64f8beba711bb95e3db3&quot;,
+    &quot;credit&quot;: &quot;Oxford Nanopore Technologies; official MinION product photography, independent academic analysis, not endorsement&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/gridion-showcase.webp&quot;,
+    &quot;source&quot;: &quot;https://nanoporetech.com/api/assets/f/196663/1740x1392/a6ba3adef0/gridion_front_elevated_closed.png/m/800x0/filters:format(webp):quality(85)&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-18&quot;,
+    &quot;bytes&quot;: 32480,
+    &quot;sha256&quot;: &quot;e1d045a0963d2519abea25e8fa36e32afc1a4bba024fdbd840062794fc1c2662&quot;,
+    &quot;credit&quot;: &quot;Oxford Nanopore Technologies; official GridION product photography, independent academic analysis, not endorsement&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/promethion-showcase.webp&quot;,
+    &quot;source&quot;: &quot;https://nanoporetech.com/api/assets/f/196663/3840x2160/1b77b4df33/promethion_group_front_elevated.png/m/800x0/filters:format(webp):quality(85)&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-18&quot;,
+    &quot;bytes&quot;: 53076,
+    &quot;sha256&quot;: &quot;1f44187fbbdd00219a8d47deb23324064070f46a4f06db06da264d286bb2f406&quot;,
+    &quot;credit&quot;: &quot;Oxford Nanopore Technologies; official PromethION product-family photography, independent academic analysis, not endorsement&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/ont-intro-video.webp&quot;,
+    &quot;source&quot;: &quot;https://i.ytimg.com/vi_webp/VxGliKyYuFQ/maxresdefault.webp&quot;,
+    &quot;video&quot;: &quot;https://www.youtube.com/watch?v=VxGliKyYuFQ&quot;,
+    &quot;title&quot;: &quot;How Oxford Nanopore sequencing works&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-18&quot;,
+    &quot;bytes&quot;: 56180,
+    &quot;sha256&quot;: &quot;8cbb0365c968683335ee033c6c64a401a618aa3c761369f1c9d11f89d51f9b3b&quot;,
+    &quot;credit&quot;: &quot;Oxford Nanopore Technologies / YouTube video thumbnail; retained from the earlier technology explainer. Independent academic analysis, not endorsement.&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/ont-logo.svg&quot;,
+    &quot;source&quot;: &quot;https://nanoporetech.com/nano-assets/ont-logo.svg&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-14&quot;,
+    &quot;bytes&quot;: 18720,
+    &quot;sha256&quot;: &quot;d42bc5f4a74083bcb95cf217cd1ff896a217bce37bc28d20d76f4ee6292409a9&quot;,
+    &quot;credit&quot;: &quot;Oxford Nanopore Technologies; independent academic analysis, not endorsement&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/minion.webp&quot;,
+    &quot;source&quot;: &quot;https://nanoporetech.com/api/assets/f/196663/1186x703/449a0d2d75/product-minion.png/m/960x0/filters:format(webp):quality(85)&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-14&quot;,
+    &quot;bytes&quot;: 8734,
+    &quot;sha256&quot;: &quot;c29056c3c5a578931aced448511b5e5c09b78c86145973600c97bf9bf7eef1eb&quot;,
+    &quot;credit&quot;: &quot;Oxford Nanopore Technologies; independent academic analysis, not endorsement&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/gridion.webp&quot;,
+    &quot;source&quot;: &quot;https://nanoporetech.com/api/assets/f/196663/2010x1191/6435be8703/product-gridion2.png/m/800x0/filters:format(webp):quality(85)&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-14&quot;,
+    &quot;bytes&quot;: 16246,
+    &quot;sha256&quot;: &quot;f75ce4e636ef3ab6c9021b123b0c9ff0f26a0b72ed8b38becf13b8d800144372&quot;,
+    &quot;credit&quot;: &quot;Oxford Nanopore Technologies; independent academic analysis, not endorsement&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/promethion.webp&quot;,
+    &quot;source&quot;: &quot;https://nanoporetech.com/api/assets/f/196663/2010x1191/d517427eae/product-promethion2.png/m/800x0/filters:format(webp):quality(85)&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-14&quot;,
+    &quot;bytes&quot;: 36562,
+    &quot;sha256&quot;: &quot;ac78d74e660a26b1e35164914aa18ec1079aaf0217a10fcf209d4bfb595f3b95&quot;,
+    &quot;credit&quot;: &quot;Oxford Nanopore Technologies; independent academic analysis, not endorsement&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/noto-sans-300.woff2&quot;,
+    &quot;source&quot;: &quot;https://nanoporetech.com/_nuxt/noto-sans-v39-latin-300.woff2&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-14&quot;,
+    &quot;bytes&quot;: 13428,
+    &quot;sha256&quot;: &quot;75e9b07cdac094f04668eb0b283400165af19e321cbb2e451fd04cb2561e8698&quot;,
+    &quot;credit&quot;: &quot;Noto Sans authors, SIL Open Font License&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/noto-sans-400.woff2&quot;,
+    &quot;source&quot;: &quot;https://nanoporetech.com/_nuxt/noto-sans-v38-latin-regular.woff2&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-14&quot;,
+    &quot;bytes&quot;: 13104,
+    &quot;sha256&quot;: &quot;0d352d8a993d3f79d860e44d74ee3e132649253f2af24caad088c3aed6ec08c8&quot;,
+    &quot;credit&quot;: &quot;Noto Sans authors, SIL Open Font License&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/noto-sans-700.woff2&quot;,
+    &quot;source&quot;: &quot;https://nanoporetech.com/_nuxt/noto-sans-v38-latin-700.woff2&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-14&quot;,
+    &quot;bytes&quot;: 13444,
+    &quot;sha256&quot;: &quot;f81cddbd38deb95a01750bcee7131bb0b03f7d2f1c5341bda406e5d2e8c0afd8&quot;,
+    &quot;credit&quot;: &quot;Noto Sans authors, SIL Open Font License&quot;
+  },
+  {
+    &quot;file&quot;: &quot;assets/OFL.txt&quot;,
+    &quot;source&quot;: &quot;https://raw.githubusercontent.com/notofonts/latin-greek-cyrillic/main/OFL.txt&quot;,
+    &quot;downloaded&quot;: &quot;2026-11-14&quot;,
+    &quot;bytes&quot;: 4396,
+    &quot;sha256&quot;: &quot;cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a&quot;,
+    &quot;credit&quot;: &quot;Noto Sans authors, SIL Open Font License&quot;
+  }
+]</pre><h3>Noto Sans: SIL Open Font License</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></div></footer>
   <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
   <div id="tooltip" role="tooltip" hidden></div>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><button type="button" id="dialog-close" class="dialog-close" aria-label="Close explanation">Close</button><button type="button" id="dialog-back" hidden>Back to explanation</button><div id="dialog-body"></div></dialog>
@@ -4811,7 +5002,7 @@ function showSource(id, opener) {
   if (!record) { status("Source unavailable. No citation has been invented."); return; }
   const url = safeURL(record.url);
   openDialog(`[${sourceNumber(id)}] ${record.label}`,
-    `<span class="source-type">${escapeHTML(record.type || "Research context")}</span><p><strong>Verification:</strong> ${escapeHTML(record.verification || "Not independently checked.")}</p><p><strong>Limit:</strong> ${escapeHTML(record.limitation || "Not proof of market-wide demand.")}</p>${enabled("source-provenance") ? `<p><strong>Supports:</strong> ${escapeHTML(record.supports || "Context, not validation of a numerical judgment.")}</p><p><strong>Date:</strong> ${escapeHTML(record.date)}</p>` : ""}<p>${url ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener">Open the original source</a>` : "Real interview source not yet supplied."}</p><p class="caption">Numbers follow the checkpoint reference list. A vendor offering can document availability without independently proving buyer value.</p>`, opener);
+    `<span class="source-type">${escapeHTML(record.type || "Research context")}</span><p><strong>Verification:</strong> ${escapeHTML(record.verification || "Not independently checked.")}</p><p><strong>Limit:</strong> ${escapeHTML(record.limitation || "Not proof of market-wide demand.")}</p>${enabled("source-provenance") ? `<p><strong>Supports:</strong> ${escapeHTML(record.supports || "Context, not validation of a numerical judgment.")}</p><p><strong>Date:</strong> ${escapeHTML(record.date)}</p>` : ""}<p>${url ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener">Open the original source</a>` : id === "I1" ? "Interview notes are included in the written package; no recording or transcript is available." : "No external source link is available."}</p><p class="caption">Numbers follow the checkpoint reference list. A vendor offering can document availability without independently proving buyer value.</p>`, opener);
 }
 function fillSelect(id, value, includeAll = false) {
   $(id).innerHTML = (includeAll ? '<option value="">All candidates</option>' : "") + STRATEGY.segments.map(s => `<option value="${escapeHTML(s.id)}">${escapeHTML(shortName(s.id))}</option>`).join("");
@@ -5358,7 +5549,7 @@ function renderChallenges() {
 }
 function printBrief() {
   const chosen=segment(state.selected),baseline=segment(STRATEGY.recommendation.segmentId);
-  $("print-content").innerHTML=`<h1>ONT research-use beachhead / saved draft</h1><p>Alex Kim and Jayson R. Sumabat. Independent academic work, not ONT endorsement.</p><h2>Saved working hypothesis: ${escapeHTML(baseline.name)}</h2><p>${escapeHTML(STRATEGY.recommendation.call)}</p><p>Exploring ${escapeHTML(chosen.name)}; no evidence or saved recommendation changed.</p><h2>Candidate comparison / current preferences</h2><p>${escapeHTML(rankingMessage())}</p><table><thead><tr><th>Candidate</th><th>Job / alternative</th><th>Illustrative score</th></tr></thead><tbody>${ranking().map(r=>`<tr><td>${escapeHTML(r.s.name)}</td><td>${escapeHTML(r.s.job)}<br>${escapeHTML(r.s.alternative)}</td><td>${r.score===null?"Unassessed":r.score.toFixed(2)}${r.excluded?" / screened":""}</td></tr>`).join("")}</tbody></table><h2>Minimum whole product / proposed owners</h2>${PARTS.map(p=>`<p><strong>${escapeHTML(p.name)}:</strong> ${escapeHTML(p.owner)}. ${escapeHTML(p.note)}</p>`).join("")}${STRATEGY.applications?`<h2>Has ONT already crossed? By application</h2><table><thead><tr><th>Application</th><th>Verdict</th><th>Summary</th></tr></thead><tbody>${STRATEGY.applications.items.map(a=>`<tr><td>${escapeHTML(a.name)}</td><td>${escapeHTML(VERDICTS[a.verdict].label)}</td><td>${escapeHTML(a.summary)}</td></tr>`).join("")}</tbody></table>`:""}${STRATEGY.marketSignals?`<h2>Market signals (${escapeHTML(STRATEGY.marketSignals.scanDate)})</h2><p>${escapeHTML(STRATEGY.marketSignals.headline)}</p><ul>${STRATEGY.marketSignals.takeaways.map(x=>`<li>${escapeHTML(x.text)}</li>`).join("")}</ul><p>${escapeHTML(STRATEGY.marketSignals.channel.question)} ${escapeHTML(STRATEGY.marketSignals.channel.note)}</p>`:""}${STRATEGY.serviceProviders?`<h2>Nanopore service providers</h2><p>${escapeHTML(STRATEGY.serviceProviders.headline)}</p><ul>${STRATEGY.serviceProviders.directory.map(x=>`<li>${escapeHTML(x.figure)} ${escapeHTML(x.label)}</li>`).join("")}${STRATEGY.serviceProviders.roles.map(r=>`<li><strong>${escapeHTML(r.role)}:</strong> ${escapeHTML(r.text)}</li>`).join("")}</ul><p><strong>Proposed outreach:</strong></p><ul>${STRATEGY.serviceProviders.outreach.map(x=>`<li>${escapeHTML(x.text)}</li>`).join("")}</ul>`:""}${STRATEGY.learning?`<h2>What we learned: Moore applied to ONT</h2><p>${escapeHTML(STRATEGY.learning.thesis)}</p><table><thead><tr><th>Moore idea</th><th>At ONT</th><th>What it changed</th></tr></thead><tbody>${STRATEGY.learning.concepts.map(c=>`<tr><td>${escapeHTML(c.concept)}</td><td>${escapeHTML(c.ont)}</td><td>${escapeHTML(c.changed)}</td></tr>`).join("")}</tbody></table><h3>How our thinking changed</h3><ul>${STRATEGY.learning.thinking.map(x=>`<li>${escapeHTML(x.when)}: ${escapeHTML(x.before)} → ${escapeHTML(x.after)} (${escapeHTML(x.why)})</li>`).join("")}</ul><p><strong>Positioning (proposal):</strong> ${escapeHTML(STRATEGY.learning.positioning.text)}</p>${STRATEGY.learning.strains?`<h3>Where Moore's model strains for ONT</h3><ul>${STRATEGY.learning.strains.items.map(x=>`<li><strong>${escapeHTML(x.title)}</strong> ${escapeHTML(x.text)} What we did: ${escapeHTML(x.response)}</li>`).join("")}</ul>`:""}`:""}<h2>First action</h2><p>${escapeHTML(STRATEGY.firstMove)}</p><p>Interview and actual agent before/after runs remain pending. The real shared agent and the full assignment package are separate requirements.</p><h2>Evidence and limitations</h2>${STRATEGY.sources.filter(s=>/^R\d+$/.test(s.id)).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))).map(s=>`<article><h3>[${sourceNumber(s.id)}] ${escapeHTML(s.label)}</h3><p>${escapeHTML(s.type)} / ${escapeHTML(s.date)}<br>${escapeHTML(s.verification)}<br>${escapeHTML(s.limitation)}<br><a href="${escapeHTML(safeURL(s.url))}">${escapeHTML(s.url)}</a></p></article>`).join("")}<h2>What the agent must challenge</h2><ul>${STRATEGY.ignored.map(s=>`<li>${escapeHTML(s)}</li>`).join("")}</ul>`;
+  $("print-content").innerHTML=`<h1>ONT research-use beachhead / saved draft</h1><p>Alex Kim and Jayson R. Sumabat. Independent academic work, not ONT endorsement.</p><h2>Saved working hypothesis: ${escapeHTML(baseline.name)}</h2><p>${escapeHTML(STRATEGY.recommendation.call)}</p><p>Exploring ${escapeHTML(chosen.name)}; no evidence or saved recommendation changed.</p><h2>Candidate comparison / current preferences</h2><p>${escapeHTML(rankingMessage())}</p><table><thead><tr><th>Candidate</th><th>Job / alternative</th><th>Illustrative score</th></tr></thead><tbody>${ranking().map(r=>`<tr><td>${escapeHTML(r.s.name)}</td><td>${escapeHTML(r.s.job)}<br>${escapeHTML(r.s.alternative)}</td><td>${r.score===null?"Unassessed":r.score.toFixed(2)}${r.excluded?" / screened":""}</td></tr>`).join("")}</tbody></table><h2>Minimum whole product / proposed owners</h2>${PARTS.map(p=>`<p><strong>${escapeHTML(p.name)}:</strong> ${escapeHTML(p.owner)}. ${escapeHTML(p.note)}</p>`).join("")}${STRATEGY.applications?`<h2>Has ONT already crossed? By application</h2><table><thead><tr><th>Application</th><th>Verdict</th><th>Summary</th></tr></thead><tbody>${STRATEGY.applications.items.map(a=>`<tr><td>${escapeHTML(a.name)}</td><td>${escapeHTML(VERDICTS[a.verdict].label)}</td><td>${escapeHTML(a.summary)}</td></tr>`).join("")}</tbody></table>`:""}${STRATEGY.marketSignals?`<h2>Market signals (${escapeHTML(STRATEGY.marketSignals.scanDate)})</h2><p>${escapeHTML(STRATEGY.marketSignals.headline)}</p><ul>${STRATEGY.marketSignals.takeaways.map(x=>`<li>${escapeHTML(x.text)}</li>`).join("")}</ul><p>${escapeHTML(STRATEGY.marketSignals.channel.question)} ${escapeHTML(STRATEGY.marketSignals.channel.note)}</p>`:""}${STRATEGY.serviceProviders?`<h2>Nanopore service providers</h2><p>${escapeHTML(STRATEGY.serviceProviders.headline)}</p><ul>${STRATEGY.serviceProviders.directory.map(x=>`<li>${escapeHTML(x.figure)} ${escapeHTML(x.label)}</li>`).join("")}${STRATEGY.serviceProviders.roles.map(r=>`<li><strong>${escapeHTML(r.role)}:</strong> ${escapeHTML(r.text)}</li>`).join("")}</ul><p><strong>Proposed outreach:</strong></p><ul>${STRATEGY.serviceProviders.outreach.map(x=>`<li>${escapeHTML(x.text)}</li>`).join("")}</ul>`:""}${STRATEGY.learning?`<h2>What we learned: Moore applied to ONT</h2><p>${escapeHTML(STRATEGY.learning.thesis)}</p><table><thead><tr><th>Moore idea</th><th>At ONT</th><th>What it changed</th></tr></thead><tbody>${STRATEGY.learning.concepts.map(c=>`<tr><td>${escapeHTML(c.concept)}</td><td>${escapeHTML(c.ont)}</td><td>${escapeHTML(c.changed)}</td></tr>`).join("")}</tbody></table><h3>How our thinking changed</h3><ul>${STRATEGY.learning.thinking.map(x=>`<li>${escapeHTML(x.when)}: ${escapeHTML(x.before)} → ${escapeHTML(x.after)} (${escapeHTML(x.why)})</li>`).join("")}</ul><p><strong>Positioning (proposal):</strong> ${escapeHTML(STRATEGY.learning.positioning.text)}</p>${STRATEGY.learning.strains?`<h3>Where Moore's model strains for ONT</h3><ul>${STRATEGY.learning.strains.items.map(x=>`<li><strong>${escapeHTML(x.title)}</strong> ${escapeHTML(x.text)} What we did: ${escapeHTML(x.response)}</li>`).join("")}</ul>`:""}`:""}<h2>First action</h2><p>${escapeHTML(STRATEGY.firstMove)}</p><p>Interview 1 took place with consent on November 23, 2026; its source is paraphrased notes from memory, not a recording or transcript. Actual live-agent before/after runs are not documented. The shared agent and full assignment package are separate requirements.</p><h2>Evidence and limitations</h2>${STRATEGY.sources.filter(s=>/^R\d+$/.test(s.id)).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))).map(s=>`<article><h3>[${sourceNumber(s.id)}] ${escapeHTML(s.label)}</h3><p>${escapeHTML(s.type)} / ${escapeHTML(s.date)}<br>${escapeHTML(s.verification)}<br>${escapeHTML(s.limitation)}<br><a href="${escapeHTML(safeURL(s.url))}">${escapeHTML(s.url)}</a></p></article>`).join("")}<h2>What the agent must challenge</h2><ul>${STRATEGY.ignored.map(s=>`<li>${escapeHTML(s)}</li>`).join("")}</ul>`;
   const intro=$("ont-intro").cloneNode(true);
   intro.querySelector("iframe")?.remove();
   intro.querySelector(".ont-video").hidden=false;

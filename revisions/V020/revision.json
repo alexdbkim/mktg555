@@ -1,0 +1,31 @@
+{
+  "version": "V020",
+  "previous": "V019",
+  "addedAspect": "I08",
+  "title": "Interview comparison",
+  "description": "Local import of comparable actual before/after runs; pending until supplied.",
+  "cumulativeAspects": [
+    "V01",
+    "F01",
+    "F04",
+    "F02",
+    "F03",
+    "F05",
+    "F06",
+    "I01",
+    "I02",
+    "I09",
+    "V02",
+    "V03",
+    "I07",
+    "I04",
+    "I03",
+    "I05",
+    "I06",
+    "I10",
+    "I08"
+  ],
+  "entry": "beachhead_map.html",
+  "baselineSha256": "6be6b1d81c2b6cfc626c79652f22a821c6a175481b869f730328835446c00887",
+  "strategyStatus": "Illustrative draft; no interview or live agent run supplied"
+}

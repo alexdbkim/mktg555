@@ -1,0 +1,11 @@
+{
+  "version": "V070",
+  "previous": "V069",
+  "visual_base": "V066",
+  "research_commit": "63cf1f17d843011b3258c8e98a738a822e279da6",
+  "visual_commit": "beca3d146da75c32eeaa09ee087ca5c8b4a15cb0",
+  "added": "v069-research-with-refined-interface",
+  "title": "V069 strategy and learning integrated with Intro and the refined Beachhead interface",
+  "evidence": "Preserves V069's complete strategy and research records, including R1-R97, the published-customer score basis and source audit. Carries over V066's interface sources as R98-R100, preserving their original verification dates and adding source-register entries.",
+  "scope": "No V069 scores, recommendation, market signals, application judgments, learning content or source records changed. Eight tabs include Intro and What we learned. Current visual assets, stable card heights, open analysis sections, centered icons, animations, reduced-motion support, page-top navigation and MinION video fallback are retained. Original V066 and remote V069 remain unchanged; the interview is still pending."
+}

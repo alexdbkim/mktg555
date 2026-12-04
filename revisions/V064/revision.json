@@ -1,0 +1,8 @@
+{
+  "version": "V064",
+  "previous": "V063",
+  "added": "daily-scans-1115-1118-and-channel-decision",
+  "title": "Nov 15-18 market scans applied; mail-in parity table; channel challenge; short call",
+  "evidence": "Applies medium- and high-confidence items from research_scans/CANDIDATE_UPDATES.md for 2026-11-15 to 2026-11-18. Adds R45-R62. Key pages (Plasmidsaurus spec, Novogene, MGH, ANU, Dartmouth, Emory, Warwick, Iowa) re-fetched 2026-11-18. Market signals gains drop-box and Vega timeline kinds and a 'can a core match mail-in' table. Challenge cards add 'ONT should back mail-in instead'; first move asks about mail-in retention. The decision card shows a two-sentence call with the full reasoning in a dialog.",
+  "scope": "No scores changed. Low-confidence scan items skipped."
+}

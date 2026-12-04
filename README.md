@@ -63,7 +63,7 @@ The repository holds research, a checkpoint draft, and an [interactive beachhead
 
 ### Incremental HTML revisions
 
-**Current recommended version: [V070 - V069 research with the refined interface](V070/beachhead_map.html)** ([single-file copy for Canvas](V070/beachhead_map_single.html); [what to do next](V070/FEEDBACK.md)). Earlier snapshots are preserved for comparison, not recommended over the latest version.
+**Current recommended version: [V071 - interview-informed strategy and refined interface](V071/beachhead_map.html)** ([single-file copy for Canvas](Final%20Submission/V071_beachhead_map.html); [consolidated written package](Final%20Submission/Final_Package.md)). Earlier snapshots are preserved for comparison, not recommended over the latest version.
 
 [RevisionPlan-1114.md](RevisionPlan-1114.md) is the task/idea menu. **The original `beachhead_map.html` is preserved.** Each folder below is a cumulative, independently openable revision: open its `beachhead_map.html` directly in a browser, or copy the entire folder elsewhere. Local images, fonts, scripts, styles, research notes and asset attribution are included; no server or application install is required. `revision.json` records the single added aspect and cumulative history.
 
