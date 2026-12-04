@@ -2,8 +2,6 @@
 
 ## Reflection (Jayson R. Sumabat)
 
-> DRAFT by Claude in Jayson's voice, Dec 4. Jayson to edit.
-
 Going into this project, I already knew the technical side of nanopore sequencing well, i.e., I do research in this field and use these platforms. However, I had never thought about ONT as a market, and sequencing is the market I am trying to break into, so this was a very useful exercise for me. Knowing how a pore reads DNA does not tell you who will pay for it, and Moore made that gap obvious. I would not say ONT has failed to cross the chasm, but I now read it as having crossed in some applications, where partners own the whole product, and not in others.
 
 What worked was treating the map as something we kept revising. The daily web scans kept our data current, and our interview with a nanopore researcher pushed back on things I thought were solved, like accuracy. The main challenge was evidence. Most of what we had was desk research, and the interview never reached the buyer or price. If I did it again, I would record interviews and talk to a core director earlier.
