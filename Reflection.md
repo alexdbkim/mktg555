@@ -120,12 +120,6 @@ This led to the service-provider research and, later, to cores as the recommende
 
 This produced the anonymized interview notes, the draft evidence note and V071. Claude was told the notes came from memory, and labeled them as paraphrase rather than quotes.
 
-**Drafting this reflection and statement (Dec 4)**
-
-> have we been logging prompts? if not help me come up with the prompts for them. for the reflection, write it as if it was me with the language you have seen me use before. [...] ill make edits after
-
-Claude drafted Jayson's reflection from his earlier journal writing and the project history. Jayson edited it before submission.
-
 ### Limits of this disclosure and draft
 
 This statement reflects the available records, not a verified exhaustive account of every project session. Jayson's early-November Claude Code prompts were later recovered from session files and added to `final_package/ai_usage_log.md`. That log still has incomplete records of which outputs were retained or changed. Those gaps and any additional tools need team verification before submission; missing prompts have not been reconstructed and presented as exact quotations.
