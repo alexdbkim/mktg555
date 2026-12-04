@@ -394,3 +394,22 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 ### Proposed content blocks (data, not code)
 
 - **"Three things cores do with routine sequencing" strip:** {produce in-house on ONT: Guelph, Laval, MGH (existing rows)}; {keep Sanger: UAB $6–7/reaction (SCAN-03)}; {broker to mail-in providers: NYU GenCore → GENEWIZ for Sanger, Plasmidsaurus drop box for plasmids (SCAN-01/02)}. Caption: only the first makes the core ONT's direct customer; the third still feeds ONT via the provider.
+
+## 2026-12-04
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[core].scores.reason.note (pricing sentence) | "Busy cores match mail-in on plasmids (MGH $14.39, Fred Hutch $15)…" | Add a caveat: "Parity isn't universal. Some universities charge the F&A-loaded rate to users on federal grants (Utah: 54%), so in-house plasmids can cost about twice mail-in ($30.80 vs $15) for the labs that drive demand." | SCAN-20261204-01, -03 | medium on the rate rule (full read); low on the $30.80 price (snippet-only, table 404) |
+| 2 | segments[core].gaps (whole product) | Accuracy users can compare, flow-cell reliability, documented error profiles (V071) | Add a gap: "A guaranteed run schedule. Cores that wait for a full batch (Utah: 20 samples; ANU: weekly) can't promise next-day results." | SCAN-20261204-02 | medium (one page, dated 2024) |
+| 3 | core-response insight (strategy.js: "Cores answer the Sanger decline three ways…") | Drop box (Warwick, Iowa) / weekly batch (ANU) / mail-in speed (MGH, Dartmouth) | Add NYU (12-03) to the drop-box group and Utah (batch of 20) to the batch group. The categories don't change. | SCAN-20261203-01; SCAN-20261204-02 | high (full reads) |
+| 4 | serviceProviders (channel note) / segments[small] turnaround | Mail-in "under one day" | Add: "Some campus drop boxes are collected only weekly (Rochester, Cornell and Iowa on Thursdays), so the bench-to-result time there can be up to a week. NYU's box is collected every weekday." Use as context only until the Rochester and Cornell pages are read. | SCAN-20261204-04; R46 | low–medium (Rochester and Cornell snippet-only; Iowa confirmed) |
+| 5 | segments[core] adoption list / core long-read table | (Utah absent) | Add Utah HSC: "Kept Sanger (3730xl), recently added an ONT P2 Solo, in-house full-plasmid service since Mar 2024; not in ONT's provider directory." | SCAN-20261204-01, -02, -05 | high on what the pages say; P2 Solo arrival date unknown |
+| 6 | segments[core].scores.target.note; marketSignals (NIH funding) | 12-03 item 6: cloture filed on H.R.2913 | Update: "Procedural vote reported for the week of Dec 7; end date still unconfirmed." Replace after Dec 11 with the outcome. | SCAN-20261204-07 | low (aggregator snippet) |
+| 7 | serviceProviders.directory | 44 listings, re-confirmed 2026-12-03 | Re-confirmed 2026-12-04: still 44 (fourteenth check). | SCAN-20261204-05 | high |
+
+**Status note:** item 6 updates 12-03 item 6. Item 3 **revises 12-03 items 1–3**. "Core as broker" was presented there as a new third pattern, but V071 already has it as the drop-box group (Warwick, Iowa). Treat 12-03 item 1 as adding NYU to that group, not as a new category. 12-03 item 2 (the iBuy/PO detail) and item 3 (the low-confidence alternative framing) stand. Item 1 qualifies the 11-29 and 12-01 price-parity notes for US cores with F&A-loaded recharge.
+
+### Proposed content blocks (data, not code)
+
+- **"Who actually pays what" row for the plasmid price ladder:** {Utah HSC internal funds $20.00; external or federal funds $30.80 (+54% F&A; snippet, verify)} next to {Plasmidsaurus $15; MGH for-profit $15.88; Angstrom from $7}. Caption: a core's list price can hide a second, higher rate for grant-funded users.
+- **Turnaround reality strip:** {Mail-in at NYU: daily weekday pickup → ~1 day}; {mail-in at Rochester, Cornell, Iowa: weekly Thursday pickup → up to ~1 week}; {core batch of 20 (Utah) → variable}; {core at mail-in speed (MGH) → next day}.
