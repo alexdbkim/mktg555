@@ -2,13 +2,6 @@
 
 ## Reflection (Jayson R. Sumabat)
 
-Going into this project, I already knew the technical side of nanopore sequencing well, i.e., I do research in this field and use these platforms. However, I had never thought about ONT as a market, and sequencing is the market I am trying to break into, so this was a very useful exercise for me. Knowing how a pore reads DNA does not tell you who will pay for it, and Moore made that gap obvious. I would not say ONT has failed to cross the chasm, but I now read it as having crossed in some applications, where partners own the whole product, and not in others.
-
-What worked was treating the map as something we kept revising. The daily web scans kept our data current, and our interview with a nanopore researcher pushed back on things I thought were solved, like accuracy. The main challenge was evidence. Most of what we had was desk research, and the interview never reached the buyer or price. If I did it again, I would record interviews and talk to a core director earlier.
-
-Alex was a very useful partner. He set up our repo, kept the precis and checkpoints moving, and led the visual overhaul in V070 and V071. Since he came in without a sequencing background, he was the best test of whether the map made sense to non-experts, and his push for interactivity (criteria toggles, side-by-side comparisons, clear score labels) made it easier to read. He was also a pleasure to work with: responsive, honest about what he didn't follow, and easy to split work with.
-
-I think ONT's product marketing and service-provider teams could use a tool like this quarterly to decide which segment to fund next, and which whole-product gaps to close before going after it.
 
 ## Reflection (Alex Kim)
 
