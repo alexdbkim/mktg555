@@ -413,3 +413,22 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 
 - **"Who actually pays what" row for the plasmid price ladder:** {Utah HSC internal funds $20.00; external or federal funds $30.80 (+54% F&A; snippet, verify)} next to {Plasmidsaurus $15; MGH for-profit $15.88; Angstrom from $7}. Caption: a core's list price can hide a second, higher rate for grant-funded users.
 - **Turnaround reality strip:** {Mail-in at NYU: daily weekday pickup → ~1 day}; {mail-in at Rochester, Cornell, Iowa: weekly Thursday pickup → up to ~1 week}; {core batch of 20 (Utah) → variable}; {core at mail-in speed (MGH) → next day}.
+
+## 2026-12-05
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | segments[small] (counterexample note) / segments[small].scores.reason.note | Mail-in services (Plasmidsaurus, $15, ~1 day) already do the job | Add: "Some small labs can get plasmids sequenced free: GetGenome (UK charity) with Full Circle Labs runs free whole-plasmid sequencing in ~100 countries, sponsored by Plasmidsaurus and Genewiz (Jul 2026)." This strengthens the counterexample. It doesn't change the score. | SCAN-20261205-01 | medium (full read; capacity and US eligibility unknown) |
+| 2 | core-response insight (drop-box/broker group) / segments[core] Sanger-exit list | Drop box: Warwick, Iowa (+ NYU, 12-04 item 3) | Add UMN: "Sanger outsourced since July 2022 to ACGT, Azenta and Eurofins; users hold their own vendor accounts; ~20 campus drop-off boxes." The category doesn't change. | SCAN-20261205-02 | high (full read) |
+| 3 | segments[core] adoption list / segments[core].gaps | Cores with ONT are treated as possible in-house plasmid producers | Add a caution: "Owning ONT ≠ selling a plasmid service. UMN's PromethION 2 Solo is self-service only (bring your own reagents) and isn't listed for plasmid sequencing." Consider separating "ONT instrument on site" from "ONT-based service offered" in the adoption list. | SCAN-20261205-03 | high on the page; one core |
+| 4 | serviceProviders.providers[Source Genomics] | Plasmid, methylation WGS, RNA, microbial; quote only (R67) | Add the plasmid detail: "Nanopore30/150/300 tiers (up to 300 kb), ~12 h from receipt, 96-plex, RCA from overnight culture; methylation in the same run (vendor claim); quote only." Cite as a new source alongside R67. | SCAN-20261205-04 | high on the page (vendor claim) |
+| 5 | serviceProviders (Plasmidsaurus reach) | Plasmidsaurus: $15, ~1 day, campus drop boxes | Add, labelled as a vendor claim: "Claims 1,000+ drop-off locations and 70,000+ scientists (undated landing page, © 2025)." | SCAN-20261205-05 | low–medium (vendor marketing, undated) |
+| 6 | segments[core].scores.target.note; marketSignals (NIH funding) | 12-04 item 6: procedural vote reported for the week of Dec 7 | Update: "As of Dec 4, no deal yet; a ~1-week stopgap and an NDAA attachment were being discussed." Replace after Dec 11 with the outcome. | SCAN-20261205-07a, -07b | low (snippets only) |
+| 7 | serviceProviders.directory | 44 listings, re-confirmed 2026-12-04 | Re-confirmed 2026-12-05: still 44 (fifteenth check). | SCAN-20261205-06 | high |
+
+**Status note:** item 6 updates 12-04 item 6. Item 2 extends 12-04 item 3. Item 3 qualifies the 12-04 item 5 Utah entry and earlier adoption rows: record whether each core sells a plasmid *service*, not just whether it owns ONT. Nothing earlier is superseded.
+
+### Proposed content blocks (data, not code)
+
+- **"Plasmid price ladder" floor row:** {Free: GetGenome / Full Circle Labs programme, sponsored by Plasmidsaurus and Genewiz (SCAN-01)} under {Angstrom from $7; Plasmidsaurus and Eurofins $15; MGH $14.39–23.85; Utah $20 / $30.80 (snippet)}. Caption: price alone can't be a core's reason to buy for small labs.
+- **Core role split:** columns {produces plasmid results on ONT: Guelph, MGH, Dartmouth, Utah}, {owns ONT, self-service only: UMN P2 Solo}, {brokers to mail-in: NYU, Warwick, Iowa, UMN for Sanger}.
