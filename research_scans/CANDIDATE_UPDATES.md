@@ -432,3 +432,16 @@ Proposed changes to the highest-numbered V0xx folder's `assets/strategy.js` (cur
 
 - **"Plasmid price ladder" floor row:** {Free: GetGenome / Full Circle Labs programme, sponsored by Plasmidsaurus and Genewiz (SCAN-01)} under {Angstrom from $7; Plasmidsaurus and Eurofins $15; MGH $14.39–23.85; Utah $20 / $30.80 (snippet)}. Caption: price alone can't be a core's reason to buy for small labs.
 - **Core role split:** columns {produces plasmid results on ONT: Guelph, MGH, Dartmouth, Utah}, {owns ONT, self-service only: UMN P2 Solo}, {brokers to mail-in: NYU, Warwick, Iowa, UMN for Sanger}.
+
+## 2026-12-06
+
+| # | Field path | Current value (short) | Proposed value | Supporting scan IDs | Confidence |
+|---|---|---|---|---|---|
+| 1 | serviceProviders.providers[GENEWIZ] | Colony/Plasmid/PCR-EZ on ONT, same day or next morning, six labs; no list price (R66) | Add: "Colony-EZ $19.99 and Colony-EZ Plus $24.99 per sample (from colony or culture, no miniprep); Plasmid-EZ unpriced, varies with volume and institutional discounts (FAQ, read Dec 6, 2026)." | SCAN-20261206-01 | high on the page (vendor list price; discounts unknown) |
+| 2 | Plasmid price ladder (content block) / segments[core].scores.reason.note | Plasmidsaurus $15; MGH $14.39–23.85; Utah $20/$30.80 (snippet); Angstrom from $7; free programme (12-05) | Add a GENEWIZ row: "$19.99 from a colony (no miniprep)". Caption: several well-distributed mail-in rivals sit at or below many core prices, not just Plasmidsaurus. | SCAN-20261206-01 | medium |
+| 3 | serviceProviders.directory (note) | Directory = 44 listings; opt-in (R63 limit) | Add: "GENEWIZ advertises ONT-based services (PCR-EZ Max on native barcoding) but isn't listed; treat the directory as a floor, not a census of ONT channels." Also re-check R66 on the service page, since today's FAQ names no platform for Plasmid-EZ. | SCAN-20261206-02, -04; R66 | medium |
+| 4 | Core long-read recharge table (content block) | Dartmouth PromethION $1,264 internal (incl. sequencing); Northwestern FY27 | Add: "UConn CGI: PromethION DNA flow cell $895 each (consumable resale, effective Jul 2025; user category unstated)." Use it to show consumable cost vs full-service core rate. | SCAN-20261206-03 | medium (one catalogue, category unknown) |
+| 5 | segments[core].scores.target.note; marketSignals (NIH funding) | 12-05 item 6: no deal as of Dec 4; ~1-week stopgap discussed | Update: "Text expected the weekend of Dec 6, using a Ukraine bill as the vehicle; a grants-software firm's forecast (Nov 22) rates a CR to March as most likely, with NIH non-competing awards possibly below NoA meanwhile." Replace after Dec 11 with the outcome. | SCAN-20261206-06, -07 | low (forecast plus snippet) |
+| 6 | serviceProviders.directory | 44 listings, re-confirmed 2026-12-05 | Re-confirmed 2026-12-06: still 44 (sixteenth check). | SCAN-20261206-04 | high |
+
+**Status note:** item 5 updates 12-05 item 6. Item 1 refines R66's "no prices". Nothing earlier is superseded.
